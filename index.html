@@ -382,7 +382,13 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 #moreHelp summary{cursor:pointer}
 #moreHelp code{color:var(--dark);user-select:all;overflow-wrap:anywhere}
 @media(max-width:530px){#goActions{grid-template-columns:1fr}.go-feedback{flex-direction:column;align-items:start}#journey{padding:15px}}
-.personal{grid-column:1/-1;--color:#c7e5c5}.personal .sites{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}.personal .sites a{overflow-wrap:anywhere}.c #status{grid-column:1/-1}.d .personal{background:#d4e6fa}</style>
+.personal{grid-column:1/-1;--color:#c7e5c5}.personal .sites{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}.personal .sites a{overflow-wrap:anywhere}.c #status{grid-column:1/-1}.d .personal{background:#d4e6fa}
+.e [data-section="classroom"] .sites{grid-template-columns:repeat(6,minmax(0,1fr))}
+.e [data-section="classroom"] .sites a{grid-column:span 2}
+.e [data-section="classroom"] .sites a:nth-last-child(2):nth-child(3n+1),.e [data-section="classroom"] .sites a:last-child:nth-child(3n+2){grid-column:span 3}
+#carry{margin-top:21px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
+#carry summary{cursor:pointer}#carry .flex{gap:18px}
+</style>
 </head>
 <body><div id="bar" hidden><div><b>选择外观</b><span class="explain">点击预览即可应用。身份与外观保存在当前浏览器，所有身份共用所选外观。</span></div><button id="back"><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></svg>返回首页</button></div><div id="overview" hidden></div><div class="frame">
 <header>
@@ -447,6 +453,11 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 <label>网址<input id="url" inputmode="url" placeholder="https://" autocomplete="off"></label>
 <p id="err" role="alert"></p>
 <div class="bottom flex"><button id="reset">恢复此项默认值</button><button class="go" id="save">保存</button></div>
+<details id="carry"><summary>自定义链接备份</summary>
+<p>导入旧地址导出的 JSON，或备份当前已读取的自定义链接。导入仅添加链接，不覆盖常用位置。</p>
+<div class="flex"><button id="readFile">导入文件</button><button id="saveFile">下载链接备份</button></div>
+<input type="file" hidden id="copyFile" accept=".json,application/json">
+<p role="status" id="transferStatus"></p></details>
 </dialog>
 <script>
 'use strict';
@@ -469,7 +480,7 @@ const groups={
   tools:['学习工具',[
     ['GitHub','github.com'],['PTA','pintia.cn'],['ZJU Git','git.zju.edu.cn'],
     ['Overleaf','www.overleaf.com','latex'],['公式识别','simpletex.cn'],['Wolfram','www.wolframalpha.com'],
-    ['大先生 AI','chat.zju.edu.cn'],['谷歌学术','scholar.google.com'],['中国知网','www.cnki.net','cnki']]],
+    ['谷歌学术','scholar.google.com'],['中国知网','www.cnki.net','cnki']]],
   degree:['培养与学位',[
     ['研究生教务','yjsy.zju.edu.cn/user/login','选课 课表 成绩 奖助 论文提交 学籍 学位 教务网'],['培养方案','yjsy.zju.edu.cn/open/pyfacx'],['研在浙大','research.zju.edu.cn','科研工作台'],
     ['学在浙大','courses.zju.edu.cn','课程 作业'],['智云课堂','classroom.zju.edu.cn','回放'],['浙大校历','ugrs.zju.edu.cn/28218/list.htm'],
@@ -508,7 +519,7 @@ const extra=[
 const classicRows=[...Object.values(groups).flatMap(g=>g[1]),...extra];
 function lookupRow(keys){return keys.map(key=>classicRows.find(([n])=>n===key))}
 groups.findpapers=['学术检索',lookupRow(['谷歌学术','中国知网','求是学术','数据库导航','文献传递','arXiv'])];
-groups.classroom=['浙大 · 教学',lookupRow(['学在浙大','本科教务','大先生 AI','图书馆预约','智云课堂','网上报名','研究生教务','研在浙大','PTA','素质拓展','教室借用','教师主页','查老师','竞赛管理','国际交流'])];
+groups.classroom=['浙大 · 教学',lookupRow(['学在浙大','本科教务','查老师','图书馆预约','智云课堂','网上报名','研究生教务','研在浙大','PTA','素质拓展','教室借用','教师主页','竞赛管理','国际交流'])];
 groups.network=['浙大 · 信息化服务',lookupRow(['RVPN','WebVPN','上网认证','正版软件','浙大邮箱','网费管理','浙大云盘','浙大语雀','浙大表单','服务平台','校务服务','综合服务网','信息中心','开源镜像','ZJU Git'])];
 groups.living=['浙大 · 其它',lookupRow(['CC98','常用电话','校友圈','浙大校历','ETA','班车查询','团在浙大','财务报销','就业服务','校园地图','本科生院','浙大图书馆','心理健康中心','浙大后勤','就餐指数'])];
 const classicNames={'本科教务':'教务网(本)','研究生教务':'教务网(研)','教师主页':'教师信息查询','素质拓展':'素质拓展网','服务平台':'浙大服务平台','校务服务':'校务服务网','信息中心':'信息技术中心','开源镜像':'浙大开源镜像','财务报销':'计财处','校友圈':'朵朵校友圈'};
@@ -572,13 +583,13 @@ const numericIds=["2","3","4","5","6","7","8","9","10","12","13","14","15","16",
 let personal=new Map();
 function acceptLinks(items){
  if(!Array.isArray(items))return;
- for(const raw of items.slice(0,300)){
+ for(const raw of items){
   const hit=importedLink(raw);if(hit)personal.set(JSON.stringify(hit),hit)
  }
 }
 function mergeLocal(){
  acceptLinks(read('custom'));
- if(location.origin===primaryOrigin){
+ if(location.origin===primaryOrigin||location.origin==='http://nav.jiepeng.tech'){
    try{acceptLinks(oldLinks(numericIds))}catch{}
  }
 }
@@ -604,6 +615,30 @@ function addPersonal(){
  for(const {n,u} of personal.values())section.lastChild.append(anchor(n,u));
  $('board').append(section)
 }
+$('readFile').onclick=()=>$('copyFile').click();
+$('saveFile').onclick=()=>{
+ const items=[...personal.values()];
+ if(!items.length){$('transferStatus').textContent='没有已迁入的自定义链接。';return}
+ const a=document.createElement('a');a.download='my-links.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+};
+$('copyFile').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ e.target.value='';
+ const status=$('transferStatus');
+ if(file.size>4*1024*1024){status.textContent='文件超过 4 MB，请选择较小的备份。';return}
+ try{
+  const data=JSON.parse(await file.text());
+  if(!Array.isArray(data)||data.length>1000||!data.every(importedLink))throw Error();
+  mergeLocal();const old=new Map(personal);
+  acceptLinks(data);
+  try{localStorage.setItem(storage+'custom',JSON.stringify([...personal.values()]))}
+  catch{personal=old;status.textContent='浏览器无法保存，本次没有导入。';return}
+  populateChoices();render();
+  status.textContent='新增 '+(personal.size-old.size)+' 个自定义链接。'
+ }catch{status.textContent='请使用导航页导出的链接备份文件。'}
+};
 function receivePrevious(){
  if(location.origin!==primaryOrigin||embed)return;
  const key=params.get('move');
