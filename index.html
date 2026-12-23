@@ -456,7 +456,18 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 #rowEditor details .link-actions,#groupEditor details .group-actions{margin-top:6px}
 #rowEditor .remove-link,#groupEditor .del-group{color:#b73c29}
 .c #rowEditor .remove-link,.c #groupEditor .del-group{color:#ffb19b}
-#board .blank{grid-column:1/-1;border:1px dashed var(--line);padding:22px;justify-content:center;gap:8px}
+#home .add-slot{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;min-width:0;color:var(--accent);border:1px dashed color-mix(in srgb,var(--accent) 44%,var(--line));border-radius:6px;background:color-mix(in srgb,var(--face) 88%,transparent);scroll-margin-bottom:110px;font:500 14px/1.4 var(--sans)}
+#home .add-slot::before{content:'';width:16px;height:16px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat}
+#home .add-slot:is(:hover,:focus-visible){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--face))}
+#home .add-category{min-height:144px;flex-direction:column;gap:13px;border-radius:12px;align-self:stretch}
+#home .add-category::before{width:30px;height:30px}
+#home .add-slot:only-child{grid-column:1/-1}
+#home #quick .add-slot{min-height:44px}
+.a #home .sites .add-slot{background:var(--face);border-radius:0}
+.e #home .sites .add-slot{min-height:45px;border-radius:2px}
+.e #home [data-section=classroom] .add-slot:not(:only-child){grid-column:span 2}
+@media(min-width:741px){.e #home #quick .add-slot{min-height:27px;width:34px;border-radius:4px}}
+@media(max-width:740px){#home .add-category{min-height:112px}.e #home #quick .add-slot{min-height:38px}}
 #quick:empty{display:none}
 .editing #quick:empty,.grabbing #quick:empty{display:grid;min-height:40px}
 #quick:empty:after{content:"拖入网址，或通过「更多」添加常用";grid-column:1/-1;align-self:center;text-align:center;color:var(--muted);font-size:12px}
@@ -1081,11 +1092,7 @@ function saving(){
 }
 function emptyGroup(){
  if(!noForm())return;
- remember();
- let n=1;while(draft.sections.some(g=>g.name==='新分类 '+n))n++;
- const g={k:keyForNew(),name:'新分类 '+n,rows:[]};
- draft.sections.push(g);
- setExtras(false);render();focusGroup(g.k);openGroup(draft.sections.length-1)
+ setExtras(false);openGroup(-1)
 }
 function order(array,from,to){
  const [entry]=array.splice(from,1);array.splice(to,0,entry)
@@ -1112,19 +1119,25 @@ function openGroup(i,showActions=false){
  if(!noForm())return;
  const group=draft.sections[i],dialog=$('groupEditor'),form=dialog.querySelector('form'),name=$('groupName');
  const find=key=>form.querySelector('.'+key);
- name.value=group.name;$('groupOptions').open=showActions;
+ $('groupTitle').textContent=group?'编辑分类':'添加分类';
+ $('groupOptions').hidden=!group;$('groupOptions').open=showActions;
+ name.value=group?.name||'';name.placeholder='输入分类名称';
  const close=()=>dialog.close();
  function applyTitle(){
    const title=name.value.trim();
    if(!title)return false;
-   if(title!==group.name){remember();group.name=title}
+   if(!group){
+    remember();draft.sections.push({k:keyForNew(),name:title,rows:[]});
+   }else if(title!==group.name){remember();group.name=title}
    return true
  }
  find('back').onclick=close;
  form.onsubmit=e=>{
    e.preventDefault();if(!applyTitle()){name.focus();return}
-   close();render();focusGroup(group.k);message('分类名称已更新，点击保存应用。');
+   close();render();focusGroup(group?.k||draft.sections.at(-1).k);
+   message(group?'分类名称已更新，点击保存应用。':'分类已添加，点击分类下方的加号添加网址。');
  };
+ if(!group){dialog.showModal();name.focus();return}
  find('add-link').onclick=()=>{if(!applyTitle()){name.focus();return}close();render();openRow(i,-1)};
  find('stock-group').hidden=group.k.startsWith('u-');
  find('stock-group').onclick=()=>{close();changeGroup(i,'restore')};
@@ -1170,6 +1183,7 @@ function cell(item,i,j){
  return el
 }
 function pinColumns(count){
+ if(draft)count++;
  for(const [name,max] of [['wide',8],['small',3]]){
    const cols=count?Math.ceil(count/Math.ceil(count/max)):1;
    $('quick').style.setProperty('--'+name,cols)
@@ -1180,10 +1194,16 @@ $('resetPins').onclick=()=>{
  if(!noForm())return;
  remember();draft.pins=copy(state[mode].defaults);setExtras(false);render();message('已还原此身份的常用网址。可以撤销。')
 };
+function addSlot(label,action,category=false){
+ const el=control(category?'add-slot add-category':'add-slot',label,action);
+ if(!category)el.textContent='';
+ return el
+}
 function paintSections(){
  const data=draft||view,board=$('board');
  pinColumns(data.pins.length);
  $('quick').replaceChildren(...data.pins.map((r,j)=>cell(r,-1,j)));
+ if(draft)$('quick').append(addSlot('添加常用网址',()=>openRow(-1,-1)));
  board.replaceChildren();
  const custom=data.sections.some(g=>g.k.startsWith('u-'))||data.sections.findIndex(g=>g.k==='findpapers')!==3;
  board.classList.toggle('custom-layout',custom);
@@ -1198,12 +1218,14 @@ function paintSections(){
    const grid=document.createElement('div');grid.className='sites';
    grid.append(...g.rows.map((item,j)=>cell(item,i,j)));
    s.append(grid);
-   if(!g.rows.length){
-     grid.append(control('dummylink','＋ 添加网址',()=>{if(!draft)startEdit();openRow(i,-1)}))
+   if(draft){
+     grid.append(addSlot('在「'+g.name+'」添加网址',()=>openRow(i,-1)))
+   }else if(!g.rows.length){
+     grid.append(control('dummylink','＋ 添加网址',()=>{startEdit();openRow(i,-1)}))
    }
    board.append(s)
  });
- if(!data.sections.length)board.append(control('blank','＋ 添加分类',()=>{startEdit();emptyGroup()}));
+ if(draft||!data.sections.length)board.append(addSlot('添加分类',()=>{if(!draft)startEdit();emptyGroup()},true));
  if(draft){
    $('undoNav').disabled=!undo.length;
    const all=newLayout(true).sections;
@@ -1420,12 +1442,13 @@ function pageRect(el){
 }
 function measureZones(g){
  if(g.group){
-   g.blocks=Array.from($('board').children,el=>pageRect(el));return
+   g.blocks=Array.from($('board').querySelectorAll(':scope > section'),pageRect);return
  }
  g.zones=[...g.lists].map(([i,parent])=>{
    const region=pageRect(i===-1?parent:parent.closest('section'));
    const slots=Array.from(parent.children).filter(el=>el===g.gap||el.hasAttribute('data-j')).map(el=>({rect:pageRect(el),slot:el===g.gap}));
-   return {i,region,slots}
+   const add=parent.querySelector('.add-slot');
+   return {i,region,slots,end:add&&pageRect(add)}
  })
 }
 function distance(b,x,y){
@@ -1447,6 +1470,7 @@ function pointerSlot(g){
  const zone=g.zones[nearest(g.zones,z=>z.region,x,y,14)];
  if(!zone)return null;
  const {i,slots}=zone;
+ if(zone.end&&distance(zone.end,x,y)===0)return {i,j:slots.length};
  if(!slots.length)return {i,j:0};
  const last=slots.at(-1).rect;
  const idx=nearest(slots,s=>s.rect,x,y);
@@ -1479,7 +1503,7 @@ function showSlot(g,target){
  if(target){
    const to=g.group?$('board'):g.lists.get(target.i);
    const copyMode=!g.group&&target.i!==g.i&&(g.i===-1||target.i===-1);
-   const tileNodes=g.group?[...to.children]:[...to.querySelectorAll(':scope > [data-j]')];
+   const tileNodes=[...to.querySelectorAll(g.group?':scope > section':':scope > [data-j]')];
    const twin=copyMode?tileNodes.find(t=>g.row(target.i)[Number(t.dataset.j)].u===g.row(g.i)[g.j].u):null;
    if(!copyMode){
      g.beforeSource=document.createComment('origin');g.grab.replaceWith(g.beforeSource)
@@ -1505,9 +1529,9 @@ function showSlot(g,target){
      if(target.i===-1&&theme==='e'&&innerWidth>740)gap.style.width=Math.min(165,Math.max(63,g.width))+'px'
    }
    g.gap=gap;
-   to.insertBefore(gap,others[pos]||null)
+   to.insertBefore(gap,others[pos]||to.querySelector(':scope > .add-slot'))
  }
- if(!g.group)pinColumns($('quick').children.length);
+ if(!g.group)pinColumns($('quick').querySelectorAll('[data-j],.drag-gap').length);
  measureZones(g);
  shiftNeighbours(first,positions(),g.group)
 }
