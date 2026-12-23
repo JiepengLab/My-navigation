@@ -2,6 +2,10 @@
 <html lang="zh-CN"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>求是导航</title>
+<script src="legacy.js"></script>
+<script>
+if(typeof Legacy!=='undefined' && Legacy.useClassic())location.replace('./classic.html');
+</script>
 <meta name="description" content="面向浙大本科生、研究生和科研人员的非官方导航，提供教务、校园生活、科研与校外访问入口。">
 <meta name="referrer" content="no-referrer"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23195442%22/%3E%3Cpath fill=%22white%22 d=%22M5 7l10 4v15L5 22zm12 4 10-4v15l-10 4z%22/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box}
@@ -12,7 +16,7 @@ button,input,select{background:none;border:none;padding:0;min-width:0}
 [hidden]{display:none!important}button:hover,a:hover{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;z-index:2}
 svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
-.flex,nav,button,.brand,.tools,.tools a,form,#quick a,h2,footer,.line,.engine,.head,.clock,.sites a{display:flex;align-items:center}
+.flex,nav,button,.brand,.tools,.tools a,form:where(#search),#quick a,h2,footer,.line,.engine,.head,.clock,.sites a{display:flex;align-items:center}
 button,.tools a{gap:6px}
 .frame{width:min(1180px,92%);margin:auto}
 header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:84px}
@@ -26,9 +30,9 @@ nav button[aria-pressed=true]{color:var(--accent);font-weight:650}
 .clock{gap:19px}
 time{font:500 56px/1 Arial,sans-serif;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
 #date{white-space:nowrap;color:var(--muted);font-size:13px;line-height:1.7}
-form{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--face);padding:6px 7px 6px 20px;gap:16px;min-height:54px}
-form:focus-within{outline:2px solid var(--accent);outline-offset:2px}
-form input{flex:1;outline:none!important}
+form:where(#search){flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--face);padding:6px 7px 6px 20px;gap:16px;min-height:54px}
+form:where(#search):focus-within{outline:2px solid var(--accent);outline-offset:2px}
+form:where(#search) input{flex:1;outline:none!important}
 input::placeholder{color:var(--muted);opacity:.85}
 .engine{position:relative;border-right:1px solid var(--line);padding-right:15px}
 .engine select{appearance:none;padding:2px 21px 2px 0;font-size:14px}
@@ -96,9 +100,9 @@ dialog .bottom .go{padding:10px 28px}#err{color:var(--accent)}
 .a .line{margin:23px 0 28px;gap:5%}
 .a time{font:750 72px/.98 Arial;color:var(--accent);letter-spacing:-.07em}
 .a #date{font-size:14px;color:var(--dark);font-weight:500;line-height:1.6}
-.a form{border:1.5px solid #222631;border-radius:0;padding:0 0 0 20px;min-height:53px}
-.a form .go{align-self:stretch;border-radius:0;width:65px;background:var(--dark)}
-.a form .go:hover{background:var(--accent)}
+.a form:where(#search){border:1.5px solid #222631;border-radius:0;padding:0 0 0 20px;min-height:53px}
+.a form:where(#search) .go{align-self:stretch;border-radius:0;width:65px;background:var(--dark)}
+.a form:where(#search) .go:hover{background:var(--accent)}
 .a #quick{gap:0;border:1px solid var(--accent);background:var(--accent)}
 .a #quick a{min-height:56px;background:var(--accent);border:none;color:white}
 .a #quick a:hover{background:#0b2b94}
@@ -127,8 +131,8 @@ dialog .bottom .go{padding:10px 28px}#err{color:var(--accent)}
 .b .clock{display:none}
 .b .line{position:relative;isolation:isolate;min-height:141px;margin:0;justify-content:center;gap:0}
 .b .ornaments{display:block;width:100%;height:100%;pointer-events:none;position:absolute;z-index:-1;color:#496e53;top:0}
-.b form{max-width:57%;border-radius:100px;padding:6px 8px 6px 25px;min-height:54px;box-shadow:0 4px 16px #152f1909;border:1px solid #94a891}
-.b .go{border-radius:100px}.b form .go{padding:12px}
+.b form:where(#search){max-width:57%;border-radius:100px;padding:6px 8px 6px 25px;min-height:54px;box-shadow:0 4px 16px #152f1909;border:1px solid #94a891}
+.b .go{border-radius:100px}.b form:where(#search) .go{padding:12px}
 .b h2{font:700 18px/1.4 var(--serif);letter-spacing:.1em}
 .b #quick{gap:12px}
 .b #quick a{min-height:66px;background:#e7eddf;border:1px solid #bbc9af;border-radius:11px;color:#173b2b;font-weight:500}
@@ -156,7 +160,7 @@ dialog .bottom .go{padding:10px 28px}#err{color:var(--accent)}
 .c .dial{display:block;width:68px;height:68px;order:-1}
 .c time{font:550 36px/1 "Segoe UI",sans-serif;letter-spacing:-.04em}
 .c #date{font-size:12px;display:flex;margin-top:4px;gap:6px}.c #date br{display:none}
-.c form{grid-row:2;grid-column:2;background:#181d23;border-color:#39434e;padding:6px 7px 6px 18px;min-height:52px;border-radius:11px}
+.c form:where(#search){grid-row:2;grid-column:2;background:#181d23;border-color:#39434e;padding:6px 7px 6px 18px;min-height:52px;border-radius:11px}
 .c .go{color:#101604}
 .c #home>.head{grid-row:3;grid-column:1;margin:0;align-self:start;padding:0 3px}
 .c .head button{font-size:12px}
@@ -187,8 +191,8 @@ dialog .bottom .go{padding:10px 28px}#err{color:var(--accent)}
 .d .poster{display:block;height:124px;width:220px;position:absolute;left:22%;top:-12px;z-index:-1;transform:rotate(-9deg)}
 .d time{font:900 49px/1 Arial;letter-spacing:-.065em}
 .d #date{font-size:13px;font-weight:650;color:var(--dark)}
-.d form{margin-left:auto;max-width:62%;border:1.5px solid var(--dark);border-radius:100px;min-height:52px;background:#fffefb}
-.d form .go{border-radius:100px;padding:11px;background:var(--dark)}
+.d form:where(#search){margin-left:auto;max-width:62%;border:1.5px solid var(--dark);border-radius:100px;min-height:52px;background:#fffefb}
+.d form:where(#search) .go{border-radius:100px;padding:11px;background:var(--dark)}
 .d h2{font-weight:750;font-size:17px}
 .d #home>.head{margin:0 1px 10px}
 .d #quick{gap:14px}
@@ -233,7 +237,7 @@ dialog .bottom .go{padding:10px 28px}#err{color:var(--accent)}
 .a #quick a:nth-child(n+4){border-top:1px solid #ffffff75}.a #quick a:nth-child(4){border-left:none}
 .a time{font-size:54px}.a .line{gap:30px}
 .b .brand{font-size:19px}.b nav{gap:6px}.b nav button{font-size:14px}
-.b .ornaments{height:80%;top:10%}.b form{max-width:62%}
+.b .ornaments{height:80%;top:10%}.b form:where(#search){max-width:62%}
 .d .poster{display:none}.d time{font-size:42px}.d .line{padding:14px}
 .d .brand{font-size:24px}.d nav button{padding:0 10px}
 }
@@ -252,8 +256,8 @@ nav button,.a nav button,.b nav button,.c nav button,.d nav button{justify-conte
 .clock,.c .clock,kbd,.b .ornaments{display:none}
 .line,.a .line,.b .line,.c .line,.d .line{min-height:0;margin:20px 0;gap:0}
 .d .line{padding:0;box-shadow:none;border:none;background:none;overflow:visible}
-form,.b form,.c form,.d form{max-width:100%;padding:5px 6px 5px 12px;gap:9px;min-height:46px;font-size:14px}
-.b form .go,.d form .go,.go{padding:9px 11px}.a form{padding-left:12px;min-height:46px}.a form .go{width:44px}
+form:where(#search),.b form:where(#search),.c form:where(#search),.d form:where(#search){max-width:100%;padding:5px 6px 5px 12px;gap:9px;min-height:46px;font-size:14px}
+.b form:where(#search) .go,.d form:where(#search) .go,.go{padding:9px 11px}.a form:where(#search){padding-left:12px;min-height:46px}.a form:where(#search) .go{width:44px}
 .engine{padding-right:9px}.engine select{padding-right:16px;font-size:13px}.engine svg{right:9px}
 .head,.a #home>.head{margin-bottom:10px}
 h2,.b h2,.a h2,.d h2{font-size:16px}
@@ -289,10 +293,10 @@ body[data-mode="ug"] footer a[href^="https://zjutools"]{display:none}
 .e nav button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -11px;height:2px;background:#417fbe}
 .e .clock,.e kbd,.e section h2 .num,.e #home>.head h2,.e #quick svg{display:none}
 .e .line{margin:clamp(38px,8.8vh,81px) 0 6px;justify-content:center}
-.e form{flex:0 1 650px;border:1px solid #ddd;min-height:50px;border-radius:10px;gap:14px;padding:0 0 0 16px}
-.e form .go{background:transparent;color:#2878cf;border-radius:0 10px 10px 0;border-left:1px solid #ddd;align-self:stretch;padding:0 26px}
-.e form .go:hover{color:white;background:#458bdb}
-.e form .go svg{display:none}.e form .go:after{content:'GO';font:bold 16px Arial}
+.e form:where(#search){flex:0 1 650px;border:1px solid #ddd;min-height:50px;border-radius:10px;gap:14px;padding:0 0 0 16px}
+.e form:where(#search) .go{background:transparent;color:#2878cf;border-radius:0 10px 10px 0;border-left:1px solid #ddd;align-self:stretch;padding:0 26px}
+.e form:where(#search) .go:hover{color:white;background:#458bdb}
+.e form:where(#search) .go svg{display:none}.e form:where(#search) .go:after{content:'GO';font:bold 16px Arial}
 .e #home{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0}
 .e #quick{order:1;display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:4px}
 .e #quick a,.e #home>.head button{font:400 13px/1.4 "Microsoft YaHei",sans-serif;min-height:27px;padding:3px 9px;border:none;background:transparent;color:#556575}
@@ -337,7 +341,7 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 .e .brand{font-size:20px}.e .markE{width:29px;height:29px}
 .e nav{gap:0;border-bottom:1px solid #d2d2d2}
 .e nav button[aria-pressed=true]:after{bottom:-1px}
-.e .line{margin:19px 0 9px}.e form{min-height:46px;gap:8px;padding-left:11px}.e form .go{padding:0 13px}
+.e .line{margin:19px 0 9px}.e form:where(#search){min-height:46px;gap:8px;padding-left:11px}.e form:where(#search) .go{padding:0 13px}
 .e #board{grid-template-columns:1fr;margin-top:20px}.e #quick{display:grid;width:100%;gap:4px}.e #quick a{background:#fafafa;border:1px solid #ddd;min-height:38px}.e #home>.head{margin:4px 0 0 auto}
 .d .tools,.a .tools,.c .tools,.b .tools,.e .tools{gap:13px;font-size:13px}.b .tools button{font-size:13px}
 #overview{grid-template-columns:1fr;padding:10px 14px 30px;gap:23px}
@@ -412,115 +416,60 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 #board.custom-layout section[data-section=findpapers]{grid-column:auto}
 #board.custom-layout section[data-section=learn]{grid-column:auto}
 #board.custom-layout section[data-section=learn] .sites{grid-template-columns:1fr}
-#editBar{position:sticky;top:0;z-index:40;background:var(--face);color:var(--dark);border-bottom:1px solid var(--line);box-shadow:0 4px 15px #181a2210}
-.edit-inner,#editTip{width:min(1180px,94%);margin:auto;display:flex;align-items:center;gap:10px;font-size:14px}
-.edit-inner{padding:10px 0}
-#editTip{padding:0 0 10px;color:var(--muted);font-size:13px;line-height:1.4}
+#editBar{position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--face);color:var(--dark);border-top:1px solid var(--line);box-shadow:0 -4px 18px #181a2210;padding-bottom:env(safe-area-inset-bottom,0px)}
+.edit-inner,#editTip{width:min(1180px,94%);margin:auto;font-size:14px}
+.edit-inner{display:flex;align-items:center;gap:8px;padding:8px 0}
+#editTip{padding:0 0 9px;color:var(--muted);font-size:12px;line-height:1.4}
 #editTip.warn,.link-error{color:#b73c29}
 .c #editTip.warn,.c .link-error{color:#ffb19b}
-.edit-inner b{padding-right:12px}
+.edit-inner b{margin-right:6px}
 .stretch{flex:1}
-.edit-inner button,.link-actions button,.group-actions button,#extras button{padding:7px 12px;border-radius:7px;justify-content:center}
-#editBar button:not(.go):hover,.group-actions button:not(:disabled):hover,.link-actions button:not(.go):hover,.group-tools button:not(:disabled):hover{background:color-mix(in srgb,var(--accent) 10%,var(--face));color:var(--accent)}
-.edit-inner .go{min-width:76px}
-#addGroup{border:1px solid var(--line);color:var(--accent);font-weight:600}
+.edit-inner button,.link-actions button,.group-actions button,#extras button{padding:7px 12px;border-radius:6px;justify-content:center}
+#editBar button:not(.go):hover,.group-actions button:not(:disabled):hover,.link-actions button:not(.go):hover{background:color-mix(in srgb,var(--accent) 10%,var(--face));color:var(--accent)}
+.edit-inner .go{min-width:66px}
 .editing button:disabled{opacity:.38;cursor:default}
-#extras{position:absolute;max-height:65vh;overflow:auto;top:54px;left:max(12px,calc(50% - 460px));background:var(--face);width:min(360px,92vw);padding:14px;border-radius:10px;border:1px solid var(--line);box-shadow:0 14px 38px #121a2426;color:var(--dark);font-size:14px}
+#extras{position:absolute;max-height:min(60vh,420px);overflow:auto;bottom:calc(100% + 6px);left:max(12px,calc(50% - 590px));background:var(--face);width:min(360px,92vw);padding:14px;border-radius:10px;border:1px solid var(--line);box-shadow:0 10px 30px #121a2426;color:var(--dark);font-size:14px}
 #extras button{font-size:13px}
 #restoreLabel{display:flex;gap:10px;align-items:center;padding:8px 12px;font-size:13px}
 #restoreLabel select{flex:1;border:1px solid var(--line);padding:6px;background:var(--face)}
 #carry{border-top:1px solid var(--line);margin:8px 0 0;padding:12px;cursor:default;color:var(--muted);font-size:13px}
 #carry summary{cursor:pointer}
 #carry .flex{flex-wrap:wrap}
-.editing .line,.editing .clock,.editing #search,.editing header,.editing #editNav,.editing .head button,.editing footer{display:none}
-.editing #home>.head{margin:18px 0 10px}
-.editing #quick{margin-top:0;gap:6px;background:none;border:0}
-.e.editing #home>.head{display:none}
-.e.editing #quick{margin:18px auto 0;width:100%;display:grid}
-.e.editing{background:var(--paper)}
-.editing #board{align-items:start;gap:22px 18px}
-.c.editing #quick{margin-top:64px}
-.c.editing #board{margin-top:22px}
-.c.editing #home>.head{margin-top:24px}
-.editing #board section{background:var(--face);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0;box-shadow:none}
-.d.editing #board section{background:var(--color)}
-.editing #board .sites{gap:5px;grid-template-columns:repeat(3,minmax(0,1fr));background:none;border:0;min-height:46px}
-.editing #board [data-section=findpapers] .sites{grid-template-columns:repeat(2,minmax(0,1fr))}
-.editing #board [data-section=learn] .sites{grid-template-columns:1fr}
-.group-tools,.group-actions,.link-actions{display:flex;align-items:center;gap:4px}
-.group-tools{margin-bottom:10px}
-.group-tools button{width:26px;height:32px;justify-content:center;border-radius:5px;flex:none}
-.group-tools svg{height:16px;width:16px}
-.group-tools .drag-group{width:24px;color:var(--muted);touch-action:none;cursor:grab}
-.group-tools .drag-group svg{width:18px;height:18px}
-.group-tools .del-group,.remove-link:hover{color:#bc4336}
-.c .group-tools .del-group,.c .remove-link:hover{color:#ff9d92}
-.group-name{border:1px solid transparent;flex:1;width:0;padding:5px 4px;min-width:0;font-size:15px;font-weight:650;border-radius:5px}
-.group-name:hover,.group-name:focus{border-color:var(--line);background:var(--face)}
-.group-actions{justify-content:space-between;margin-top:8px}
-.group-actions button{font-size:13px;padding:6px 7px}
-.group-actions .add-link{color:var(--accent);font-weight:550}
-.group-actions .stock-group{color:var(--muted);font-size:12px}
-.d .group-actions button{color:var(--dark)}
-.editing #board .tile,.editing #quick .tile{position:relative;display:flex;align-items:stretch;background:color-mix(in srgb,var(--face) 94%,var(--dark));color:var(--dark);border:1px solid var(--line);border-radius:6px;min-height:46px;font-size:13px;user-select:none;touch-action:none;cursor:grab;min-width:0;line-height:1.3;box-shadow:none}
-.editing #quick .tile{background:var(--face);min-height:50px;align-items:center;justify-content:center;border-color:var(--accent);color:var(--accent)}
-.editing #quick .tile svg{flex:none;margin-right:7px}
-.tile .tile-open{flex:1;display:flex;justify-content:center;align-items:center;padding:9px 19px 9px 6px;touch-action:none;color:inherit;cursor:grab;min-width:0;white-space:normal;word-break:break-word}
-.tile .remove-link{width:23px;height:25px;position:absolute;top:0;right:0;justify-content:center;color:var(--muted);border-radius:5px}
-.tile .remove-link svg{width:14px;height:14px}
-.tile .remove-link:hover{background:var(--face)}
-.editing #board .tile:hover,.editing #quick .tile:hover,.editing #board .tile.selected,.editing #quick .tile.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--face))}
-.editing #board .sites:empty{border:1px dashed var(--line);border-radius:6px}
-.editing #board .sites:empty:before{content:"拖放网址到这里";grid-column:1/-1;align-self:center;text-align:center;color:var(--muted);font-size:13px;padding:12px}
-.edit-link{padding:12px;margin-top:8px;background:var(--face);border:1px solid var(--accent);border-radius:8px;color:var(--dark);display:grid;grid-template-columns:minmax(0,1fr);gap:9px;scroll-margin:124px 0 18px}
-.edit-link input,.edit-link select{width:100%;border:1px solid var(--line);padding:9px;background:var(--face);border-radius:5px;font-size:14px}
-.edit-link .panel-title{font-size:14px}
-.link-actions button{padding:7px 9px;font-size:13px}
-.link-error{font-size:13px}
-#quick>.edit-link{grid-column:1/-1;width:min(100%,520px);margin:6px auto}
-.c.editing #quick>.edit-link{width:100%}
-.c .link-actions{flex-wrap:wrap}
+.editing{padding-bottom:100px}
+#editNav[aria-pressed=true]{color:var(--accent)}
+#editNav[aria-pressed=true] svg{opacity:.75}
+#board .group-title{display:inline;text-align:left;line-height:inherit;letter-spacing:inherit;touch-action:none;cursor:grab}
+#board .group-title:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#board .group-title:active{cursor:grabbing}
+.editing #board h2{touch-action:none}
+.editing #board [data-j],.editing #quick [data-j]{touch-action:none;cursor:grab}
+.editing #board [data-j]:hover,.editing #quick [data-j]:hover{outline:1px dashed var(--accent);outline-offset:-1px}
+#board .group-menu{font-size:19px;line-height:1}
+#board .group-menu:hover{box-shadow:0 0 0 1px var(--line)}
+#rowEditor form,#groupEditor form{display:grid;gap:13px;padding:0;border:0;background:transparent;outline:none}
+#rowEditor label,#groupEditor label{margin:0}
+#rowEditor label input,#rowEditor label select,#groupEditor label input{display:block}
+#rowEditor .panel-title,#groupEditor h2{margin:0 0 3px}
+#rowEditor .link-actions,#groupEditor .group-actions{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+#rowEditor details,#groupEditor details{font-size:13px}
+#rowEditor details summary,#groupEditor details summary{color:var(--muted);cursor:pointer}
+#rowEditor details .link-actions,#groupEditor details .group-actions{margin-top:6px}
+#rowEditor .remove-link,#groupEditor .del-group{color:#b73c29}
+.c #rowEditor .remove-link,.c #groupEditor .del-group{color:#ffb19b}
 #board .blank{grid-column:1/-1;border:1px dashed var(--line);padding:22px;justify-content:center;gap:8px}
-@media(min-width:941px) and (max-width:1150px){.editing #board{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1101px){.c.editing .frame{grid-template-rows:0 0 auto}.c.editing #quick>.edit-link{padding:8px}.c.editing .link-actions button{padding:6px 5px}}
-@media(max-width:1100px){.c.editing #quick{margin-top:0}.c.editing #board{margin-top:20px}}
-@media(max-width:740px){
- .edit-inner{gap:4px;width:96%;padding:8px 0}.edit-inner b{display:none}.edit-inner button,.edit-inner .go{font-size:13px;padding:8px 9px;min-width:0}
- #editTip{font-size:12px;width:93%;padding-bottom:8px}.editing #board{grid-template-columns:1fr;gap:16px;margin:20px 0}
- .tile .remove-link{width:24px;height:30px}
- .editing #quick .tile{flex-direction:column;gap:3px;padding:7px 3px}.editing #quick .tile svg{margin:0}
- .group-tools button,.group-tools .drag-group{height:36px;width:31px}
- .edit-link input,.group-name{font-size:16px}
- .editing #board .tile{min-height:51px}
- .group-actions button{padding:8px}
-}
-@media(max-width:360px){.edit-inner button,.edit-inner .go{padding:8px 6px;font-size:12px}.group-tools button{width:25px}.link-actions button{padding:7px}}
-
-
-/* Variable-length shortcut grid */
-#home>.head .pin-actions{display:none}
-.editing #home>.head .pin-actions{display:flex;align-items:center;gap:13px}
-.editing #home>.head .pin-actions button{display:flex;align-items:center;color:var(--accent);background:none;font-size:13px;font-weight:550;padding:5px 2px}
-.editing #home>.head .pin-actions #resetPins{font-weight:400;color:var(--muted)}
-.editing #home>.head h2{display:flex;font-size:16px}
-.e.editing #home>.head{display:flex;order:0;margin:16px 0 9px;flex-basis:100%}
-.e.editing #quick{margin-top:0}
-.c.editing #home>.head{flex-wrap:wrap;gap:5px}
-.editing #quick .tile{align-items:stretch;justify-content:center;flex-direction:row;padding:0}
-.editing #quick .tile-open{padding:8px 22px 8px 7px;overflow-wrap:anywhere}
-.editing #quick .remove-link svg{margin:0;color:var(--muted);width:14px;height:14px}
-.editing #quick .remove-link:hover svg{color:var(--accent)}
 #quick:empty{display:none}
-.editing #quick:empty,.grabbing #quick:empty{display:grid;min-height:55px;border:1px dashed var(--accent);border-radius:9px;padding:8px}
-#quick:empty:after{content:"拖入网址，或点击添加常用";grid-column:1/-1;align-self:center;text-align:center;color:var(--muted);font-size:13px}
-.a:not(.editing) #quick{border:none;gap:1px;background:transparent}
+.editing #quick:empty,.grabbing #quick:empty{display:grid;min-height:40px}
+#quick:empty:after{content:"拖入网址，或通过「更多」添加常用";grid-column:1/-1;align-self:center;text-align:center;color:var(--muted);font-size:12px}
+.a #quick{border:none;gap:1px;background:transparent}
 .a #quick a{border:none!important}
-#quick a,#quick .tile{min-width:0;overflow-wrap:anywhere}
+#quick a{min-width:0;overflow-wrap:anywhere}
 .c #quick a:after{content:counter(hot,decimal-leading-zero)}
-@media(min-width:1101px){.c.editing #quick{margin-top:102px}.c.editing #home>.head{flex-direction:column;align-items:start}}
 @media(min-width:941px){#home #quick{grid-template-columns:repeat(var(--wide,6),minmax(0,1fr))}}
 @media(max-width:940px){#home #quick{grid-template-columns:repeat(var(--small,3),minmax(0,1fr))}}
-@media(max-width:740px){.editing #quick .tile{min-height:53px}.editing #home>.head .pin-actions{gap:10px}}
+@media(max-width:740px){
+ .edit-inner{gap:4px;width:96%}.edit-inner b{display:none}.edit-inner button,.edit-inner .go{font-size:13px;padding:7px 9px;min-width:0}
+ #editTip{font-size:12px;width:93%}#rowEditor input,#groupEditor input{font-size:16px}
+}
 /* The lifted card is a visual copy, never a second interactive target. */
 :is(.drag-float,.drag-return){position:fixed;top:0;left:0;pointer-events:none;z-index:200;will-change:transform;transform-origin:0 0;isolation:isolate}
 :is(.drag-float,.drag-return),:is(.drag-float,.drag-return) *{pointer-events:none!important}
@@ -544,19 +493,28 @@ body.grabbing .sites{min-height:44px}
 body.grabbing #quick{min-height:30px}
 @media(prefers-reduced-motion:reduce){:is(.drag-float,.drag-return)>div,:is(.drag-float,.drag-return).block>div{transform:none}}
 @media(pointer:fine){#board h2,#board .sites a,#quick a{cursor:grab;user-select:none}#board .sites a:hover,#quick a:hover{cursor:pointer}}
+#oldHomes a{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);color:var(--accent)}
+#oldHomes a:after{content:'→'}
+#status .preview-old{display:inline-flex;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#extras #importGroups{color:var(--accent);font-weight:600}
+@media(max-width:975px){header .tools #change svg{display:none}body header .tools{gap:10px}}
+@media(max-width:415px){header .tools #routeButton svg{display:none}body header .tools{gap:8px}body header .brand .mark{display:none}body header .brand{font-size:17px}}
 </style>
 </head>
 <body><div id="editBar" hidden>
  <div class="edit-inner">
   <b id="editBadge"></b>
-  <button id="addGroup">＋ 添加分类</button>
   <button id="undoNav">撤销</button>
-  <button id="moreNav" aria-expanded="false" aria-controls="extras">更多 ▾</button>
+  <button id="moreNav" aria-expanded="false" aria-controls="extras">更多 ▴</button>
   <span class="stretch"></span>
   <button id="cancelNav">取消</button>
   <button id="saveNav" class="go">保存</button>
  </div>
  <div id="extras" hidden>
+  <button id="importGroups">导入旧版分类</button>
+  <button id="addGroup">添加分类</button>
+  <button id="addPin">添加常用网址</button>
+  <button id="resetPins">还原常用</button>
   <button id="resetNav">恢复当前身份的默认布局</button>
   <label id="restoreLabel">恢复分类<select id="restoreGroup"></select></label>
   <details id="carry"><summary>自定义链接备份</summary>
@@ -572,7 +530,7 @@ body.grabbing #quick{min-height:30px}
 <nav aria-label="切换身份">
 <button data-id="ug">本科生</button><button data-id="grad">研究生</button><button data-id="lab">科研人员</button>
 </nav>
-<div class="tools"><button id="change"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/></svg>外观</button><button id="routeButton" aria-haspopup="dialog">校外访问<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+<div class="tools"><button id="oldButton" aria-haspopup="dialog">旧版</button><button id="change"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/></svg>外观</button><button id="routeButton" aria-haspopup="dialog">校外访问<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
 </header>
 <div class="line"><svg viewBox="0 0 220 120" class="poster" aria-hidden="true"><g stroke="#222" stroke-width="1.7"><path fill="#ff824d" d="M56 9 62 37 89 21 77 46 109 51 83 65 104 88 74 82 78 111 58 89 40 113 38 85 5 95 27 70 1 58 32 51 13 25 44 37Z"/><path fill="#a998f8" d="m133 8 46 36-41 41-39-41Z"/><circle fill="#72c4a7" cx="175" cy="91" r="34"/><path fill="#fff" d="m102 62 5 17 16 5-16 5-5 18-5-18-16-5 16-5z"/></g></svg>
 <svg class="ornaments" aria-hidden="true" viewBox="0 0 1140 145" preserveAspectRatio="none">
@@ -589,12 +547,19 @@ body.grabbing #quick{min-height:30px}
 </div>
 <p hidden id="status" role="status"></p>
 <main>
-<div id="home"><div class="head"><h2>我的常用</h2><button id="editNav"><svg viewBox="0 0 24 24"><path d="M4 15 16 3q1-1 3 1t1 3L8 19l-5 1zM14 5l4 4M12 20h9"/></svg>编辑导航</button><div class="pin-actions"><button id="resetPins">还原常用</button><button id="addPin">＋ 添加常用</button></div></div>
+<div id="home"><div class="head"><h2>我的常用</h2><button id="editNav"><svg viewBox="0 0 24 24"><path d="M4 15 16 3q1-1 3 1t1 3L8 19l-5 1zM14 5l4 4M12 20h9"/></svg>编辑导航</button></div>
 <div id="quick"></div><div id="board"></div></div>
 <div id="results" hidden><div class="head"><h2 id="count" aria-live="polite"></h2><button id="clear">清空搜索</button></div><div id="matches"></div><p id="nothing">未找到匹配站点，可按回车在所选搜索引擎中查找。</p></div>
 </main>
 <footer><span>Cold Ink <span class="optional"> · 非官方校园导航</span></span><div class="flex"><a href="https://ugrs.zju.edu.cn/28218/list.htm" target="_blank" rel="noopener">浙大校历</a><a href="https://zjutools.top/" target="_blank" rel="noopener">Awesome ZJU Tools</a><a href="https://zjuers.com/" target="_blank" rel="noopener">ZJUers <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div></footer>
 </div>
+<dialog id="oldHomes" aria-labelledby="oldTitle">
+<div class="head"><h2 id="oldTitle">切换到旧版</h2><button id="closeOld">关闭</button></div>
+<p>请选原来使用的站点。每个站点会记住你的选择，原有设置仍保存在当前浏览器里。</p>
+<a href="./?view=classic">轻首页 · 主站</a>
+<a href="https://nav-webvpn.jiepeng.tech/?view=classic">轻首页 · 校外版</a>
+<a href="https://zjuers.jiepeng.tech/?view=classic">ZJUers · DIY 版</a>
+</dialog>
 <dialog id="routes" aria-labelledby="routeTitle">
 <div class="head"><h2 id="routeTitle">校外访问</h2><button id="closeRoutes" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
 <div class="route-options">
@@ -620,17 +585,33 @@ body.grabbing #quick{min-height:30px}
 <details id="moreHelp"><summary>如果 WebVPN 没有打开目标网站</summary>
 <p>登录<a id="openPortal" href="https://webvpn.zju.edu.cn/" target="_blank" rel="noreferrer">浙大 WebVPN ↗</a>，在访问跳转框选择 <strong id="protocol"></strong>，输入 <code id="hostName"></code>。<span id="subpath"></span></p>
 </details>
-</div></div><template id="tileForm">
- <div class="edit-link">
-   <strong class="panel-title"></strong>
-   <select aria-label="从导航选择网址" class="choices"></select>
-   <input aria-label="网站名称" class="label-field" placeholder="网站名称" maxlength="250" autocomplete="off">
-   <input aria-label="网址" class="url-field" placeholder="https://" maxlength="8192" inputmode="url" autocomplete="off">
-   <select aria-label="所在分类" class="destination"></select>
+</div></div>
+<dialog id="rowEditor" aria-labelledby="rowTitle">
+ <form class="edit-link">
+   <h2 id="rowTitle" class="panel-title"></h2>
+   <label>名称<input class="label-field" placeholder="网站名称" maxlength="250" autocomplete="off"></label>
+   <label>网址<input class="url-field" placeholder="https://" maxlength="8192" inputmode="url" autocomplete="off"></label>
    <div class="link-error" role="alert" hidden></div>
-   <div class="link-actions"><button class="earlier">前移</button><button class="later">后移</button><button class="reset-pin">还原</button><span class="stretch"></span><button class="back">取消</button><button class="apply go">确定</button></div>
- </div>
-</template>
+   <details class="row-options"><summary>更多操作</summary>
+    <select aria-label="从导航选择网址" class="choices"></select>
+    <select aria-label="所在分类" class="destination"></select>
+    <div class="link-actions"><button type="button" class="earlier">前移</button><button type="button" class="later">后移</button><button type="button" class="reset-pin">还原</button><button type="button" class="remove-link">移除网址</button></div>
+   </details>
+   <div class="link-actions"><span class="stretch"></span><button type="button" class="back">取消</button><button class="apply go">确定</button></div>
+ </form>
+</dialog>
+<dialog id="groupEditor" aria-labelledby="groupTitle">
+ <form>
+  <h2 id="groupTitle">编辑分类</h2>
+  <label>分类名称<input id="groupName" required maxlength="250" autocomplete="off"></label>
+  <details id="groupOptions"><summary>分类操作</summary>
+   <div class="group-actions">
+    <button type="button" class="add-link">添加网址</button><button type="button" class="prev-group">前移</button><button type="button" class="next-group">后移</button><button type="button" class="stock-group">还原此分类</button><button type="button" class="del-group">删除分类</button>
+   </div>
+  </details>
+  <div class="group-actions"><span class="stretch"></span><button type="button" class="back">取消</button><button class="go">确定</button></div>
+ </form>
+</dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -737,21 +718,27 @@ function importedLink(item){
   return {n:item.n.trim(),u:url.href};
  }catch{return null}
 }
-function oldLinks(ids){
- const out=[];
- for(const id of ids){
-   const raw=localStorage.getItem(id);
-   if(!raw)continue;
-   const split=raw.indexOf('|');
-   if(split<1)continue;
-   const item=importedLink({n:raw.slice(0,split),u:raw.slice(split+1).trim()});
-   if(item)out.push(item)
- }
- return out
-}
 const oldSources={webvpn:'https://nav-webvpn.jiepeng.tech',diy:'https://zjuers.jiepeng.tech'};
 const primaryOrigin='https://nav.jiepeng.tech';
-const numericIds=["2","3","4","5","6","7","8","9","10","12","13","14","15","16","17","18","19","20","22","23","24","25","26","27","28","29","30","32","33","34","35","36","37","38","39","40","42","43","44","45","46","47","48","49","50","52","53","54","55","56","57","58","59","60","62","63","64","65","66","67","68","69","70","72","73","74","75","76","77","78","79","80","82","83","84","85","86","87","88","89","90"];
+function localClassic(){
+ if(typeof Legacy!=='undefined' && (location.origin===primaryOrigin||location.origin==='http://nav.jiepeng.tech'))return Legacy.snapshot();
+ return {items:[],sections:[]}
+}
+// Only accept the original nine group IDs from each site. Use a stable key to
+// avoid duplicating a previously imported group, even if the user renamed it.
+function classicGroups(source,sections){
+ if(!Array.isArray(sections))return [];
+ const result=new Map();
+ for(const group of sections.slice(0,9)){
+  if(!group||typeof group.name!=='string'||!Array.isArray(group.rows))continue;
+  const valid=source==='diy'?/^cat[1-9]$/:/^[1-8]?1$/;
+  if(typeof group.key!=='string'||!valid.test(group.key))continue;
+  const k='u-old-'+source+'-'+group.key;
+  const rows=group.rows.slice(0,12).map(cleanRow).filter(Boolean);
+  result.set(k,{k,name:group.name.trim()||'自定义',rows});
+ }
+ return [...result.values()]
+}
 let personal=new Map();
 function acceptLinks(items){
  if(!Array.isArray(items))return;
@@ -761,9 +748,7 @@ function acceptLinks(items){
 }
 function mergeLocal(){
  acceptLinks(read('custom'));
- if(location.origin===primaryOrigin||location.origin==='http://nav.jiepeng.tech'){
-   try{acceptLinks(oldLinks(numericIds))}catch{}
- }
+ acceptLinks(localClassic().items);
 }
 mergeLocal();
 function personalRows(){
@@ -814,11 +799,16 @@ function receivePrevious(){
  }
  function receive(event){
   if(event.origin!==host||event.source!==bridge.contentWindow||event.data?.type!=='qiushi:links:1')return;
-  if(!Array.isArray(event.data.items)||!event.data.items.length){finish(false);return}
+  const sections=classicGroups(key,event.data.sections);
+  if(!Array.isArray(event.data.items)||(!event.data.items.length&&!sections.length)){finish(false);return}
   mergeLocal();acceptLinks(event.data.items);
   try{localStorage.setItem(storage+'custom',JSON.stringify([...personal.values()]))}
   catch{notice('浏览器未能保存自定义链接，原数据仍在原站。');finish(false);if(draft)appendImports(draft);populateChoices();render();return}
-  finish(true);if(draft)appendImports(draft);populateChoices();render()
+  if(sections.length){
+   try{localStorage.setItem(storage+'old.'+key,JSON.stringify(sections.map(({k,name,rows})=>({key:k.split('-').at(-1),name,rows}))))}
+   catch{notice('分类未能保存，请检查浏览器存储空间后重试。')}
+  }
+  finish(true);if(draft)appendImports(draft);populateChoices();render();showClassicHint()
  }
  window.addEventListener('message',receive);
  bridge.src=host+'/index.html?bridge=1';
@@ -874,6 +864,8 @@ const destinations=[
 ];
 const routes=new Map(destinations.map(item=>[item.direct,item]));
 let strategy=['direct','webvpn'].includes(read('route'))?read('route'):'smart';
+$('oldButton').onclick=()=>$('oldHomes').showModal();
+$('closeOld').onclick=()=>$('oldHomes').close();
 $('routeButton').onclick=()=>$('routes').showModal();
 $('closeRoutes').onclick=()=>$('routes').close();
 for(const input of document.querySelectorAll('input[name=route]')){
@@ -1038,7 +1030,7 @@ function activeSites(){
  return (draft||view||layout()).sections.flatMap(g=>g.rows.map(r=>({...r,group:g.name})))
 }
 function message(text='',warning=false){
- $('editTip').textContent=text||'拖动手柄排列分类，拖动格子移动网址。拖到常用区会保留原链接。';
+ $('editTip').textContent=text||'点击修改分类或网址，拖动即可排序。';
  $('editTip').classList.toggle('warn',warning)
 }
 function remember(){
@@ -1059,16 +1051,15 @@ function startEdit(k){
 }
 function focusGroup(k){
  const g=document.querySelector('[data-section="'+k+'"]');
- if(!g)return;
- g.scrollIntoView({block:'nearest'});const name=g.querySelector('.group-name');if(name){name.focus({preventScroll:true});name.select()}
+ g?.scrollIntoView({block:'nearest'});
+ g?.querySelector('.group-title')?.focus({preventScroll:true});
 }
 function finishEditing(){
- stopDrag();pending=null;draft=null;undo=[];setExtras(false);render();
+ stopDrag();if(pending)closeRow();$('groupEditor').close();draft=null;undo=[];setExtras(false);render();
 }
 function noForm(){
  if(!pending)return true;
- message('请先确定或取消正在编辑的网址。',true);
- pending.form.scrollIntoView({block:'nearest'});return false
+ pending.label.focus();return false
 }
 function saving(){
  if(pending&&!applyLink())return;
@@ -1090,7 +1081,7 @@ function emptyGroup(){
  let n=1;while(draft.sections.some(g=>g.name==='新分类 '+n))n++;
  const g={k:keyForNew(),name:'新分类 '+n,rows:[]};
  draft.sections.push(g);
- render();focusGroup(g.k);message('输入分类名，然后添加网址或把其他格子拖进来。')
+ setExtras(false);render();focusGroup(g.k);openGroup(draft.sections.length-1)
 }
 function order(array,from,to){
  const [entry]=array.splice(from,1);array.splice(to,0,entry)
@@ -1113,48 +1104,63 @@ function control(name,text,fn,icon){
  else el.textContent=text;
  if(fn)el.onclick=fn;return el
 }
-function heading(s,g,i){
- const div=document.createElement('div');div.className='group-tools';
- const name=document.createElement('input');name.className='group-name';name.maxLength=25;name.value=g.name;
- name.setAttribute('aria-label','分类名称');name.placeholder='输入分类名';
- let touched=false;
- name.onfocus=()=>{touched=false};
- name.oninput=()=>{if(!touched){remember();touched=true}g.name=name.value};
- name.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)name.blur()};
- const grip=control('drag-group','拖动分类，或用方向键移动',null,'grip');
- grip.onkeydown=e=>{
+function openGroup(i,showActions=false){
+ if(!noForm())return;
+ const group=draft.sections[i],dialog=$('groupEditor'),form=dialog.querySelector('form'),name=$('groupName');
+ const find=key=>form.querySelector('.'+key);
+ name.value=group.name;$('groupOptions').open=showActions;
+ const close=()=>dialog.close();
+ function applyTitle(){
+   const title=name.value.trim();
+   if(!title)return false;
+   if(title!==group.name){remember();group.name=title}
+   return true
+ }
+ find('back').onclick=close;
+ form.onsubmit=e=>{
+   e.preventDefault();if(!applyTitle()){name.focus();return}
+   close();render();focusGroup(group.k);message('分类名称已更新，点击保存应用。');
+ };
+ find('add-link').onclick=()=>{if(!applyTitle()){name.focus();return}close();render();openRow(i,-1)};
+ find('stock-group').hidden=group.k.startsWith('u-');
+ find('stock-group').onclick=()=>{close();changeGroup(i,'restore')};
+ find('del-group').onclick=()=>{close();changeGroup(i,'delete')};
+ find('prev-group').disabled=i===0;
+ find('next-group').disabled=i===draft.sections.length-1;
+ find('prev-group').onclick=()=>{if(applyTitle()){close();changeGroup(i,-1);focusGroup(group.k)}};
+ find('next-group').onclick=()=>{if(applyTitle()){close();changeGroup(i,1);focusGroup(group.k)}};
+ dialog.showModal();
+ if(showActions)find('add-link').focus();else name.select()
+}
+function heading(g,i){
+ const h=document.createElement('h2'),art=styleIcons[g.k]||'star';
+ h.innerHTML='<svg aria-hidden="true" class="glyph" viewBox="0 0 24 24"><path d="'+icons[art]+'"/></svg><span class="num">'+String(i+1).padStart(2,'0')+'</span>';
+ if(!draft){const name=document.createElement('span');name.textContent=g.name;h.append(name);return h}
+ const title=control('group-title drag-group',g.name,()=>openGroup(i));
+ title.title='重命名 · 拖动分类';
+ title.setAttribute('aria-label','重命名 '+g.name);
+ title.onkeydown=e=>{
    if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
    e.preventDefault();const d=['ArrowUp','ArrowLeft'].includes(e.key)?-1:1;
-   if(draft.sections[i+d]){changeGroup(i,d);document.querySelectorAll('.drag-group')[i+d]?.focus()}
+   if(draft.sections[i+d]){changeGroup(i,d);focusGroup(g.k)}
  };
- const prev=control('prev-group','前移分类',()=>changeGroup(i,-1),'prev');
- const next=control('next-group','后移分类',()=>changeGroup(i,1),'next');
- prev.disabled=i===0;next.disabled=i===draft.sections.length-1;
- div.append(grip,name,prev,next,control('del-group','删除分类 '+g.name,()=>changeGroup(i,'delete'),'remove'));
- s.append(div)
+ h.append(title);return h
 }
 function rowList(i){return i<0?draft.pins:draft.sections[i].rows}
 function cell(item,i,j){
- const pin=i<0;
- let el;
- if(!draft){
-   el=anchor(pin?'':item.n,item.u);
-   if(pin){
-     const icon=roles[mode].icons[state[mode].defaults.findIndex(r=>r.u===item.u)]||'star';
-     el.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[icon]+'"/></svg>';
-     const span=document.createElement('span');span.textContent=item.n;el.append(span)
-   }
-   el.title=item.n+(el.title?' · '+el.title:'');el.draggable=false;
- }else{
-   el=document.createElement('div');el.className='tile';
-   const launch=()=>openRow(i,j);
-   {
-     const edit=control('tile-open',item.n,launch);edit.title='点击编辑，拖动移动 · '+item.u;
-     const remove=control('remove-link','移除 '+item.n,()=>{
-       if(!noForm())return;
-       remember();rowList(i).splice(j,1);render();message('已移除“'+item.n+'”，保存前可以撤销。')
-     },'x');el.append(edit,remove)
-   }
+ const pin=i<0,el=anchor(pin?'':item.n,item.u);
+ if(pin){
+   const icon=roles[mode].icons[state[mode].defaults.findIndex(r=>r.u===item.u)]||'star';
+   el.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[icon]+'"/></svg>';
+   const span=document.createElement('span');span.textContent=item.n;el.append(span)
+ }
+ el.title=item.n+(el.title?' · '+el.title:'');el.draggable=false;
+ if(draft){
+   el.removeAttribute('href');el.removeAttribute('target');el.tabIndex=0;
+   el.setAttribute('role','button');el.setAttribute('aria-label','编辑网址 '+item.n);
+   el.title='点击编辑 · 拖动排序';el.className='tile-open';
+   el.onclick=()=>openRow(i,j);
+   el.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();openRow(i,j)}};
  }
  el.dataset.g=i;el.dataset.j=j;
  return el
@@ -1165,10 +1171,10 @@ function pinColumns(count){
    $('quick').style.setProperty('--'+name,cols)
  }
 }
-$('addPin').onclick=()=>openRow(-1,-1);
+$('addPin').onclick=()=>{setExtras(false);openRow(-1,-1)};
 $('resetPins').onclick=()=>{
  if(!noForm())return;
- remember();draft.pins=copy(state[mode].defaults);render();message('已还原此身份的常用网址。可以撤销。')
+ remember();draft.pins=copy(state[mode].defaults);setExtras(false);render();message('已还原此身份的常用网址。可以撤销。')
 };
 function paintSections(){
  const data=draft||view,board=$('board');
@@ -1180,26 +1186,16 @@ function paintSections(){
  data.sections.forEach((g,i)=>{
    const s=document.createElement('section');s.dataset.section=g.k;s.dataset.group=i;
    if(g.k==='personal')s.className='personal';
-   if(draft)heading(s,g,i);
-   else{
-     const h=document.createElement('h2');
-     const art=styleIcons[g.k]||'star';
-     h.innerHTML='<svg aria-hidden="true" class="glyph" viewBox="0 0 24 24"><path d="'+icons[art]+'"/></svg><span class="num">'+String(i+1).padStart(2,'0')+'</span>';
-     const text=document.createElement('span');text.textContent=g.name;h.append(text);
-     const edit=control('edit-group','编辑分类 '+g.name,()=>startEdit(g.k));
-     edit.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons.pen+'"/></svg>编辑';
-     s.append(h,edit)
-   }
+   const title=heading(g,i);
+   const edit=draft?control('edit-group group-menu','分类操作 '+g.name,()=>openGroup(i,true)):
+     control('edit-group','编辑分类 '+g.name,()=>startEdit(g.k));
+   edit.innerHTML=draft?'⋯':'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons.pen+'"/></svg>编辑';
+   s.append(title,edit);
    const grid=document.createElement('div');grid.className='sites';
    grid.append(...g.rows.map((item,j)=>cell(item,i,j)));
    s.append(grid);
-   if(draft){
-     const actions=document.createElement('div');actions.className='group-actions';
-     actions.append(control('add-link','＋ 添加网址',()=>openRow(i,-1)));
-     if(!g.k.startsWith('u-'))actions.append(control('stock-group','还原此组',()=>changeGroup(i,'restore')));
-     s.append(actions)
-   }else if(!g.rows.length){
-     grid.append(control('dummylink','＋ 添加网址',()=>{startEdit();openRow(i,-1)}))
+   if(!g.rows.length){
+     grid.append(control('dummylink','＋ 添加网址',()=>{if(!draft)startEdit();openRow(i,-1)}))
    }
    board.append(s)
  });
@@ -1218,12 +1214,13 @@ function openRow(i,j){
  if(!noForm())return;
  const list=rowList(i),item=list[j]||{n:'',u:''};
  const wrap=i<0?$('quick'):document.querySelector('section[data-group="'+i+'"]');
- const form=$('tileForm').content.firstElementChild.cloneNode(true);
+ const dialog=$('rowEditor'),form=dialog.querySelector('form');
  const sel=key=>form.querySelector('.'+key);
  const label=sel('label-field'),url=sel('url-field'),choices=sel('choices'),dest=sel('destination');
  sel('panel-title').textContent=i<0?(j<0?'添加常用网址':'修改常用网址'):j<0?'添加网址':'修改网址';
- label.value=item.n;url.value=item.u;
- if(i<0)label.maxLength=22;
+ label.value=item.n;url.value=item.u;label.maxLength=i<0?22:250;
+ sel('link-error').hidden=true;sel('row-options').open=j<0;
+ choices.replaceChildren();dest.replaceChildren();
  choices.add(new Option('手动输入，或从导航中选择',''));
  for(const entry of [...unique.values()].sort((x,y)=>x.n.localeCompare(y.n,'zh-CN')))choices.add(new Option(entry.n,entry.u));
  choices.onchange=()=>{const row=unique.get(choices.value);if(row){label.value=row.n;url.value=row.u}};
@@ -1238,21 +1235,21 @@ function openRow(i,j){
    button.onclick=()=>{if(!applyLink())return;const idx=i<0?i:Number(dest.value);if(idx===i){order(rowList(i),j,j+step);render();openRow(i,j+step)}}
  }
  dest.onchange=()=>{sel('earlier').hidden=sel('later').hidden=j<0||Number(dest.value)!==i};
- sel('back').onclick=closeRow;sel('apply').onclick=applyLink;
- form.onkeydown=event=>{if(event.key==='Enter'&&event.target.tagName==='INPUT'&&!event.isComposing){event.preventDefault();applyLink()}};
- const tile=wrap.querySelector('[data-j="'+j+'"]');tile?.classList.add('selected');
- if(i<0)wrap.append(form);else wrap.querySelector('.group-actions').before(form);
+ sel('remove-link').hidden=j<0;
+ sel('remove-link').onclick=()=>{closeRow();remember();list.splice(j,1);render();message('已移除“'+item.n+'”，保存前可以撤销。')};
+ sel('back').onclick=closeRow;form.onsubmit=e=>{e.preventDefault();applyLink()};
+ const tile=wrap.querySelector('[data-j="'+j+'"]');
  pending={form,i,j,label,url,dest,tile};
- label.focus({preventScroll:true});label.select();form.scrollIntoView({block:'nearest'})
+ dialog.oncancel=e=>{e.preventDefault();closeRow()};dialog.showModal();label.select();
 }
 function closeRow(){
  if(!pending)return;
- pending.tile?.classList.remove('selected');pending.form.remove();pending=null;message()
+ const {tile}=pending;pending=null;$('rowEditor').close();tile?.focus({preventScroll:true});message()
 }
 function applyLink(){
  const {i,j,form,label,url,dest}=pending;
  const n=label.value.trim(),raw=url.value.trim(),u=address(raw);
- const error=text=>{const msg=form.querySelector('.link-error');msg.textContent=text;msg.hidden=false;form.scrollIntoView({block:'nearest'});return false};
+ const error=text=>{const msg=form.querySelector('.link-error');msg.textContent=text;msg.hidden=false;return false};
  if(!n||!u||!importedLink({n,u})||(/^[a-z][a-z0-9+.-]*:/i.test(raw)&&!/^https?:\/\//i.test(raw)&&!/^[-.\w]+:\d+/.test(raw)))return error('请填写名称和有效的网页地址。');
  const target=i<0?-1:Number(dest.value);
  if(rowList(target).some((r,index)=>r.u===u&&(i!==target||index!==j)))return error(target<0?'这个网址已经在常用区。':'该分类已经有这个网址。');
@@ -1260,19 +1257,25 @@ function applyLink(){
  const source=rowList(i),entry={n,u,changed:true};
  if(i===target&&j>=0)source[j]=entry;
  else{if(j>=0)source.splice(j,1);rowList(target).push(entry)}
- closeRow();render();message('网址已更新，点击顶部“保存”应用改动。');return true
+ closeRow();render();message('网址已更新，点击底部“保存”应用改动。');return true
 }
 function render(){
  const role=roles[mode];document.body.dataset.mode=mode;document.title='求是导航 · '+role.name;
  document.body.classList.toggle('editing',!!draft);
  $('editBar').hidden=!draft;
+ $('editNav').setAttribute('aria-pressed',String(!!draft));
+ for(const node of document.querySelectorAll('.frame header,#search'))node.inert=!!draft;
  $('editBadge').textContent=role.name+' · 编辑导航';
- if(!draft)view=layout();
+ if(!draft){
+  view=layout();
+  if($('status').querySelector('.preview-old')){$('status').replaceChildren();$('status').hidden=true}
+  if(!new URLSearchParams(location.search).has('move'))showClassicHint();
+ }
  for(const el of document.querySelectorAll('nav button'))el.setAttribute('aria-pressed',String(el.dataset.id===mode));
  $('engine').value=state[mode].engine;syncEngine();
  paintSections();populateChoices();findSites()
 }
-$('editNav').onclick=()=>startEdit();
+$('editNav').onclick=()=>{if(!draft)startEdit();else $('moreNav').focus()};
 $('cancelNav').onclick=finishEditing;
 $('saveNav').onclick=saving;
 $('addGroup').onclick=emptyGroup;
@@ -1280,6 +1283,30 @@ $('moreNav').onclick=()=>setExtras($('extras').hidden);
 $('undoNav').onclick=()=>{
  if(pending){closeRow();return}
  if(undo.length){draft=JSON.parse(undo.pop());render();message('已撤销上一步。')}
+};
+function previousGroups(){
+ return [...classicGroups('main',localClassic().sections),...Object.keys(oldSources).flatMap(key=>classicGroups(key,read('old.'+key)))];
+}
+function showClassicHint(){
+ if(embed||!$('status').hidden)return;
+ const existing=new Set(view.sections.map(g=>g.k));
+ if(!previousGroups().some(g=>!existing.has(g.k)))return;
+ $('status').hidden=false;
+ $('status').textContent='发现旧版设置。';
+ const preview=control('preview-old','预览旧版分类',()=>{if(!draft)startEdit();$('importGroups').click()});
+ $('status').append(preview);
+}
+$('importGroups').onclick=()=>{
+ if(!draft||!noForm())return;
+ const groups=previousGroups(),known=new Set(draft.sections.map(g=>g.k));
+ const incoming=groups.filter(g=>!known.has(g.k));
+ setExtras(false);
+ if(!incoming.length){
+  message(groups.length?'这些旧版分类已在当前布局中。':'没有读到旧版分类。校外版和 DIY 版请从原站点击「切换新版」。');return
+ }
+ remember();draft.sections.push(...incoming);render();
+ document.querySelector('[data-section="'+incoming[0].k+'"]').scrollIntoView({block:'center'});
+ message('已在末尾预览 '+incoming.length+' 个旧版分类。点击「保存」保留，也可以撤销。');
 };
 $('restoreGroup').onchange=()=>{
  const k=$('restoreGroup').value;
@@ -1292,7 +1319,7 @@ $('resetNav').onclick=()=>{
 };
 document.addEventListener('click',e=>{if(!e.target.closest('#extras,#moreNav'))setExtras(false)});
 document.addEventListener('keydown',e=>{
- if(!draft||e.isComposing)return;
+ if(!draft||e.isComposing||e.target.closest('#rowEditor,#groupEditor'))return;
  if(e.key==='Escape'){
    if(gesture){stopDrag();return}
    if(pending)closeRow();else if(!$('extras').hidden)setExtras(false);
@@ -1343,7 +1370,7 @@ function lift(g){
  const el=g.grab,box=el.getBoundingClientRect();
  g.ox=g.x0-box.left;g.oy=g.y0-box.top;g.width=box.width;g.height=box.height;
  const ghost=document.createElement('div'),holder=document.createElement('div');
- ghost.className='drag-float'+(g.group?' block':'')+(draft||theme==='d'?' padded':'');
+ ghost.className='drag-float'+(g.group?' block':'')+(theme==='d'?' padded':'');
  ghost.inert=true;ghost.setAttribute('aria-hidden','true');
  const clone=el.cloneNode(true);
  const original=[el,...el.querySelectorAll('*')],children=[clone,...clone.querySelectorAll('*')];
@@ -1361,7 +1388,7 @@ function lift(g){
  Object.assign(ghost.style,{width:box.width+'px',height:box.height+'px'});
  Object.assign(holder.style,{width:'100%',height:'100%',borderRadius:getComputedStyle(el).borderRadius});
  holder.append(clone);ghost.append(holder);document.body.append(ghost);
- if(g.group&&theme==='e'&&!draft){holder.style.background='var(--paper)';holder.style.setProperty('--face','var(--paper)')}
+ if(g.group&&theme==='e'){holder.style.background='var(--paper)';holder.style.setProperty('--face','var(--paper)')}
  g.ghost=ghost;g.holder=holder;
  if(!reduced())holder.animate([{transform:'none',boxShadow:'none'},{transform:getComputedStyle(holder).transform,boxShadow:getComputedStyle(holder).boxShadow}],{duration:155,easing:'cubic-bezier(.18,.8,.25,1.15)'})
 }
@@ -1407,7 +1434,7 @@ function nearest(list,rect,x,y,limit=Infinity){
  return found
 }
 function pointerSlot(g){
- if(g.x<0||g.y<0||g.x>innerWidth||g.y>innerHeight||(draft&&g.y<$('editBar').getBoundingClientRect().bottom))return null;
+ if(g.x<0||g.y<0||g.x>innerWidth||g.y>innerHeight||(draft&&g.y>=$('editBar').getBoundingClientRect().top))return null;
  const x=g.x+scrollX,y=g.y+scrollY;
  if(g.group){
    const i=nearest(g.blocks,b=>b,x,y,22);
@@ -1461,17 +1488,17 @@ function showSlot(g,target){
    const others=tileNodes.filter(n=>n!==g.grab&&n!==twin);
    const pos=Math.min(others.length,g.group?target.i:target.j);
    if(!g.group)target.j=pos;
-   const gap=document.createElement(g.group?'section':draft?'div':'a');
-   gap.className='drag-gap'+(g.group||!draft?'':' tile');
+   const gap=document.createElement(g.group?'section':'a');
+   gap.className='drag-gap';
    gap.setAttribute('aria-hidden','true');
    if(g.group){
      gap.dataset.section=g.grab.dataset.section;gap.style.height=g.height+'px'
    }else{
      const sample=others[0]||twin||(!copyMode&&target.i===g.i?g.grab:null);
      const rect=sample&&first.get(sample);
-     const height=rect?.height||(!draft&&target.i<0&&theme==='e'?28:46);
+     const height=rect?.height||(target.i<0&&theme==='e'?28:46);
      gap.style.setProperty(target.i<0?'--pin-height':'--cell-height',height+'px');
-     if(target.i===-1&&theme==='e'&&!draft&&innerWidth>740)gap.style.width=Math.min(165,Math.max(63,g.width))+'px'
+     if(target.i===-1&&theme==='e'&&innerWidth>740)gap.style.width=Math.min(165,Math.max(63,g.width))+'px'
    }
    g.gap=gap;
    to.insertBefore(gap,others[pos]||null)
@@ -1489,9 +1516,9 @@ function updateDrag(g){
 }
 function scrollEdge(){
  const g=gesture;if(!g?.live)return;
- const ceiling=draft?$('editBar').getBoundingClientRect().bottom:0;
- const speed=g.y<ceiling+40?-Math.min(17,Math.ceil((ceiling+40-g.y)/3)):
-   g.y>innerHeight-48?Math.min(17,Math.ceil((g.y-innerHeight+48)/3)):0;
+ const floor=draft?$('editBar').getBoundingClientRect().top:innerHeight;
+ const speed=g.y<40?-Math.min(17,Math.ceil((40-g.y)/3)):
+   g.y>floor-48?Math.min(17,Math.ceil((g.y-floor+48)/3)):0;
  if(speed){const old=scrollY;window.scrollBy(0,speed);if(old!==scrollY)updateDrag(g)}
  g.frame=requestAnimationFrame(scrollEdge)
 }
@@ -1589,7 +1616,7 @@ document.addEventListener('dragstart',e=>{if(e.target.closest('#quick [data-g],#
 document.addEventListener('pointerdown',e=>{
  if(!e.isPrimary||e.button!==0||gesture||pending||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||embed)return;
  if(!draft&&e.pointerType!=='mouse')return;
- if(e.target.closest('.remove-link'))return;
+ if(e.target.closest('.edit-group,.remove-link')||$('groupEditor').open)return;
  const handle=e.target.closest('.drag-group,#board section h2');
  const grab=handle?handle.closest('section'):e.target.closest('[data-j][data-g]');
  if(!grab)return;
@@ -1648,7 +1675,7 @@ function findSites(){
 $('q').oninput=findSites;
 $('clear').onclick=()=>{$('q').value='';findSites();$('q').focus()};
 document.addEventListener('keydown',e=>{
- if(draft||!$('journey').hidden||$('routes').open||!$('overview').hidden)return;
+ if(draft||!$('journey').hidden||$('routes').open||$('oldHomes').open||!$('overview').hidden)return;
  if(e.key==='/'&&!['INPUT','SELECT'].includes(e.target.tagName)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$('q').focus()}
  if(e.key==='Escape'){$('q').value='';findSites();$('q').blur()}
 });
