@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>求是导航</title>
-<script src="legacy.js"></script>
+<script src="legacy.js?v=classic-default"></script>
 <script>
 if(typeof Legacy!=='undefined' && Legacy.useClassic())location.replace('./classic.html');
 </script>
@@ -273,9 +273,6 @@ h2,.b h2,.a h2,.d h2{font-size:16px}
 @media(max-width:380px){.sites a,.b .sites a,.a .sites a,.d .sites a,.c .sites a{font-size:12px}.frame,.c .frame{width:94%}.d section{padding:9px}.tools,.b .tools a{font-size:12px}footer .flex{gap:7px}}
 
 body[data-mode="ug"] footer a[href^="https://zjutools"]{display:none}
-#board [data-section="learn"] .sites{grid-template-columns:1fr}
-#board [data-section="learn"] .sites a{justify-content:space-between;padding:4px 16px;font-weight:550}
-#board [data-section="learn"] .sites a:after{content:"↗";font:18px/1 "Segoe UI Symbol",sans-serif}
 @media(max-width:480px){footer .flex{gap:9px}footer{font-size:10px}footer a{gap:1px}footer svg{display:none}}
 @media(max-width:365px){footer{flex-wrap:wrap;gap:6px}}
 
@@ -354,11 +351,6 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 .e .sites a{font-size:13px}
 }
 
-#board [data-section="findpapers"] .sites{grid-template-columns:repeat(2,minmax(0,1fr))}
-#board [data-section="findpapers"] a{justify-content:space-between;padding:4px 16px}
-#board [data-section="findpapers"] a:after{content:"↗";font:18px/1 "Segoe UI Symbol",sans-serif;color:inherit}
-@media(min-width:941px){#board [data-section="findpapers"]{grid-column:span 2}}
-@media(min-width:741px) and (max-width:940px){#board [data-section="learn"]{grid-column:1/-1}#board [data-section="learn"] .sites{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:941px) and (max-width:980px){.e #board{grid-template-columns:repeat(3,minmax(0,1fr))}.e .sites a{font-size:13px}}
 
 .route-options label{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:13px;cursor:pointer;background:var(--face)}
@@ -386,10 +378,7 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 #moreHelp summary{cursor:pointer}
 #moreHelp code{color:var(--dark);user-select:all;overflow-wrap:anywhere}
 @media(max-width:530px){#goActions{grid-template-columns:1fr}.go-feedback{flex-direction:column;align-items:start}#journey{padding:15px}}
-.personal{grid-column:1/-1;--color:#c7e5c5}.personal .sites{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}.personal .sites a{overflow-wrap:anywhere}.c #status{grid-column:1/-1}.d .personal{background:#d4e6fa}
-.e [data-section="classroom"] .sites{grid-template-columns:repeat(6,minmax(0,1fr))}
-.e [data-section="classroom"] .sites a{grid-column:span 2}
-.e [data-section="classroom"] .sites a:nth-last-child(2):nth-child(3n+1),.e [data-section="classroom"] .sites a:last-child:nth-child(3n+2){grid-column:span 3}
+.personal{--color:#c7e5c5}.c #status{grid-column:1/-1}.d .personal{background:#d4e6fa}
 #carry{margin-top:21px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
 #carry summary{cursor:pointer}#carry .flex{gap:18px}
 
@@ -411,11 +400,10 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 #board section:nth-child(n+7){--color:#c8e5dc}
 #board .sites .tile{overflow-wrap:anywhere}
 #board .sites .tile span{min-width:0}
-#board section.personal{grid-column:auto}
-#board section.personal .sites{grid-template-columns:repeat(3,minmax(0,1fr))}
-#board.custom-layout section[data-section=findpapers]{grid-column:auto}
-#board.custom-layout section[data-section=learn]{grid-column:auto}
-#board.custom-layout section[data-section=learn] .sites{grid-template-columns:1fr}
+/* A partial row uses the same column widths as every other row. */
+#board .sites a{min-width:0}
+#board .sites a[data-full-name]{font-size:13px}
+
 #editBar{position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--face);color:var(--dark);border-top:1px solid var(--line);box-shadow:0 -4px 18px #181a2210;padding-bottom:env(safe-area-inset-bottom,0px)}
 .edit-inner,#editTip{width:min(1180px,94%);margin:auto;font-size:14px}
 .edit-inner{display:flex;align-items:center;gap:8px;padding:8px 0}
@@ -461,11 +449,13 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 #home .add-slot:is(:hover,:focus-visible){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--face))}
 #home .add-category{min-height:144px;flex-direction:column;gap:13px;border-radius:12px;align-self:stretch}
 #home .add-category::before{width:30px;height:30px}
-#home .add-slot:only-child{grid-column:1/-1}
 #home #quick .add-slot{min-height:44px}
 .a #home .sites .add-slot{background:var(--face);border-radius:0}
 .e #home .sites .add-slot{min-height:45px;border-radius:2px}
-.e #home [data-section=classroom] .add-slot:not(:only-child){grid-column:span 2}
+#home #board .sites .add-slot.in-heading{position:absolute;top:0;right:30px;min-height:26px;width:28px;border-radius:5px}
+#home #board .sites .add-slot.in-heading:before{width:13px;height:13px}
+.d #home #board .sites .add-slot.in-heading{top:11px;right:42px}
+.editing #board section h2{padding-right:65px}
 @media(min-width:741px){.e #home #quick .add-slot{min-height:27px;width:34px;border-radius:4px}}
 @media(max-width:740px){#home .add-category{min-height:112px}.e #home #quick .add-slot{min-height:38px}}
 #quick:empty{display:none}
@@ -476,7 +466,7 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 #quick a{min-width:0;overflow-wrap:anywhere}
 .c #quick a:after{content:counter(hot,decimal-leading-zero)}
 @media(min-width:941px){#home #quick{grid-template-columns:repeat(var(--wide,6),minmax(0,1fr))}}
-@media(max-width:940px){#home #quick{grid-template-columns:repeat(var(--small,3),minmax(0,1fr))}}
+@media(max-width:940px){#home #quick{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:740px){
  .edit-inner{gap:4px;width:96%}.edit-inner b{display:none}.edit-inner button,.edit-inner .go{font-size:13px;padding:7px 9px;min-width:0}
  #editTip{font-size:12px;width:93%}#rowEditor input,#groupEditor input{font-size:16px}
@@ -636,7 +626,8 @@ const groups={
     ['浙大后勤','zulg.zju.edu.cn'],['常用电话','zjuers.com/welcome/basics/contact/'],['班车查询','http://www.life.zju.edu.cn/_web/_apps/lightapp/busQuery/mobile/app/pub/index.html','校车'],
     ['网费管理','myvpn.zju.edu.cn'],['就餐指数','we.zju.edu.cn/monitor/show_weixin.html','食堂'],['就业服务','www.career.zju.edu.cn','招聘 实习']]],
   learn:['资源索引',[
- ['Awesome ZJU Tools','zjutools.top','浙大工具箱 工具合集 课表订阅 智云课堂助手 论文模板 脚本 插件'],['浙大开源项目集','github.com/ZJU-AIRA/awesome-zju-opensource','awesome zju opensource 社区'],['浙大新生指引','zjuers.com/welcome/','新生宝典 入学指南']]],
+ ['浙大工具箱','zjutools.top','Awesome ZJU Tools 工具合集 课表订阅 智云课堂助手 论文模板 脚本 插件'],['浙大开源项目集','github.com/ZJU-AIRA/awesome-zju-opensource','awesome zju opensource 社区'],['浙大新生指引','zjuers.com/welcome/','新生宝典 入学指南'],
+ ['中国大学 MOOC','www.icourse163.org'],['学堂在线','www.xuetangx.com'],['浙大慕课','www.icourse163.org/university/ZJU']]],
   campus:['校内服务',[
     ['浙大邮箱','zjuem.zju.edu.cn','邮件 mail'],['浙大云盘','pan.zju.edu.cn/zjusso/'],['浙大语雀','yuque.zju.edu.cn'],
     ['服务平台','service.zju.edu.cn','办事'],['浙大表单','form.zju.edu.cn'],['综合服务网','zhfw.zju.edu.cn'],
@@ -676,6 +667,8 @@ const groups={
 };
 
 const extra=[
+ ['GeoGebra','www.geogebra.org'],
+ ['教育教学','www.zju.edu.cn/jyjx/list.htm','本科 研究生 教育'],
  ['本科生院','bksy.zju.edu.cn'],['国际交流','ugrs.zju.edu.cn/dwjlfwpt/main.htm','交换 海外'],['校务服务','xwfw.zju.edu.cn'],['信息中心','itc.zju.edu.cn'],['教室借用','http://jxzygl.zju.edu.cn/zypt/teacher/home','教学资源管理 借教室 空教室'],['RVPN','vpn.zju.edu.cn'],['上网认证','http://net3.zju.edu.cn/'],
  ['正版软件','http://ms.zju.edu.cn/'],['校友圈','www.duoduo.link'],
  ['心理健康中心','www.xlzx.zju.edu.cn'],['团在浙大','http://tzzd.zju.edu.cn'],['ETA','http://eta.zju.edu.cn/']
@@ -683,16 +676,17 @@ const extra=[
 const classicRows=[...Object.values(groups).flatMap(g=>g[1]),...extra];
 function lookupRow(keys){return keys.map(key=>classicRows.find(([n])=>n===key))}
 groups.findpapers=['学术检索',lookupRow(['谷歌学术','中国知网','求是学术','数据库导航','文献传递','arXiv'])];
-groups.classroom=['浙大 · 教学',lookupRow(['学在浙大','本科教务','查老师','图书馆预约','智云课堂','网上报名','研究生教务','研在浙大','PTA','素质拓展','教室借用','教师主页','竞赛管理','国际交流'])];
+groups.study=['学习工具',lookupRow(['GitHub','Overleaf','公式识别','GeoGebra','Wolfram','DeepL'])];
+groups.classroom=['浙大 · 教学',lookupRow(['学在浙大','本科教务','查老师','图书馆预约','智云课堂','网上报名','研究生教务','研在浙大','PTA','素质拓展','教室借用','教师主页','教育教学','竞赛管理','国际交流'])];
 groups.network=['浙大 · 信息化服务',lookupRow(['RVPN','WebVPN','上网认证','正版软件','浙大邮箱','网费管理','浙大云盘','浙大语雀','浙大表单','服务平台','校务服务','综合服务网','信息中心','开源镜像','ZJU Git'])];
 groups.living=['浙大 · 其它',lookupRow(['CC98','常用电话','校友圈','浙大校历','ETA','班车查询','团在浙大','财务报销','就业服务','校园地图','本科生院','浙大图书馆','心理健康中心','浙大后勤','就餐指数'])];
 const classicNames={'本科教务':'教务网(本)','研究生教务':'教务网(研)','教师主页':'教师信息查询','素质拓展':'素质拓展网','服务平台':'浙大服务平台','校务服务':'校务服务网','信息中心':'信息技术中心','开源镜像':'浙大开源镜像','财务报销':'计财处','校友圈':'朵朵校友圈'};
 function visibleGroups(){
- if(document.body.classList.contains('e')&&mode==='ug')return ['classroom','network','living','findpapers','learn'];
+ if(document.body.classList.contains('e')&&mode==='ug')return ['classroom','network','living','findpapers','study','learn'];
  return roles[mode].categories
 }
 const roles={
- ug:{name:'本科生',engine:'必应',categories:['course','student','campus','findpapers','learn'],pins:['学在浙大','本科教务','智云课堂','图书馆预约','浙大邮箱','CC98'],icons:['book','cap','video','library','mail','chat']},
+ ug:{name:'本科生',engine:'必应',categories:['course','student','campus','findpapers','study','learn'],pins:['学在浙大','本科教务','智云课堂','图书馆预约','浙大邮箱','CC98'],icons:['book','cap','video','library','mail','chat']},
  grad:{name:'研究生',engine:'谷歌学术',categories:['degree','literature','write','labtools','gradlife','campus'],pins:['研究生教务','研在浙大','浙大邮箱','谷歌学术','Overleaf','图书馆预约'],icons:['cap','book','mail','lens','pen','library']},
  lab:{name:'科研人员',engine:'谷歌学术',categories:['admin','labtools','literature','write','frontier','campus'],pins:['科研服务','财务报销','国自然申报','仪器预约','启真算力','浙大邮箱'],icons:['case','wallet','pen','flask','chip','mail']}
 };
@@ -1014,7 +1008,7 @@ let draft=null,view=null,pending=null,undo=[],baseline='',lastVersion=null;
 const pack=()=> 'board.'+mode;
 const copy=x=>JSON.parse(JSON.stringify(x));
 const keyForNew=()=>'u-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
-const styleIcons={classroom:'cap',network:'chip',living:'chat',course:'cap',findpapers:'library',student:'chat',learn:'chip',campus:'mail',degree:'cap',literature:'library',write:'pen',gradlife:'chat',labtools:'flask',admin:'case',frontier:'lens',personal:'star'};
+const styleIcons={classroom:'cap',network:'chip',living:'chat',course:'cap',findpapers:'library',study:'chip',student:'chat',learn:'chip',campus:'mail',degree:'cap',literature:'library',write:'pen',gradlife:'chat',labtools:'flask',admin:'case',frontier:'lens',personal:'star'};
 const cleanRow=r=>{const item=importedLink(r);if(!item)return null;return {...item,keywords:typeof r.keywords==='string'?r.keywords:'',changed:!!r.changed}};
 function newLayout(defaults=false){
  const keys=[...visibleGroups()];if(personal.size)keys.push('personal');
@@ -1171,6 +1165,7 @@ function cell(item,i,j){
    el.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[icon]+'"/></svg>';
    const span=document.createElement('span');span.textContent=item.n;el.append(span)
  }
+ if(!pin&&item.n.length>11)el.dataset.fullName='';
  el.title=item.n+(el.title?' · '+el.title:'');el.draggable=false;
  if(draft){
    el.removeAttribute('href');el.removeAttribute('target');el.tabIndex=0;
@@ -1184,10 +1179,8 @@ function cell(item,i,j){
 }
 function pinColumns(count){
  if(draft)count++;
- for(const [name,max] of [['wide',8],['small',3]]){
-   const cols=count?Math.ceil(count/Math.ceil(count/max)):1;
-   $('quick').style.setProperty('--'+name,cols)
- }
+ const cols=count?Math.ceil(count/Math.ceil(count/8)):1;
+ $('quick').style.setProperty('--wide',cols)
 }
 $('addPin').onclick=()=>{setExtras(false);openRow(-1,-1)};
 $('resetPins').onclick=()=>{
@@ -1205,8 +1198,7 @@ function paintSections(){
  $('quick').replaceChildren(...data.pins.map((r,j)=>cell(r,-1,j)));
  if(draft)$('quick').append(addSlot('添加常用网址',()=>openRow(-1,-1)));
  board.replaceChildren();
- const custom=data.sections.some(g=>g.k.startsWith('u-'))||data.sections.findIndex(g=>g.k==='findpapers')!==3;
- board.classList.toggle('custom-layout',custom);
+
  data.sections.forEach((g,i)=>{
    const s=document.createElement('section');s.dataset.section=g.k;s.dataset.group=i;
    if(g.k==='personal')s.className='personal';
@@ -1219,7 +1211,9 @@ function paintSections(){
    grid.append(...g.rows.map((item,j)=>cell(item,i,j)));
    s.append(grid);
    if(draft){
-     grid.append(addSlot('在「'+g.name+'」添加网址',()=>openRow(i,-1)))
+     const add=addSlot('在「'+g.name+'」添加网址',()=>openRow(i,-1));
+     if(g.rows.length&&g.rows.length%3===0)add.classList.add('in-heading');
+     grid.append(add)
    }else if(!g.rows.length){
      grid.append(control('dummylink','＋ 添加网址',()=>{startEdit();openRow(i,-1)}))
    }
