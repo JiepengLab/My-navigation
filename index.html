@@ -399,47 +399,131 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 .b #board section h2{padding-left:48px}
 .d .num{display:none}
 #board .sites a{overflow-wrap:anywhere}
-#module{width:min(560px,94vw);padding:0;overflow:hidden;max-height:min(760px,90dvh);font-size:14px}
-#module[open]{display:flex;flex-direction:column}
-#module .mod-top,#module .mod-foot{flex:none;padding:18px 22px}
-#module .mod-top{border-bottom:1px solid var(--line)}
-#module .mod-foot{border-top:1px solid var(--line)}
-#module .head{margin:0;gap:12px}
-#module .head h2{font:650 18px var(--sans);overflow-wrap:anywhere}
-#modLead,.mod-row{display:flex;align-items:center;gap:10px}
-#modLead{margin-top:18px}
-#modName{margin:0;font-weight:600}
-#modAdd{flex:none;padding:10px 14px}
-#modRows,#modFields{overflow:auto;padding:0 22px;min-height:60px;overscroll-behavior:contain}
-#modFields{padding-bottom:8px}
-.mod-row{padding:8px 0;border-bottom:1px solid var(--line);gap:4px}
-.mod-row:last-child{border:0}
-.mod-row .mod-info{min-width:0;flex:1;display:block;padding:2px 0;text-align:left}
-.mod-row .mod-info span,.mod-row .mod-info small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mod-row small{color:var(--muted);font-size:12px;margin-top:3px}
-.mod-row button:not(.mod-info){font-size:13px;padding:8px;justify-content:center;min-height:36px}
-.mod-row .remove-row{color:#b23527}.c .mod-row .remove-row{color:#ffaca4}
-.mod-row button:disabled{opacity:.23;cursor:default}
-.mod-row button svg{width:16px;height:16px}
-#modHint{margin:0 0 12px;font-size:12px}
-#modHint.warn{color:#b23527}.c #modHint.warn{color:#ffa48c}
-#module .mod-foot .flex{gap:20px;justify-content:flex-end}
-#modDefault{margin-right:auto;color:var(--muted);font-size:13px}
-#module .go{padding:10px 16px;flex:none}
-@media(max-width:560px){
- #module .mod-top,#module .mod-foot{padding:14px}
- #module .mod-foot .flex{gap:13px}
- #modRows,#modFields{padding:0 14px}
- .mod-row{gap:0}
- .mod-row button:not(.mod-info){padding:8px 6px;min-height:40px}
- #module .go{padding:10px 12px}
- #board .edit-group{min-height:32px;top:-3px}
- .d #board .edit-group{top:9px}
- #module{max-height:92dvh}
+
+#board .sites a{overflow-wrap:anywhere}
+#board .edit-group{color:var(--muted)}
+#board section h2{scroll-margin-top:130px}
+#board section{scroll-margin:128px 0 36px}
+#board section:nth-child(n+7){--color:#c8e5dc}
+#board .sites .tile{overflow-wrap:anywhere}
+#board .sites .tile span{min-width:0}
+#board section.personal{grid-column:auto}
+#board section.personal .sites{grid-template-columns:repeat(3,minmax(0,1fr))}
+#board.custom-layout section[data-section=findpapers]{grid-column:auto}
+#board.custom-layout section[data-section=learn]{grid-column:auto}
+#board.custom-layout section[data-section=learn] .sites{grid-template-columns:1fr}
+#editBar{position:sticky;top:0;z-index:40;background:var(--face);color:var(--dark);border-bottom:1px solid var(--line);box-shadow:0 4px 15px #181a2210}
+.edit-inner,#editTip{width:min(1180px,94%);margin:auto;display:flex;align-items:center;gap:10px;font-size:14px}
+.edit-inner{padding:10px 0}
+#editTip{padding:0 0 10px;color:var(--muted);font-size:13px;line-height:1.4}
+#editTip.warn,.link-error{color:#b73c29}
+.c #editTip.warn,.c .link-error{color:#ffb19b}
+.edit-inner b{padding-right:12px}
+.stretch{flex:1}
+.edit-inner button,.link-actions button,.group-actions button,#extras button{padding:7px 12px;border-radius:7px;justify-content:center}
+#editBar button:not(.go):hover,.group-actions button:not(:disabled):hover,.link-actions button:not(.go):hover,.group-tools button:not(:disabled):hover{background:color-mix(in srgb,var(--accent) 10%,var(--face));color:var(--accent)}
+.edit-inner .go{min-width:76px}
+#addGroup{border:1px solid var(--line);color:var(--accent);font-weight:600}
+.editing button:disabled{opacity:.38;cursor:default}
+#extras{position:absolute;max-height:65vh;overflow:auto;top:54px;left:max(12px,calc(50% - 460px));background:var(--face);width:min(360px,92vw);padding:14px;border-radius:10px;border:1px solid var(--line);box-shadow:0 14px 38px #121a2426;color:var(--dark);font-size:14px}
+#extras button{font-size:13px}
+#restoreLabel{display:flex;gap:10px;align-items:center;padding:8px 12px;font-size:13px}
+#restoreLabel select{flex:1;border:1px solid var(--line);padding:6px;background:var(--face)}
+#carry{border-top:1px solid var(--line);margin:8px 0 0;padding:12px;cursor:default;color:var(--muted);font-size:13px}
+#carry summary{cursor:pointer}
+#carry .flex{flex-wrap:wrap}
+.editing .line,.editing .clock,.editing #search,.editing header,.editing #editNav,.editing .head button,.editing footer{display:none}
+.editing #home>.head{margin:18px 0 10px}
+.editing #quick{margin-top:0;gap:6px;background:none;border:0}
+.e.editing #home>.head{display:none}
+.e.editing #quick{margin:18px auto 0;width:100%;display:grid}
+.e.editing{background:var(--paper)}
+.editing #board{align-items:start;gap:22px 18px}
+.c.editing #quick{margin-top:64px}
+.c.editing #board{margin-top:22px}
+.c.editing #home>.head{margin-top:24px}
+.editing #board section{background:var(--face);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0;box-shadow:none}
+.d.editing #board section{background:var(--color)}
+.editing #board .sites{gap:5px;grid-template-columns:repeat(3,minmax(0,1fr));background:none;border:0;min-height:46px}
+.editing #board [data-section=findpapers] .sites{grid-template-columns:repeat(2,minmax(0,1fr))}
+.editing #board [data-section=learn] .sites{grid-template-columns:1fr}
+.group-tools,.group-actions,.link-actions{display:flex;align-items:center;gap:4px}
+.group-tools{margin-bottom:10px}
+.group-tools button{width:26px;height:32px;justify-content:center;border-radius:5px;flex:none}
+.group-tools svg{height:16px;width:16px}
+.group-tools .drag-group{width:24px;color:var(--muted);touch-action:none;cursor:grab}
+.group-tools .drag-group svg{width:18px;height:18px}
+.group-tools .del-group,.remove-link:hover{color:#bc4336}
+.c .group-tools .del-group,.c .remove-link:hover{color:#ff9d92}
+.group-name{border:1px solid transparent;flex:1;width:0;padding:5px 4px;min-width:0;font-size:15px;font-weight:650;border-radius:5px}
+.group-name:hover,.group-name:focus{border-color:var(--line);background:var(--face)}
+.group-actions{justify-content:space-between;margin-top:8px}
+.group-actions button{font-size:13px;padding:6px 7px}
+.group-actions .add-link{color:var(--accent);font-weight:550}
+.group-actions .stock-group{color:var(--muted);font-size:12px}
+.d .group-actions button{color:var(--dark)}
+.editing #board .tile,.editing #quick .tile{position:relative;display:flex;align-items:stretch;background:color-mix(in srgb,var(--face) 94%,var(--dark));color:var(--dark);border:1px solid var(--line);border-radius:6px;min-height:46px;font-size:13px;user-select:none;touch-action:none;cursor:grab;min-width:0;line-height:1.3;box-shadow:none}
+.editing #quick .tile{background:var(--face);min-height:50px;align-items:center;justify-content:center;border-color:var(--accent);color:var(--accent)}
+.editing #quick .tile svg{flex:none;margin-right:7px}
+.tile .tile-open{flex:1;display:flex;justify-content:center;align-items:center;padding:9px 19px 9px 6px;touch-action:none;color:inherit;cursor:grab;min-width:0;white-space:normal;word-break:break-word}
+.tile .remove-link{width:23px;height:25px;position:absolute;top:0;right:0;justify-content:center;color:var(--muted);border-radius:5px}
+.tile .remove-link svg{width:14px;height:14px}
+.tile .remove-link:hover{background:var(--face)}
+.editing #board .tile:hover,.editing #quick .tile:hover,.editing #board .tile.selected,.editing #quick .tile.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--face))}
+.editing #board .sites:empty{border:1px dashed var(--line);border-radius:6px}
+.editing #board .sites:empty:before{content:"拖放网址到这里";grid-column:1/-1;align-self:center;text-align:center;color:var(--muted);font-size:13px;padding:12px}
+.edit-link{padding:12px;margin-top:8px;background:var(--face);border:1px solid var(--accent);border-radius:8px;color:var(--dark);display:grid;grid-template-columns:minmax(0,1fr);gap:9px;scroll-margin:124px 0 18px}
+.edit-link input,.edit-link select{width:100%;border:1px solid var(--line);padding:9px;background:var(--face);border-radius:5px;font-size:14px}
+.edit-link .panel-title{font-size:14px}
+.link-actions button{padding:7px 9px;font-size:13px}
+.link-error{font-size:13px}
+#quick>.edit-link{grid-column:1/-1;width:min(100%,520px);margin:6px auto}
+.c.editing #quick>.edit-link{width:100%}
+.c .link-actions{flex-wrap:wrap}
+#board .blank{grid-column:1/-1;border:1px dashed var(--line);padding:22px;justify-content:center;gap:8px}
+.drag-float{position:fixed;top:0;left:0;z-index:100;pointer-events:none;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4;background:var(--dark);color:var(--paper);font-size:14px;font-weight:600;box-shadow:0 8px 26px #10141930;padding:11px 19px;border-radius:8px}
+.grabbed{opacity:.35!important}
+.landing{outline:2px solid var(--accent)!important;outline-offset:2px}
+body.grabbing *,body.grabbing{cursor:grabbing!important;user-select:none!important}
+@media(pointer:fine){#board h2,#board .sites a,#quick a{cursor:grab;user-select:none}#board .sites a:hover,#quick a:hover{cursor:pointer}}
+@media(min-width:941px) and (max-width:1150px){.editing #board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1101px){.c.editing .frame{grid-template-rows:0 0 auto}.c.editing #quick>.edit-link{padding:8px}.c.editing .link-actions button{padding:6px 5px}}
+@media(max-width:1100px){.c.editing #quick{margin-top:0}.c.editing #board{margin-top:20px}}
+@media(max-width:740px){
+ .edit-inner{gap:4px;width:96%;padding:8px 0}.edit-inner b{display:none}.edit-inner button,.edit-inner .go{font-size:13px;padding:8px 9px;min-width:0}
+ #editTip{font-size:12px;width:93%;padding-bottom:8px}.editing #board{grid-template-columns:1fr;gap:16px;margin:20px 0}
+ .tile .remove-link{width:24px;height:30px}
+ .editing #quick .tile{flex-direction:column;gap:3px;padding:7px 3px}.editing #quick .tile svg{margin:0}
+ .group-tools button,.group-tools .drag-group{height:36px;width:31px}
+ .edit-link input,.group-name{font-size:16px}
+ .editing #board .tile{min-height:51px}
+ .group-actions button{padding:8px}
 }
+@media(max-width:360px){.edit-inner button,.edit-inner .go{padding:8px 6px;font-size:12px}.group-tools button{width:25px}.link-actions button{padding:7px}}
+
 </style>
 </head>
-<body><div id="bar" hidden><div><b>选择外观</b><span class="explain">点击预览即可应用。身份与外观保存在当前浏览器，所有身份共用所选外观。</span></div><button id="back"><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></svg>返回首页</button></div><div id="overview" hidden></div><div class="frame">
+<body><div id="editBar" hidden>
+ <div class="edit-inner">
+  <b id="editBadge"></b>
+  <button id="addGroup">＋ 添加分类</button>
+  <button id="undoNav">撤销</button>
+  <button id="moreNav" aria-expanded="false" aria-controls="extras">更多 ▾</button>
+  <span class="stretch"></span>
+  <button id="cancelNav">取消</button>
+  <button id="saveNav" class="go">保存</button>
+ </div>
+ <div id="extras" hidden>
+  <button id="resetNav">恢复当前身份的默认布局</button>
+  <label id="restoreLabel">恢复分类<select id="restoreGroup"></select></label>
+  <details id="carry"><summary>自定义链接备份</summary>
+<p>导出迁入的网址和已保存的新增或修改网址。导入会立即追加到自定义链接区，不改变现有分类和排序。</p>
+<div class="flex"><button id="readFile">导入文件</button><button id="saveFile">下载链接备份</button></div>
+<input type="file" hidden id="copyFile" accept=".json,application/json">
+<p role="status" id="transferStatus"></p></details>
+ </div>
+ <div id="editTip" role="status"></div>
+</div><div id="bar" hidden><div><b>选择外观</b><span class="explain">点击预览即可应用。身份与外观保存在当前浏览器，所有身份共用所选外观。</span></div><button id="back"><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></svg>返回首页</button></div><div id="overview" hidden></div><div class="frame">
 <header>
 <div class="brand"><svg class="mark markE" viewBox="0 0 40 40" style="stroke:none" aria-hidden="true"><path transform="rotate(0 20 20)" d="M20 18Q13 3 20 1Q27 3 20 18" fill="#f59c37"/><path transform="rotate(45 20 20)" d="M20 18Q13 3 20 1Q27 3 20 18" fill="#e35750"/><path transform="rotate(90 20 20)" d="M20 18Q13 3 20 1Q27 3 20 18" fill="#c64b89"/><path transform="rotate(135 20 20)" d="M20 18Q13 3 20 1Q27 3 20 18" fill="#6066bf"/><path transform="rotate(180 20 20)" d="M20 18Q13 3 20 1Q27 3 20 18" fill="#348ccd"/><path transform="rotate(225 20 20)" d="M20 18Q13 3 20 1Q27 3 20 18" fill="#1da69d"/><path transform="rotate(270 20 20)" d="M20 18Q13 3 20 1Q27 3 20 18" fill="#79bf43"/><path transform="rotate(315 20 20)" d="M20 18Q13 3 20 1Q27 3 20 18" fill="#ffcb31"/></svg><svg class="mark markA" viewBox="0 0 40 40" style="stroke:none" aria-hidden="true"><path fill="var(--accent)" d="M0 2h40L29 13H0zM0 38l11-11h29v11zM1 25 13 15h26L27 25z"/></svg><svg class="mark markB" viewBox="0 0 36 36" aria-hidden="true" style="stroke:none"><path d="M17 34Q16 21 4 18L1 14Q1 6 15 2L18 12 20 2Q34 4 35 14L31 18Q20 21 19 34Z" fill="var(--accent)"/><path d="M18 27Q18 15 5 9M18 27Q17 15 30 9M18 28V13M18 26Q15 13 11 6M18 26Q21 13 25 6" stroke="var(--paper)" stroke-width=".8"/></svg><svg class="mark markC" viewBox="0 0 40 36" style="stroke:none" aria-hidden="true"><path fill="var(--accent)" d="M18 1a17 17 0 1 0 0 34A17 17 0 0 0 18 1ZM3 18l7-1 6-11 1 10 15 2-12 2-6 10 1-10Z" fill-rule="evenodd"/><circle fill="var(--accent)" cx="35" cy="4" r="2.8"/></svg><svg class="mark markD" viewBox="0 0 44 44" style="stroke:#26231d;stroke-width:1.5" aria-hidden="true"><g transform="rotate(-13 22 22)"><path fill="#ffdb59" d="M22 8C31-5 44 6 36 15C50 19 43 33 33 30C37 44 22 47 19 36C12 48 0 37 7 28C-5 23 1 10 12 14C8 1 20-3 22 8Z"/><path d="M17 17v4m9-4v4m-12 4q8 8 15-1" stroke-width="2.2"/></g></svg>求是导航<span class="smalltag">QIUSHI<br>INDEX</span></div>
 <nav aria-label="切换身份">
@@ -462,7 +546,7 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 </div>
 <p hidden id="status" role="status"></p>
 <main>
-<div id="home"><div class="head"><h2>我的常用</h2><button id="edit"><svg viewBox="0 0 24 24"><path d="M4 15 16 3q1-1 3 1t1 3L8 19l-5 1zM14 5l4 4M12 20h9"/></svg>编辑常用</button></div>
+<div id="home"><div class="head"><h2>我的常用</h2><button id="editNav"><svg viewBox="0 0 24 24"><path d="M4 15 16 3q1-1 3 1t1 3L8 19l-5 1zM14 5l4 4M12 20h9"/></svg>编辑导航</button></div>
 <div id="quick"></div><div id="board"></div></div>
 <div id="results" hidden><div class="head"><h2 id="count" aria-live="polite"></h2><button id="clear">清空搜索</button></div><div id="matches"></div><p id="nothing">未找到匹配站点，可按回车在所选搜索引擎中查找。</p></div>
 </main>
@@ -493,38 +577,17 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 <details id="moreHelp"><summary>如果 WebVPN 没有打开目标网站</summary>
 <p>登录<a id="openPortal" href="https://webvpn.zju.edu.cn/" target="_blank" rel="noreferrer">浙大 WebVPN ↗</a>，在访问跳转框选择 <strong id="protocol"></strong>，输入 <code id="hostName"></code>。<span id="subpath"></span></p>
 </details>
-</div></div><dialog id="module" aria-labelledby="modHeading">
- <div class="mod-top">
-   <div class="head"><h2 id="modHeading">编辑分类</h2><button id="modDismiss" aria-label="取消编辑"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
-   <div id="modLead"><input id="modName" maxlength="20" aria-label="分类名称" placeholder="分类名称"><button id="modAdd" class="go">＋ 添加网址</button></div>
+</div></div><template id="tileForm">
+ <div class="edit-link">
+   <strong class="panel-title"></strong>
+   <select aria-label="从导航选择网址" class="choices"></select>
+   <input aria-label="网站名称" class="label-field" placeholder="网站名称" maxlength="250" autocomplete="off">
+   <input aria-label="网址" class="url-field" placeholder="https://" maxlength="8192" inputmode="url" autocomplete="off">
+   <select aria-label="所在分类" class="destination"></select>
+   <div class="link-error" role="alert" hidden></div>
+   <div class="link-actions"><button class="earlier">前移</button><button class="later">后移</button><button class="reset-pin">还原</button><span class="stretch"></span><button class="back">取消</button><button class="apply go">确定</button></div>
  </div>
- <div id="modRows"></div>
- <div id="modFields" hidden>
-   <label>从导航选择<select id="modSelect"></select></label>
-   <label>网站名称<input id="modLabel" maxlength="250" placeholder="例如，课程主页" autocomplete="off"></label>
-   <label>网址<input id="modUrl" maxlength="8192" placeholder="https://" autocomplete="off" inputmode="url"></label>
- </div>
- <div class="mod-foot">
-   <p id="modHint" role="status"></p>
-   <div class="flex" id="modControls"><button id="modDefault">恢复此分类默认值</button><button id="modCancel">取消</button><button id="modSave" class="go">保存</button></div>
-   <div class="flex" id="rowControls" hidden><button id="rowCancel">返回</button><button id="rowSave" class="go">确定</button></div>
- </div>
-</dialog>
-<dialog id="editor" aria-labelledby="title">
-<div class="head"><h2 id="title"></h2><button id="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
-<p>常用网址和搜索引擎按身份分别保存，仅在当前浏览器有效。</p>
-<label>常用位置<select id="slot"></select></label>
-<label>从导航中选择<select id="from"></select></label>
-<label>名称<input id="name" maxlength="14" autocomplete="off"></label>
-<label>网址<input id="url" inputmode="url" placeholder="https://" autocomplete="off"></label>
-<p id="err" role="alert"></p>
-<div class="bottom flex"><button id="reset">恢复此项默认值</button><button class="go" id="save">保存</button></div>
-<details id="carry"><summary>自定义链接备份</summary>
-<p>导出迁入的网址和当前身份下新增或修改的网址。导入的链接会放在自定义链接区，不替换分类布局和常用位置。</p>
-<div class="flex"><button id="readFile">导入文件</button><button id="saveFile">下载链接备份</button></div>
-<input type="file" hidden id="copyFile" accept=".json,application/json">
-<p role="status" id="transferStatus"></p></details>
-</dialog>
+</template>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -665,25 +728,13 @@ function personalRows(){
 }
 function populateChoices(){
  const all=new Map([...directory,...activeSites()].map(x=>[x.u,x]));
- const select=$('from'),keep=select.value;
- select.replaceChildren(new Option('自定义网址',''));
  unique.clear();
- for(const {n,u} of [...all.values()].sort((a,b)=>a.n.localeCompare(b.n,'zh-CN'))){
-   unique.set(u,{n,u});select.add(new Option(n,u))
- }
- select.value=keep
+ for(const [u,r] of all)unique.set(u,r)
 }
-function addPersonal(){
- if(!personal.size)return;
- const section=document.createElement('section');
- section.className='personal';
- section.innerHTML='<h2></h2><div class="sites"></div>';
- mountGroup(section,'personal');
- $('board').append(section)
-}
+
 $('readFile').onclick=()=>$('copyFile').click();
 $('saveFile').onclick=()=>{
- const items=[...new Map([...personal.values(),...activeSites().filter(x=>x.changed)].map(({n,u})=>[n+u,{n,u}])).values()];
+ const items=[...new Map([...personal.values(),...view.sections.flatMap(g=>g.rows).filter(x=>x.changed)].map(({n,u})=>[n+u,{n,u}])).values()];
  if(!items.length){$('transferStatus').textContent='还没有需要备份的自定义链接。';return}
  const a=document.createElement('a');a.download='my-links.json';
  a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}));
@@ -701,7 +752,7 @@ $('copyFile').onchange=async e=>{
   acceptLinks(data);
   try{localStorage.setItem(storage+'custom',JSON.stringify([...personal.values()]))}
   catch{personal=old;status.textContent='浏览器无法保存，本次没有导入。';return}
-  populateChoices();render();
+  if(draft)appendImports(draft);populateChoices();render();
   status.textContent='新增 '+(personal.size-old.size)+' 个自定义链接。'
  }catch{status.textContent='请使用导航页导出的链接备份文件。'}
 };
@@ -723,8 +774,8 @@ function receivePrevious(){
   if(!Array.isArray(event.data.items)||!event.data.items.length){finish(false);return}
   mergeLocal();acceptLinks(event.data.items);
   try{localStorage.setItem(storage+'custom',JSON.stringify([...personal.values()]))}
-  catch{notice('浏览器未能保存自定义链接，原数据仍在原站。');finish(false);populateChoices();render();return}
-  finish(true);populateChoices();render()
+  catch{notice('浏览器未能保存自定义链接，原数据仍在原站。');finish(false);if(draft)appendImports(draft);populateChoices();render();return}
+  finish(true);if(draft)appendImports(draft);populateChoices();render()
  }
  window.addEventListener('message',receive);
  bridge.src=host+'/index.html?bridge=1';
@@ -907,158 +958,406 @@ function rowsFor(k){
  for(const id of prefs.order)if(map.has(id)){rows.push(map.get(id));map.delete(id)}
  return {name:typeof prefs.title==='string'&&prefs.title.trim()?prefs.title:original.name,rows:rows.concat([...map.values()])}
 }
-function activeSites(){
- const all=[...visibleGroups()];if(personal.size)all.push('personal');
- return all.flatMap(k=>{const {name,rows}=rowsFor(k);return rows.map(r=>({...r,group:name}))})
-}
-function mountGroup(section,k){
- const {name,rows}=rowsFor(k);
- const label=document.createElement('span');
- label.textContent=name;
- section.querySelector('h2').append(label);
- const grid=section.querySelector('.sites');
- const edit=document.createElement('button');
- edit.className='edit-group';edit.setAttribute('aria-label','编辑分类 '+name);
- edit.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons.pen+'"/></svg>编辑';
- edit.onclick=()=>openGroup(k);
- section.append(edit);
- for(const {n,u} of rows)grid.append(anchor(n,u));
- if(!rows.length){
-   const add=document.createElement('button');add.className='dummylink';add.textContent='＋ 添加网址';
-   add.onclick=()=>{openGroup(k);editRow(-1)};grid.append(add)
- }
-}
-let draft;
-function hint(message,warn=false){
- $('modHint').textContent=message;
- $('modHint').classList.toggle('warn',warn)
-}
-function openGroup(k){
- const data=rowsFor(k);
- draft={k,rows:data.rows,initial:data.rows.slice(),index:-1,reset:false,sorted:false};
- $('modName').value=data.name;
- showRows();$('module').showModal();$('modRows').scrollTop=0;
- $('modAdd').focus({preventScroll:true})
-}
-function showRows(){
- $('modHeading').textContent=roles[mode].name+' · 编辑分类';
- $('modRows').hidden=$('modControls').hidden=$('modLead').hidden=false;
- $('modFields').hidden=$('rowControls').hidden=true;
- hint('调整只影响当前身份，点击保存后在所有外观中生效。');
- drawRows()
-}
-function drawRows(){
- const list=$('modRows'),y=list.scrollTop;
- list.replaceChildren();
- if(!draft.rows.length){
-   const info=document.createElement('p');info.textContent='此分类暂无网址，可以添加或恢复默认值。';list.append(info)
- }
- draft.rows.forEach(({n,u},i)=>{
-   const row=document.createElement('div');row.className='mod-row';
-   row.innerHTML='<button class="mod-info"><span></span><small></small></button><button class="up"><svg viewBox="0 0 24 24"><path d="M5 14l7-7 7 7"/></svg></button><button class="down"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button><button class="revise">修改</button><button class="remove-row">移除</button>';
-   row.querySelector('span').textContent=n;
-   row.querySelector('small').textContent=new URL(u).hostname;
-   const [info,up,down,change,remove]=row.querySelectorAll('button');
-   info.title=u;info.onclick=change.onclick=()=>editRow(i);
-   for(const [b,title] of [[up,'上移'],[down,'下移'],[change,'修改'],[remove,'移除']]){
-     b.setAttribute('aria-label',title+' '+n);b.title=title
-   }
-   up.disabled=i===0;down.disabled=i===draft.rows.length-1;
-   function move(delta){
-     const j=i+delta;
-     [draft.rows[i],draft.rows[j]]=[draft.rows[j],draft.rows[i]];
-     draft.sorted=true;drawRows();list.children[j].scrollIntoView({block:'nearest'})
-   }
-   up.onclick=()=>move(-1);down.onclick=()=>move(1);
-   remove.onclick=()=>{draft.rows.splice(i,1);drawRows();hint('已从列表移除“'+n+'”。保存前可以取消本次编辑。')};
-   list.append(row)
- });
- list.scrollTop=y
-}
-function editRow(i){
- draft.index=i;
- const current=draft.rows[i]||{n:'',u:''};
- $('modLead').hidden=$('modRows').hidden=$('modControls').hidden=true;
- $('modFields').hidden=$('rowControls').hidden=false;
- $('modHeading').textContent=i<0?'添加网址':'修改网址';
- const pick=$('modSelect');
- pick.replaceChildren(new Option('手动填写',''));
- for(const option of Array.from($('from').options).slice(1))pick.add(new Option(option.text,option.value));
- pick.value=unique.get(current.u)?.n===current.n?current.u:'';
- $('modLabel').value=current.n;$('modUrl').value=current.u;
- hint('可从已有站点中选择，也可输入网址。未写协议时默认使用 HTTPS。');
- $('modFields').scrollTop=0;
- $('modLabel').focus()
-}
-$('modSelect').onchange=()=>{
- const selected=unique.get($('modSelect').value);
- if(selected){$('modLabel').value=selected.n;$('modUrl').value=selected.u}
-};
-$('modLabel').oninput=$('modUrl').oninput=()=>{$('modSelect').value=''};
-$('rowSave').onclick=()=>{
- const i=draft.index,n=$('modLabel').value.trim(),raw=$('modUrl').value.trim();
- const u=address(raw);
- if(!n||!u||!importedLink({n,u})||(/^[a-z][a-z0-9+.-]*:/i.test(raw)&&!/^https?:\/\//i.test(raw)&&!/^[-.\w]+:\d+/.test(raw))){
-   hint('请填写名称和有效的 HTTP 或 HTTPS 网址。',true);return
- }
- if(draft.rows.some((r,j)=>i!==j&&r.u===u)){hint('这个网址已经在该分类中。',true);return}
- const id=i<0?'user-'+Date.now()+'-'+Math.random().toString(36).slice(2):draft.rows[i].id;
- draft.rows[i<0?draft.rows.length:i]={n,u,id,changed:true};
- showRows();$('modRows').children[i<0?draft.rows.length-1:i].scrollIntoView({block:'nearest'});
- hint('已更新列表。点击“保存”应用本次修改。')
-};
-$('modAdd').onclick=()=>editRow(-1);
-$('rowCancel').onclick=showRows;
-$('modDismiss').onclick=$('modCancel').onclick=()=>$('module').close();
-$('modDefault').onclick=()=>{
- const base=stock(draft.k);
- draft.reset=true;draft.sorted=false;draft.rows=base.rows;
- draft.initial=base.rows.slice();$('modName').value=base.name;
- showRows();hint('已预览默认列表。保存后会清除此分类的改动。')
-};
-$('modSave').onclick=()=>{
- const name=$('modName').value.trim();
- if(!name){hint('请填写分类名称。',true);return}
- const key=moduleKey(draft.k),old=draft.reset?null:read(key);
- const removed=new Set(Array.isArray(old?.remove)?old.remove:[]);
- const ids=new Set(draft.rows.map(row=>row.id));
- for(const row of draft.initial)if(!ids.has(row.id))removed.add(row.id);
- const rows=draft.rows.filter(r=>r.changed).map(({id,n,u})=>({id,n,u}));
- const order=draft.sorted?Array.from(ids):(Array.isArray(old?.order)?old.order.filter(id=>ids.has(id)):[]);
- const title=name===stock(draft.k).name?'':name;
- try{
-   if(!title&&!rows.length&&!order.length&&!removed.size)localStorage.removeItem(storage+key);
-   else localStorage.setItem(storage+key,JSON.stringify({title,rows,order,remove:[...removed]}))
- }catch{hint('浏览器未能保存，请检查站点存储权限或空间。',true);return}
- $('module').close();populateChoices();render()
-};
-$('module').addEventListener('cancel',event=>{
- if(!$('modFields').hidden){event.preventDefault();showRows()}
-});
-$('modFields').addEventListener('keydown',e=>{
- if(e.key==='Enter'&&!e.isComposing&&e.target.tagName==='INPUT'){e.preventDefault();$('rowSave').click()}
-});
 
+// A saved layout is independent of the active visual theme.
+let draft=null,view=null,pending=null,undo=[],baseline='',lastVersion=null;
+const pack=()=> 'board.'+mode;
+const copy=x=>JSON.parse(JSON.stringify(x));
+const keyForNew=()=>'u-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+const styleIcons={classroom:'cap',network:'chip',living:'chat',course:'cap',findpapers:'library',student:'chat',learn:'chip',campus:'mail',degree:'cap',literature:'library',write:'pen',gradlife:'chat',labtools:'flask',admin:'case',frontier:'lens',personal:'star'};
+const cleanRow=r=>{const item=importedLink(r);if(!item)return null;return {...item,keywords:typeof r.keywords==='string'?r.keywords:'',changed:!!r.changed}};
+function newLayout(defaults=false){
+ const keys=[...visibleGroups()];if(personal.size)keys.push('personal');
+ return {sections:keys.map(k=>({k,...(defaults?stock(k):rowsFor(k))})),pins:copy(defaults?state[mode].defaults:state[mode].pins),seen:[...personal.keys()]}
+}
+function appendImports(data){
+ const known=new Set(data.seen),incoming=[];
+ for(const [key,r] of personal)if(!known.has(key)){incoming.push(r);known.add(key)}
+ if(incoming.length){
+   let g=data.sections.find(g=>g.k==='personal');
+   if(!g){g={k:'personal',name:'自定义链接',rows:[]};data.sections.push(g)}
+   for(const r of incoming)if(!g.rows.some(x=>x.n===r.n&&x.u===r.u))g.rows.push({...r});
+   data.seen=[...known]
+ }
+}
+function layout(){
+ const data=read(pack());
+ if(!Array.isArray(data?.sections)||!Array.isArray(data?.pins)||data.pins.length!==6||!data.pins.every(importedLink))return newLayout();
+ const sections=[],keys=new Set();
+ for(const g of data.sections){
+  if(!g||typeof g.k!=='string'||!(Object.hasOwn(styleIcons,g.k)||/^u-[a-z0-9-]+$/.test(g.k))||!Array.isArray(g.rows)||typeof g.name!=='string'||keys.has(g.k))continue;
+  keys.add(g.k);sections.push({k:g.k,name:g.name,rows:g.rows.map(cleanRow).filter(Boolean)})
+ }
+ const result={sections,pins:data.pins.map(cleanRow),seen:Array.isArray(data.seen)?data.seen:[]};
+ appendImports(result);return result
+}
+function activeSites(){
+ return (draft||view||layout()).sections.flatMap(g=>g.rows.map(r=>({...r,group:g.name})))
+}
+function message(text='',warning=false){
+ $('editTip').textContent=text||'拖动手柄排列分类，拖动格子移动网址，点击格子修改。';
+ $('editTip').classList.toggle('warn',warning)
+}
+function remember(){
+ const prev=JSON.stringify(draft);
+ if(undo.at(-1)!==prev)undo.push(prev);
+ if(undo.length>40)undo.shift();
+ $('undoNav').disabled=false;
+}
+function setExtras(open){
+ $('extras').hidden=!open;
+ $('moreNav').setAttribute('aria-expanded',String(open))
+}
+function startEdit(k){
+ if(draft)return;
+ draft=copy(view);undo=[];baseline=JSON.stringify(draft);lastVersion=JSON.stringify(read(pack()));
+ $('q').value='';render();message();
+ if(k)focusGroup(k);
+}
+function focusGroup(k){
+ const g=document.querySelector('[data-section="'+k+'"]');
+ if(!g)return;
+ g.scrollIntoView({block:'nearest'});const name=g.querySelector('.group-name');if(name){name.focus({preventScroll:true});name.select()}
+}
+function finishEditing(){
+ stopDrag();pending=null;draft=null;undo=[];setExtras(false);render();
+}
+function noForm(){
+ if(!pending)return true;
+ message('请先确定或取消正在编辑的网址。',true);
+ pending.form.scrollIntoView({block:'nearest'});return false
+}
+function saving(){
+ if(pending&&!applyLink())return;
+ if(!draft)return;
+ for(const g of draft.sections){
+   if(!g.name.trim()){focusGroup(g.k);message('分类名称不能为空。',true);return}
+   g.name=g.name.trim()
+ }
+ appendImports(draft);
+ if(JSON.stringify(read(pack()))!==lastVersion){message('另一个标签页已保存新的布局。请取消编辑后再试，避免覆盖。',true);return}
+ try{
+  if(JSON.stringify(draft)!==baseline)localStorage.setItem(storage+pack(),JSON.stringify(draft))
+ }catch{message('浏览器暂时无法保存，请检查本地存储权限和剩余空间。',true);return}
+ finishEditing()
+}
+function emptyGroup(){
+ if(!noForm())return;
+ remember();
+ let n=1;while(draft.sections.some(g=>g.name==='新分类 '+n))n++;
+ const g={k:keyForNew(),name:'新分类 '+n,rows:[]};
+ draft.sections.push(g);
+ render();focusGroup(g.k);message('输入分类名，然后添加网址或把其他格子拖进来。')
+}
+function order(array,from,to){
+ const [entry]=array.splice(from,1);array.splice(to,0,entry)
+}
+function changeGroup(i,action){
+ if(!noForm())return;
+ const group=draft.sections[i];remember();
+ if(action==='delete')draft.sections.splice(i,1);
+ else if(action==='restore')Object.assign(group,stock(group.k));
+ else order(draft.sections,i,i+action);
+ render();
+ if(action==='delete')message('已移除“'+group.name+'”及其中 '+group.rows.length+' 个网址，保存前可以撤销。');
+ else if(action==='restore')message('已还原此分类，其他分类保持不变。');
+ else{message('已调整分类顺序。');document.querySelector('[data-section="'+group.k+'"]').scrollIntoView({block:'nearest'})}
+}
+const paths={grip:'M9 5h.1M15 5h.1M9 12h.1M15 12h.1M9 19h.1M15 19h.1',prev:'m15 5-7 7 7 7',next:'m9 5 7 7-7 7',remove:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',x:'M6 6l12 12M6 18 18 6'};
+function control(name,text,fn,icon){
+ const el=document.createElement('button');el.type='button';el.className=name;el.title=text;el.setAttribute('aria-label',text);
+ if(icon)el.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path style="stroke-width:'+(icon==='grip'?3.6:1.8)+'" d="'+paths[icon]+'"/></svg>';
+ else el.textContent=text;
+ if(fn)el.onclick=fn;return el
+}
+function heading(s,g,i){
+ const div=document.createElement('div');div.className='group-tools';
+ const name=document.createElement('input');name.className='group-name';name.maxLength=25;name.value=g.name;
+ name.setAttribute('aria-label','分类名称');name.placeholder='输入分类名';
+ let touched=false;
+ name.onfocus=()=>{touched=false};
+ name.oninput=()=>{if(!touched){remember();touched=true}g.name=name.value};
+ name.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)name.blur()};
+ const grip=control('drag-group','拖动分类，或用方向键移动',null,'grip');
+ grip.onkeydown=e=>{
+   if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
+   e.preventDefault();const d=['ArrowUp','ArrowLeft'].includes(e.key)?-1:1;
+   if(draft.sections[i+d]){changeGroup(i,d);document.querySelectorAll('.drag-group')[i+d]?.focus()}
+ };
+ const prev=control('prev-group','前移分类',()=>changeGroup(i,-1),'prev');
+ const next=control('next-group','后移分类',()=>changeGroup(i,1),'next');
+ prev.disabled=i===0;next.disabled=i===draft.sections.length-1;
+ div.append(grip,name,prev,next,control('del-group','删除分类 '+g.name,()=>changeGroup(i,'delete'),'remove'));
+ s.append(div)
+}
+function rowList(i){return i<0?draft.pins:draft.sections[i].rows}
+function cell(item,i,j){
+ const pin=i<0;
+ let el;
+ if(!draft){
+   el=anchor(pin?'':item.n,item.u);
+   if(pin){
+     const icon=item.u===state[mode].defaults[j].u?roles[mode].icons[j]:'star';
+     el.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[icon]+'"/></svg>';
+     const span=document.createElement('span');span.textContent=item.n;el.append(span)
+   }
+   el.title=item.n+(el.title?' · '+el.title:'');el.draggable=false;
+ }else{
+   el=document.createElement(pin?'button':'div');el.className='tile';
+   const launch=()=>openRow(i,j);
+   if(pin){el.textContent=item.n;el.onclick=launch}
+   else{
+     const edit=control('tile-open',item.n,launch);edit.title='点击编辑，拖动移动 · '+item.u;
+     const remove=control('remove-link','移除 '+item.n,()=>{
+       if(!noForm())return;
+       remember();rowList(i).splice(j,1);render();message('已移除“'+item.n+'”，保存前可以撤销。')
+     },'x');el.append(edit,remove)
+   }
+ }
+ el.dataset.g=i;el.dataset.j=j;
+ return el
+}
+function paintSections(){
+ const data=draft||view,board=$('board');
+ $('quick').replaceChildren(...data.pins.map((r,j)=>cell(r,-1,j)));
+ board.replaceChildren();
+ const custom=data.sections.some(g=>g.k.startsWith('u-'))||data.sections.findIndex(g=>g.k==='findpapers')!==3;
+ board.classList.toggle('custom-layout',custom);
+ data.sections.forEach((g,i)=>{
+   const s=document.createElement('section');s.dataset.section=g.k;s.dataset.group=i;
+   if(g.k==='personal')s.className='personal';
+   if(draft)heading(s,g,i);
+   else{
+     const h=document.createElement('h2');
+     const art=styleIcons[g.k]||'star';
+     h.innerHTML='<svg aria-hidden="true" class="glyph" viewBox="0 0 24 24"><path d="'+icons[art]+'"/></svg><span class="num">'+String(i+1).padStart(2,'0')+'</span>';
+     const text=document.createElement('span');text.textContent=g.name;h.append(text);
+     const edit=control('edit-group','编辑分类 '+g.name,()=>startEdit(g.k));
+     edit.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons.pen+'"/></svg>编辑';
+     s.append(h,edit)
+   }
+   const grid=document.createElement('div');grid.className='sites';
+   grid.append(...g.rows.map((item,j)=>cell(item,i,j)));
+   s.append(grid);
+   if(draft){
+     const actions=document.createElement('div');actions.className='group-actions';
+     actions.append(control('add-link','＋ 添加网址',()=>openRow(i,-1)));
+     if(!g.k.startsWith('u-'))actions.append(control('stock-group','还原此组',()=>changeGroup(i,'restore')));
+     s.append(actions)
+   }else if(!g.rows.length){
+     grid.append(control('dummylink','＋ 添加网址',()=>{startEdit();openRow(i,-1)}))
+   }
+   board.append(s)
+ });
+ if(!data.sections.length)board.append(control('blank','＋ 添加分类',()=>{startEdit();emptyGroup()}));
+ if(draft){
+   $('undoNav').disabled=!undo.length;
+   const all=newLayout(true).sections;
+   const key=k=>moduleKey(k);
+   const absent=all.filter(g=>!draft.sections.some(t=>key(t.k)===key(g.k)));
+   $('restoreLabel').hidden=!absent.length;
+   $('restoreGroup').replaceChildren(new Option('选择要添加的分类',''),...absent.map(g=>new Option(g.name,g.k)))
+ }
+}
+
+function openRow(i,j){
+ if(!noForm())return;
+ const list=rowList(i),item=list[j]||{n:'',u:''};
+ const wrap=i<0?$('quick'):document.querySelector('section[data-group="'+i+'"]');
+ const form=$('tileForm').content.firstElementChild.cloneNode(true);
+ const sel=key=>form.querySelector('.'+key);
+ const label=sel('label-field'),url=sel('url-field'),choices=sel('choices'),dest=sel('destination');
+ sel('panel-title').textContent=i<0?'常用网址 '+(j+1):j<0?'添加网址':'修改网址';
+ label.value=item.n;url.value=item.u;
+ if(i<0)label.maxLength=22;
+ choices.add(new Option('手动输入，或从导航中选择',''));
+ for(const entry of [...unique.values()].sort((x,y)=>x.n.localeCompare(y.n,'zh-CN')))choices.add(new Option(entry.n,entry.u));
+ choices.onchange=()=>{const row=unique.get(choices.value);if(row){label.value=row.n;url.value=row.u}};
+ label.oninput=url.oninput=()=>{choices.value=''};
+ dest.hidden=i<0;
+ draft.sections.forEach((g,index)=>dest.add(new Option('分类 · '+g.name,index)));
+ if(i>=0)dest.value=i;
+ sel('reset-pin').hidden=i>=0;
+ sel('reset-pin').onclick=()=>{const original=state[mode].defaults[j];label.value=original.n;url.value=original.u;choices.value=''};
+ for(const [cls,step] of [['earlier',-1],['later',1]]){
+   const button=sel(cls);button.hidden=j<0;button.disabled=!list[j+step];
+   button.onclick=()=>{if(!applyLink())return;const idx=i<0?i:Number(dest.value);if(idx===i){order(rowList(i),j,j+step);render();openRow(i,j+step)}}
+ }
+ dest.onchange=()=>{sel('earlier').hidden=sel('later').hidden=j<0||Number(dest.value)!==i};
+ sel('back').onclick=closeRow;sel('apply').onclick=applyLink;
+ form.onkeydown=event=>{if(event.key==='Enter'&&event.target.tagName==='INPUT'&&!event.isComposing){event.preventDefault();applyLink()}};
+ const tile=wrap.querySelector('[data-j="'+j+'"]');tile?.classList.add('selected');
+ if(i<0)wrap.append(form);else wrap.querySelector('.group-actions').before(form);
+ pending={form,i,j,label,url,dest,tile};
+ label.focus({preventScroll:true});label.select();form.scrollIntoView({block:'nearest'})
+}
+function closeRow(){
+ if(!pending)return;
+ pending.tile?.classList.remove('selected');pending.form.remove();pending=null;message()
+}
+function applyLink(){
+ const {i,j,form,label,url,dest}=pending;
+ const n=label.value.trim(),raw=url.value.trim(),u=address(raw);
+ const error=text=>{const msg=form.querySelector('.link-error');msg.textContent=text;msg.hidden=false;form.scrollIntoView({block:'nearest'});return false};
+ if(!n||!u||!importedLink({n,u})||(/^[a-z][a-z0-9+.-]*:/i.test(raw)&&!/^https?:\/\//i.test(raw)&&!/^[-.\w]+:\d+/.test(raw)))return error('请填写名称和有效的网页地址。');
+ const target=i<0?-1:Number(dest.value);
+ if(target>=0&&rowList(target).some((r,index)=>r.u===u&&(i!==target||index!==j)))return error('该分类已经有这个网址。');
+ remember();
+ const source=rowList(i),entry={n,u,changed:true};
+ if(i===target&&j>=0)source[j]=entry;
+ else{if(j>=0)source.splice(j,1);rowList(target).push(entry)}
+ closeRow();render();message('网址已更新，点击顶部“保存”应用改动。');return true
+}
 function render(){
  const role=roles[mode];document.body.dataset.mode=mode;document.title='求是导航 · '+role.name;
+ document.body.classList.toggle('editing',!!draft);
+ $('editBar').hidden=!draft;
+ $('editBadge').textContent=role.name+' · 编辑导航';
+ if(!draft)view=layout();
  for(const el of document.querySelectorAll('nav button'))el.setAttribute('aria-pressed',String(el.dataset.id===mode));
  $('engine').value=state[mode].engine;syncEngine();
- $('quick').replaceChildren();
- state[mode].pins.forEach(({n,u},i)=>{
- const a=anchor('',u),span=document.createElement('span');
- const icon=u===state[mode].defaults[i].u?role.icons[i]:'star';
- a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[icon]+'"/></svg>';
- span.textContent=n;a.title=a.title?n+' · '+a.title:n;a.append(span);$('quick').append(a)
- });
- $('board').replaceChildren();
- visibleGroups().forEach((k,i)=>{
- const s=document.createElement('section');s.dataset.section=k;const art=({classroom:'cap',network:'chip',living:'chat',course:'cap',findpapers:'library',student:'chat',learn:'chip',campus:'mail',tools:'pen',degree:'cap',literature:'library',write:'pen',gradlife:'chat',labtools:'flask',admin:'case',frontier:'lens'})[k];
- s.innerHTML='<h2><svg viewBox="0 0 24 24" class="glyph" aria-hidden="true"><path d="'+icons[art]+'"/></svg><span class="num">0'+(i+1)+'</span></h2><div class="sites"></div>';
- mountGroup(s,k);
- $('board').append(s)
- });
- addPersonal();populateChoices();findSites()
+ paintSections();populateChoices();findSites()
 }
+$('editNav').onclick=()=>startEdit();
+$('cancelNav').onclick=finishEditing;
+$('saveNav').onclick=saving;
+$('addGroup').onclick=emptyGroup;
+$('moreNav').onclick=()=>setExtras($('extras').hidden);
+$('undoNav').onclick=()=>{
+ if(pending){closeRow();return}
+ if(undo.length){draft=JSON.parse(undo.pop());render();message('已撤销上一步。')}
+};
+$('restoreGroup').onchange=()=>{
+ const k=$('restoreGroup').value;
+ if(!k||!noForm())return;
+ remember();draft.sections.push({k,...stock(k)});setExtras(false);render();focusGroup(k);message('已恢复分类。')
+};
+$('resetNav').onclick=()=>{
+ if(!noForm())return;
+ remember();draft=newLayout(true);setExtras(false);render();message('已预览此身份的默认布局。可撤销，点击保存后生效。')
+};
+document.addEventListener('click',e=>{if(!e.target.closest('#extras,#moreNav'))setExtras(false)});
+document.addEventListener('keydown',e=>{
+ if(!draft||e.isComposing)return;
+ if(e.key==='Escape'){
+   if(gesture){stopDrag();return}
+   if(pending)closeRow();else if(!$('extras').hidden)setExtras(false);
+   else if(JSON.stringify(draft)===baseline)finishEditing();
+   else message('有未保存的更改。点击“取消”放弃，或点击“保存”保留。');
+ }
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saving()}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.matches('input,select,textarea')){e.preventDefault();$('undoNav').click()}
+});
+window.addEventListener('beforeunload',e=>{
+ if(draft&&(pending||JSON.stringify(draft)!==baseline)){e.preventDefault();e.returnValue=true}
+});
+
+// One pointer session supports both the mouse and touch. Moving the preview never
+// moves the source element, so cancelling a drag does not modify the draft.
+let gesture=null,blockClick=0;
+function stopDrag(){
+ const g=gesture;if(!g)return;
+ gesture=null;cancelAnimationFrame(g.frame);
+ g.ghost?.remove();g.grab.classList.remove('grabbed');
+ g.target?.el.classList.remove('landing');document.body.classList.remove('grabbing');
+ if(g.grab.hasPointerCapture(g.pid))g.grab.releasePointerCapture(g.pid);
+ if(g.live)blockClick=performance.now()+300
+}
+function dropTarget(g){
+ const node=document.elementFromPoint(g.x,g.y);
+ if(!node||node.closest('#editBar'))return null;
+ const section=node.closest('#board section[data-group]');
+ if(g.group)return section?{el:section,i:Number(section.dataset.group)}:null;
+ const tile=node.closest('[data-j][data-g]');
+ if(tile)return {el:tile,i:Number(tile.dataset.g),j:Number(tile.dataset.j)};
+ if(section)return {el:section.querySelector('.sites'),i:Number(section.dataset.group),j:-1};
+ return null
+}
+function previewDrag(g){
+ g.ghost.style.transform='translate('+Math.max(4,Math.min(g.x+12,innerWidth-g.ghost.offsetWidth-8))+'px,'+Math.max(0,g.y-44)+'px)';
+ const target=dropTarget(g);
+ if(g.target?.el!==target?.el){g.target?.el.classList.remove('landing');target?.el.classList.add('landing')}
+ g.target=target
+}
+function scrollEdge(){
+ const g=gesture;if(!g?.live)return;
+ const ceiling=draft?$('editBar').getBoundingClientRect().bottom:0;
+ const speed=g.y<ceiling+48?-Math.min(18,Math.ceil((ceiling+48-g.y)/3)):
+   g.y>innerHeight-52?Math.min(18,Math.ceil((g.y-innerHeight+52)/3)):0;
+ if(speed){window.scrollBy(0,speed);previewDrag(g)}
+ g.frame=requestAnimationFrame(scrollEdge)
+}
+function drop(g,target){
+ if(!target||g.i===target.i&&(g.group||g.j===target.j))return;
+ const data=draft||view;
+ if(!g.group&&g.i!==target.i&&target.i>=0){
+   const item=(g.i<0?data.pins:data.sections[g.i].rows)[g.j];
+   if(data.sections[target.i].rows.some(x=>x.u===item.u)){
+     if(!draft)startEdit();message('目标分类已有这个网址，未移动。',true);return
+   }
+ }
+ if(!draft)startEdit();
+ remember();let note='已调整顺序，点击“保存”应用。';
+ if(g.group)order(draft.sections,g.i,target.i);
+ else{
+   const from=rowList(g.i),to=rowList(target.i);
+   if(g.i===target.i)order(from,g.j,target.j<0?to.length-1:target.j);
+   else if(target.i<0){to[target.j]={...from[g.j]};note='已复制到常用位。原分类保留此网址。'}
+   else{
+     const entry=g.i<0?{...from[g.j],changed:true}:from.splice(g.j,1)[0];
+     to.splice(target.j<0?to.length:target.j,0,entry);
+     note=g.i<0?'已复制到目标分类。常用位保持不变。':'已移动到“'+draft.sections[target.i].name+'”。'
+   }
+ }
+ render();message(note)
+}
+document.addEventListener('dragstart',e=>{if(e.target.closest('#quick [data-g],#board [data-g],#board h2'))e.preventDefault()});
+document.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0||gesture||pending||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||embed)return;
+ if(!draft&&e.pointerType!=='mouse')return;
+ if(e.target.closest('.remove-link'))return;
+ const handle=e.target.closest('.drag-group,#board section h2');
+ const grab=handle?handle.closest('section'):e.target.closest('[data-j][data-g]');
+ if(!grab)return;
+ const i=Number(handle?grab.dataset.group:grab.dataset.g),j=Number(grab.dataset.j);
+ gesture={pid:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,grab,group:!!handle,i,j,live:false};
+});
+document.addEventListener('pointermove',e=>{
+ const g=gesture;if(!g||g.pid!==e.pointerId)return;
+ g.x=e.clientX;g.y=e.clientY;
+ if(!g.live){
+   if(Math.hypot(g.x-g.x0,g.y-g.y0)<7)return;
+   g.live=true;
+   if(!g.grab.isConnected){stopDrag();return}
+   g.grab.setPointerCapture(g.pid);
+   document.body.classList.add('grabbing');g.grab.classList.add('grabbed');
+   const data=draft||view;
+   const name=g.group?data.sections[g.i].name:(g.i<0?data.pins:data.sections[g.i].rows)[g.j].n;
+   g.ghost=document.createElement('div');g.ghost.className='drag-float';g.ghost.textContent=name;
+   document.body.append(g.ghost);g.frame=requestAnimationFrame(scrollEdge)
+ }
+ e.preventDefault();previewDrag(g)
+},{passive:false});
+document.addEventListener('pointerup',e=>{
+ const g=gesture;if(!g||g.pid!==e.pointerId)return;
+ if(!g.live){
+   stopDrag();
+   if(e.pointerType==='touch'&&draft&&!g.group){
+     e.preventDefault();blockClick=performance.now()+450;openRow(g.i,g.j)
+   }
+   return
+ }
+ e.preventDefault();g.x=e.clientX;g.y=e.clientY;const target=dropTarget(g);stopDrag();drop(g,target)
+});
+document.addEventListener('pointercancel',stopDrag);
+window.addEventListener('blur',stopDrag);
+document.addEventListener('click',e=>{
+ if(e.detail>0&&performance.now()<blockClick&&e.target.closest('#home')){
+   blockClick=0;e.stopImmediatePropagation();e.preventDefault()
+ }
+},true);
+document.addEventListener('pointerdown',()=>{blockClick=0},true);
+
 for(const el of document.querySelectorAll('nav button')){
  el.onclick=()=>{mode=el.dataset.id;save('active',mode);$('q').value='';render()}
 }
@@ -1066,7 +1365,7 @@ function findSites(){
  const q=$('q').value.trim().toLowerCase();$('home').hidden=!!q;$('results').hidden=!q;
  $('matches').replaceChildren();if(!q)return;
  const seen=new Set();
- const list=[...state[mode].pins.map(p=>({...p,group:'我的常用'})),...activeSites(),...directory];
+ const list=[...view.pins.map(p=>({...p,group:'我的常用'})),...activeSites(),...directory];
  for(const {n,u,group,keywords=''} of list){
  if(seen.has(u)||![n,classicNames[n]||'',u.replace(/^https?:\/\//,''),group,keywords].some(t=>t.toLowerCase().includes(q)))continue;
  seen.add(u);const a=anchor(n,u),small=document.createElement('small');small.textContent=group;a.append(small);$('matches').append(a)
@@ -1076,31 +1375,11 @@ function findSites(){
 $('q').oninput=findSites;
 $('clear').onclick=()=>{$('q').value='';findSites();$('q').focus()};
 document.addEventListener('keydown',e=>{
- if($('module').open||!$('journey').hidden||$('routes').open||$('editor').open||!$('overview').hidden)return;
+ if(draft||!$('journey').hidden||$('routes').open||!$('overview').hidden)return;
  if(e.key==='/'&&!['INPUT','SELECT'].includes(e.target.tagName)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$('q').focus()}
  if(e.key==='Escape'){$('q').value='';findSites();$('q').blur()}
 });
-function fillPin({n,u}){
- $('name').value=n;$('url').value=u;$('err').textContent='';
- $('from').value=unique.get(u)?.n===n?u:''
-}
 const unique=new Map();
-populateChoices();
-$('edit').onclick=()=>{
- $('title').textContent=roles[mode].name+' · 编辑常用';
- $('slot').replaceChildren(...state[mode].pins.map(({n},i)=>new Option((i+1)+'　'+n,i)));
- fillPin(state[mode].pins[0]);$('editor').showModal()
-};
-$('slot').onchange=()=>fillPin(state[mode].pins[$('slot').selectedIndex]);
-$('from').onchange=()=>fillPin(unique.get($('from').value)||{n:'',u:''});
-$('name').oninput=$('url').oninput=()=>{$('from').value=''};
-$('close').onclick=()=>$('editor').close();
-$('reset').onclick=()=>fillPin(state[mode].defaults[$('slot').selectedIndex]);
-$('save').onclick=()=>{
- const n=$('name').value.trim(),u=address($('url').value.trim());
- if(!n||!u){$('err').textContent='请填写名称和有效的网页地址。';return}
- state[mode].pins[$('slot').selectedIndex]={n,u};persist();$('editor').close();render()
-};
 function clock(){
  const d=new Date();
  $('arc').setAttribute('stroke-dasharray',d.getMinutes()+' 60');
