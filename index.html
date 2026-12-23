@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>求是导航</title>
-<script src="legacy.js?v=classic-default"></script>
+<script src="legacy.js?v=full-layout-1"></script>
 <script>
 if(typeof Legacy!=='undefined' && Legacy.useClassic())location.replace('./classic.html');
 </script>
@@ -429,6 +429,12 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 #board .group-title{display:inline;text-align:left;line-height:inherit;letter-spacing:inherit;touch-action:none;cursor:grab}
 #board .group-title:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 #board .group-title:active{cursor:grabbing}
+#board .rename-title{width:100%;min-width:0;font:inherit;line-height:inherit;border-radius:3px;color:var(--dark);background:var(--face);outline:1px solid var(--accent);padding:0 4px;touch-action:auto;cursor:text}
+#rowEditor .link-help p{margin:0;line-height:1.55;overflow-wrap:anywhere}
+#rowEditor .link-help p+p{margin-top:5px}
+#rowEditor .link-help .format{color:#ad3a28}.c #rowEditor .link-help .format{color:#ffb19b}
+#rowEditor{max-height:92dvh;overflow:auto}
+#rowEditor form>.link-actions{position:sticky;bottom:0;background:var(--paper);padding:5px 0}
 .editing #board h2{touch-action:none}
 .editing #board [data-j],.editing #quick [data-j]{touch-action:none;cursor:grab}
 .editing #board [data-j]:hover,.editing #quick [data-j]:hover{outline:1px dashed var(--accent);outline-offset:-1px}
@@ -497,7 +503,12 @@ body.grabbing #quick{min-height:30px}
 #oldHomes a{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);color:var(--accent)}
 #oldHomes a:after{content:'→'}
 #status .preview-old{display:inline-flex;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-#extras #importGroups{color:var(--accent);font-weight:600}
+#extras #importGroups button{color:var(--accent);font-weight:600}
+.editing #status:has(.preview-old){display:none}#status{margin:8px 0;text-align:center}#status .preview-old{margin:2px 6px}
+#board .sites .legacy-slot{justify-content:center;color:var(--muted);font-size:13px;min-height:44px;background:var(--face);border:1px dashed var(--line);border-radius:4px;overflow-wrap:anywhere}
+#board .sites .legacy-slot:hover{color:var(--accent);border-color:var(--accent)}
+#board .sites .legacy-slot[data-kind=theme]{color:var(--accent)}
+#extras #restorePrevious{color:var(--accent)}
 @media(max-width:975px){header .tools #change svg{display:none}body header .tools{gap:10px}}
 @media(max-width:415px){header .tools #routeButton svg{display:none}body header .tools{gap:8px}body header .brand .mark{display:none}body header .brand{font-size:17px}}
 </style>
@@ -512,7 +523,8 @@ body.grabbing #quick{min-height:30px}
   <button id="saveNav" class="go">保存</button>
  </div>
  <div id="extras" hidden>
-  <button id="importGroups">导入旧版分类</button>
+  <div id="importGroups"></div>
+  <button id="restorePrevious" hidden>恢复替换前的布局</button>
   <button id="addGroup">添加分类</button>
   <button id="addPin">添加常用网址</button>
   <button id="resetPins">还原常用</button>
@@ -591,8 +603,12 @@ body.grabbing #quick{min-height:30px}
  <form class="edit-link">
    <h2 id="rowTitle" class="panel-title"></h2>
    <label>名称<input class="label-field" placeholder="网站名称" maxlength="250" autocomplete="off"></label>
-   <label>网址<input class="url-field" placeholder="https://" maxlength="8192" inputmode="url" autocomplete="off"></label>
+   <label>网址<input class="url-field" aria-describedby="linkFormat" placeholder="https://www.zju.edu.cn/" maxlength="8192" inputmode="url" autocomplete="off"></label>
    <div class="link-error" role="alert" hidden></div>
+   <div class="link-help">
+    <p class="format" id="linkFormat">例如 https://www.zju.edu.cn/，省略前缀时会自动补上 https://。</p>
+    <p><b>Tips</b>　自定义链接只保存在当前浏览器中。清理浏览数据时，请勿勾选「Cookie 及其他网站数据」。可在「更多 → 自定义链接备份」中下载备份。</p>
+   </div>
    <details class="row-options"><summary>更多操作</summary>
     <select aria-label="从导航选择网址" class="choices"></select>
     <select aria-label="所在分类" class="destination"></select>
@@ -627,11 +643,24 @@ const groups={
     ['网费管理','myvpn.zju.edu.cn'],['就餐指数','we.zju.edu.cn/monitor/show_weixin.html','食堂'],['就业服务','www.career.zju.edu.cn','招聘 实习']]],
   learn:['资源索引',[
  ['浙大工具箱','zjutools.top','Awesome ZJU Tools 工具合集 课表订阅 智云课堂助手 论文模板 脚本 插件'],['浙大开源项目集','github.com/ZJU-AIRA/awesome-zju-opensource','awesome zju opensource 社区'],['浙大新生指引','zjuers.com/welcome/','新生宝典 入学指南'],
- ['中国大学 MOOC','www.icourse163.org'],['学堂在线','www.xuetangx.com'],['浙大慕课','www.icourse163.org/university/ZJU']]],
+ ['中国大学 MOOC','www.icourse163.org'],['学堂在线','www.xuetangx.com'],['CS 自学指南','csdiy.wiki'],
+ ['课程攻略','qsctech.github.io/zju-icicles/','浙大 课程资料 QSC'],['CS 资料索引','isshikihugh.github.io/zju-cs-asio/','浙大 计院 CS-ALL'],['实用技能拾遗','slides.tonycrane.cc/PracticalSkillsTutorial/','辅学 计算机']]],
   campus:['校内服务',[
     ['浙大邮箱','zjuem.zju.edu.cn','邮件 mail'],['浙大云盘','pan.zju.edu.cn/zjusso/'],['浙大语雀','yuque.zju.edu.cn'],
     ['服务平台','service.zju.edu.cn','办事'],['浙大表单','form.zju.edu.cn'],['综合服务网','zhfw.zju.edu.cn'],
     ['浙大图书馆','libweb.zju.edu.cn'],['WebVPN','webvpn.zju.edu.cn','校外访问'],['开源镜像','mirrors.zju.edu.cn']]],
+  files:['文档与协作',[
+    ['Clip 票夹','clip.philfan.cn','报销 发票 PhilFan'],['有道词典','dict.youdao.com'],['百度翻译','fanyi.baidu.com'],
+    ['腾讯文档','docs.qq.com/desktop/','协同编辑 表格'],['问卷星','www.wjx.cn','问卷 调研'],['秀米','xiumi.us','公众号排版'],
+    ['PDF 工具箱','www.ilovepdf.com/zh-cn','合并 拆分 压缩'],['格式转换','convertio.co/zh/','文件格式'],['二维码生成','cli.im/text','草料']]],
+  graphics:['绘图与图片',[
+    ['流程图','app.diagrams.net','draw.io'],['思维导图','www.processon.com','ProcessOn'],['手绘白板','excalidraw.com','Excalidraw'],
+    ['在线修图','www.photopea.com','Photopea'],['图片压缩','www.iloveimg.com/zh-cn','裁剪 缩放'],['图标库','www.iconfont.cn','iconfont'],
+    ['一个木函','ol.woobx.cn','工具箱'],['公式编辑','www.latexlive.com','LaTeX 数学'],['在线表格','www.tablesgenerator.com','LaTeX Markdown 表格生成']]],
+  daily:['日常与出行',[
+    ['浙大校车','bus.philfan.cn','PhilFan SchoolBus 校车时刻表 校区班车'],['充电桩空闲','charger.philfan.cn','PhilFan 电动车 空余 充电站'],['课表订阅','ical.raynor.top/static','ZJU-ICAL 考试 日历'],
+    ['铁路 12306','www.12306.cn/index/','火车票 高铁'],['高德地图','www.amap.com','公交 导航'],['网络测速','www.speedtest.cn'],
+    ['哔哩哔哩','www.bilibili.com','B站 Bilibili'],['豆瓣电影','movie.douban.com'],['网易云音乐','music.163.com']]],
   tools:['学习工具',[
     ['GitHub','github.com'],['PTA','pintia.cn'],['ZJU Git','git.zju.edu.cn'],
     ['Overleaf','www.overleaf.com','latex'],['公式识别','simpletex.cn'],['Wolfram','www.wolframalpha.com'],
@@ -668,22 +697,24 @@ const groups={
 
 const extra=[
  ['GeoGebra','www.geogebra.org'],
- ['教育教学','www.zju.edu.cn/jyjx/list.htm','本科 研究生 教育'],
+ ['浙大慕课','www.icourse163.org/university/ZJU','浙江大学 在线课程'],
+ ['Desmos','www.desmos.com/calculator?lang=zh-CN','图形计算器'],['力扣题库','leetcode.cn/problemset/','LeetCode 刷题'],['牛客','www.nowcoder.com','笔试 面试题'],
  ['本科生院','bksy.zju.edu.cn'],['国际交流','ugrs.zju.edu.cn/dwjlfwpt/main.htm','交换 海外'],['校务服务','xwfw.zju.edu.cn'],['信息中心','itc.zju.edu.cn'],['教室借用','http://jxzygl.zju.edu.cn/zypt/teacher/home','教学资源管理 借教室 空教室'],['RVPN','vpn.zju.edu.cn'],['上网认证','http://net3.zju.edu.cn/'],
  ['正版软件','http://ms.zju.edu.cn/'],['校友圈','www.duoduo.link'],
  ['心理健康中心','www.xlzx.zju.edu.cn'],['团在浙大','http://tzzd.zju.edu.cn'],['ETA','http://eta.zju.edu.cn/']
 ];
 const classicRows=[...Object.values(groups).flatMap(g=>g[1]),...extra];
 function lookupRow(keys){return keys.map(key=>classicRows.find(([n])=>n===key))}
-groups.findpapers=['学术检索',lookupRow(['谷歌学术','中国知网','求是学术','数据库导航','文献传递','arXiv'])];
-groups.study=['学习工具',lookupRow(['GitHub','Overleaf','公式识别','GeoGebra','Wolfram','DeepL'])];
-groups.classroom=['浙大 · 教学',lookupRow(['学在浙大','本科教务','查老师','图书馆预约','智云课堂','网上报名','研究生教务','研在浙大','PTA','素质拓展','教室借用','教师主页','教育教学','竞赛管理','国际交流'])];
+groups.findpapers=['学术检索',lookupRow(['谷歌学术','中国知网','求是学术','数据库导航','文献传递','arXiv','Web of Science','PubMed','Zotero'])];
+groups.study=['学习工具',lookupRow(['GitHub','Overleaf','公式识别','GeoGebra','Wolfram','DeepL','Desmos','力扣题库','牛客'])];
+groups.classroom=['浙大 · 教学',lookupRow(['学在浙大','本科教务','查老师','图书馆预约','智云课堂','网上报名','研究生教务','研在浙大','PTA','素质拓展','教室借用','教师主页','浙大慕课','竞赛管理','国际交流'])];
 groups.network=['浙大 · 信息化服务',lookupRow(['RVPN','WebVPN','上网认证','正版软件','浙大邮箱','网费管理','浙大云盘','浙大语雀','浙大表单','服务平台','校务服务','综合服务网','信息中心','开源镜像','ZJU Git'])];
 groups.living=['浙大 · 其它',lookupRow(['CC98','常用电话','校友圈','浙大校历','ETA','班车查询','团在浙大','财务报销','就业服务','校园地图','本科生院','浙大图书馆','心理健康中心','浙大后勤','就餐指数'])];
 const classicNames={'本科教务':'教务网(本)','研究生教务':'教务网(研)','教师主页':'教师信息查询','素质拓展':'素质拓展网','服务平台':'浙大服务平台','校务服务':'校务服务网','信息中心':'信息技术中心','开源镜像':'浙大开源镜像','财务报销':'计财处','校友圈':'朵朵校友圈'};
 function visibleGroups(){
- if(document.body.classList.contains('e')&&mode==='ug')return ['classroom','network','living','findpapers','study','learn'];
- return roles[mode].categories
+ const core=document.body.classList.contains('e')&&mode==='ug'?
+  ['classroom','network','living','findpapers','study','learn']:roles[mode].categories;
+ return [...core,'daily','files','graphics']
 }
 const roles={
  ug:{name:'本科生',engine:'必应',categories:['course','student','campus','findpapers','study','learn'],pins:['学在浙大','本科教务','智云课堂','图书馆预约','浙大邮箱','CC98'],icons:['book','cap','video','library','mail','chat']},
@@ -729,8 +760,12 @@ function localClassic(){
  if(typeof Legacy!=='undefined' && (location.origin===primaryOrigin||location.origin==='http://nav.jiepeng.tech'))return Legacy.snapshot();
  return {items:[],sections:[]}
 }
-// Only accept the original nine group IDs from each site. Use a stable key to
-// avoid duplicating a previously imported group, even if the user renamed it.
+// A partial snapshot from an older deployment must never replace a full board.
+const sourceNames={main:'主站',webvpn:'校外版',diy:'DIY 版'};
+function cleanCell(row){
+ if(row?.slot==='theme'||row?.slot==='blank')return {slot:row.slot,n:typeof row.n==='string'?row.n:'自定义'};
+ return cleanRow(row)
+}
 function classicGroups(source,sections){
  if(!Array.isArray(sections))return [];
  const result=new Map();
@@ -739,10 +774,12 @@ function classicGroups(source,sections){
   const valid=source==='diy'?/^cat[1-9]$/:/^[1-8]?1$/;
   if(typeof group.key!=='string'||!valid.test(group.key))continue;
   const k='u-old-'+source+'-'+group.key;
-  const rows=group.rows.slice(0,12).map(cleanRow).filter(Boolean);
+  const rows=group.rows.map(cleanCell).filter(Boolean);
+  const expected=source==='diy'&&/^cat[1-6]$/.test(group.key)?12:9;
+  if(rows.length!==expected||group.rows.length!==expected)continue;
   result.set(k,{k,name:group.name.trim()||'自定义',rows});
  }
- return [...result.values()]
+ return result.size===9?[...result.values()]:[]
 }
 let personal=new Map();
 function acceptLinks(items){
@@ -820,7 +857,7 @@ function receivePrevious(){
   finish(true);if(draft)appendImports(draft);populateChoices();render();showClassicHint()
  }
  window.addEventListener('message',receive);
- bridge.src=host+'/index.html?bridge=1';
+ bridge.src=host+'/index.html?bridge=1&layout=full';
  document.body.append(bridge);
 }
 
@@ -887,10 +924,44 @@ function landing(id){
  if(id)url.searchParams.set('go',id);
  return url.href;
 }
+const hints=new Map();
+for(const [name,hint] of Object.entries({
+ '浙大校车':'按出发校区、到达校区和日期查看校车 · PhilFan',
+ '充电桩空闲':'查看各校区充电站的空闲数量 · PhilFan',
+ '课表订阅':'生成课程和考试日历 · 第三方工具 ZJU-ICAL，请勿分享个人订阅链接',
+ 'Clip 票夹':'整理发票与报销材料 · 第三方工具，请勿上传敏感资料',
+ '课程攻略':'浙江大学课程攻略共享计划，按课程查找学习资料',
+ 'CS 资料索引':'浏览浙江大学计算机专业的课程与学习资料',
+ '实用技能拾遗':'跟着辅学课练习命令行、Git 和文档排版',
+ '一个木函':'常用计算、文字和图片处理工具',
+ '教室借用':'借用普通教室，校外可通过 WebVPN 访问',
+ '竞赛管理':'查看科研训练和学科竞赛通知、报名及公示',
+ '国际交流':'查看校际交流项目和选拔通知',
+ '上网认证':'连接 ZJUWLAN 后登录校园网',
+ 'RVPN':'从校外连接校园网，访问校内服务',
+ 'WebVPN':'通过浏览器打开校内网站，无需安装客户端',
+ '综合服务网':'校外请先连接 RVPN 或使用 WebVPN',
+ '求是学术':'检索浙大图书馆资源，建议在校园网内使用',
+ 'Web of Science':'查找文献及引用关系，校外可能需要学校授权',
+ '浙大慕课':'在中国大学 MOOC 查看浙江大学开设的课程',
+ '浙大新生指引':'CC98 新生宝典，查入学准备和校园生活信息',
+ '常用电话':'查询校内办事部门和各校区的服务电话',
+ 'PDF 工具箱':'合并、拆分或压缩 PDF，请勿上传敏感文件',
+ '格式转换':'转换文档、音视频和图片格式，请勿上传敏感文件',
+ '图片压缩':'压缩、裁剪和调整图片尺寸，请勿上传敏感图片',
+ '流程图':'使用 draw.io 绘制流程图和架构图',
+ '二维码生成':'把文字或网址转换为二维码',
+ '网络测速':'检测当前网络的上下行速度和延迟'
+})){
+ const site=directory.find(r=>r.n===name);if(site)hints.set(site.u,hint);
+}
+hints.set('https://www.cc98.org/topic/5780242','CC98 · 分享基于 ZJUers 轻首页的可自定义版本，欢迎在帖内反馈');
 function anchor(n,u){
  const a=document.createElement('a'), route=routes.get(u);
  a.href=!route||strategy==='direct'?u:strategy==='webvpn'?route.vpn:landing(route.id);
- if(route&&strategy!=='direct')a.title=(strategy==='webvpn'?'浙大 WebVPN':'智能跳转')+' · 可在「校外访问」切换为直连';
+ const hint=hints.get(u)||(route?'校外访问可能需要 RVPN 或 WebVPN':'');
+ const via=route&&strategy!=='direct'?(strategy==='webvpn'?'浙大 WebVPN':'智能跳转')+' · 可在「校外访问」切换为直连':'';
+ if(hint||via)a.title=[hint,via].filter(Boolean).join(' · ');
  a.rel='noopener noreferrer';a.target='_blank';a.textContent=n;return a
 }
 function startJourney(item){
@@ -1008,7 +1079,7 @@ let draft=null,view=null,pending=null,undo=[],baseline='',lastVersion=null;
 const pack=()=> 'board.'+mode;
 const copy=x=>JSON.parse(JSON.stringify(x));
 const keyForNew=()=>'u-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
-const styleIcons={classroom:'cap',network:'chip',living:'chat',course:'cap',findpapers:'library',study:'chip',student:'chat',learn:'chip',campus:'mail',degree:'cap',literature:'library',write:'pen',gradlife:'chat',labtools:'flask',admin:'case',frontier:'lens',personal:'star'};
+const styleIcons={files:'book',graphics:'pen',daily:'chat',classroom:'cap',network:'chip',living:'chat',course:'cap',findpapers:'library',study:'chip',student:'chat',learn:'chip',campus:'mail',degree:'cap',literature:'library',write:'pen',gradlife:'chat',labtools:'flask',admin:'case',frontier:'lens',personal:'star'};
 const cleanRow=r=>{const item=importedLink(r);if(!item)return null;return {...item,keywords:typeof r.keywords==='string'?r.keywords:'',changed:!!r.changed}};
 function newLayout(defaults=false){
  const keys=[...visibleGroups()];if(personal.size)keys.push('personal');
@@ -1024,19 +1095,19 @@ function appendImports(data){
    data.seen=[...known]
  }
 }
-function layout(){
- const data=read(pack());
+function layout(data=read(pack())){
  if(!Array.isArray(data?.sections)||!Array.isArray(data?.pins)||!data.pins.every(importedLink))return newLayout();
  const sections=[],keys=new Set();
  for(const g of data.sections){
   if(!g||typeof g.k!=='string'||!(Object.hasOwn(styleIcons,g.k)||/^u-[a-z0-9-]+$/.test(g.k))||!Array.isArray(g.rows)||typeof g.name!=='string'||keys.has(g.k))continue;
-  keys.add(g.k);sections.push({k:g.k,name:g.name,rows:g.rows.map(cleanRow).filter(Boolean)})
+  keys.add(g.k);sections.push({k:g.k,name:g.name,rows:g.rows.map(cleanCell).filter(Boolean)})
  }
  const result={sections,pins:data.pins.map(cleanRow),seen:Array.isArray(data.seen)?data.seen:[]};
+ if(Object.hasOwn(sourceNames,data.classicSource))result.classicSource=data.classicSource;
  appendImports(result);return result
 }
 function activeSites(){
- return (draft||view||layout()).sections.flatMap(g=>g.rows.map(r=>({...r,group:g.name})))
+ return (draft||view||layout()).sections.flatMap(g=>g.rows.filter(r=>!r.slot).map(r=>({...r,group:g.name})))
 }
 function message(text='',warning=false){
  $('editTip').textContent=text||'点击修改分类或网址，拖动即可排序。';
@@ -1080,7 +1151,14 @@ function saving(){
  appendImports(draft);
  if(JSON.stringify(read(pack()))!==lastVersion){message('另一个标签页已保存新的布局。请取消编辑后再试，避免覆盖。',true);return}
  try{
-  if(JSON.stringify(draft)!==baseline)localStorage.setItem(storage+pack(),JSON.stringify(draft))
+  if(JSON.stringify(draft)!==baseline){
+   // Store the previous board and the replacement atomically. Never nest backups.
+   const {replacing,...next}=draft;
+   const previous=JSON.parse(lastVersion)?.previous;
+   if(replacing)next.previous=JSON.parse(baseline);
+   else if(previous)next.previous=previous;
+   localStorage.setItem(storage+pack(),JSON.stringify(next))
+  }
  }catch{message('浏览器暂时无法保存，请检查本地存储权限和剩余空间。',true);return}
  finishEditing()
 }
@@ -1143,11 +1221,33 @@ function openGroup(i,showActions=false){
  dialog.showModal();
  if(showActions)find('add-link').focus();else name.select()
 }
+function renameGroup(title,g){
+ const input=document.createElement('input');input.className='rename-title';
+ input.value=g.name;input.maxLength=250;input.enterKeyHint='done';input.setAttribute('aria-label','分类名称');
+ input.onblur=()=>{
+  const name=input.value.trim();
+  if(!input.isConnected)return;
+  if(name&&name!==g.name&&draft?.sections.includes(g)){
+   remember();g.name=name;title.textContent=name;title.setAttribute('aria-label','重命名 '+name);
+   const section=input.closest('section');
+   const menu=section.querySelector('.group-menu');menu.title='分类操作 '+name;menu.setAttribute('aria-label',menu.title);
+   const add=section.querySelector('.add-slot');add.title='在「'+name+'」添加网址';add.setAttribute('aria-label',add.title);
+   message('分类名已更新，点击底部「保存」应用改动。');
+  }
+  input.replaceWith(title);
+ };
+ input.onkeydown=e=>{
+  if(e.isComposing||!['Enter','Escape'].includes(e.key))return;
+  e.stopPropagation();e.preventDefault();if(e.key==='Escape')input.value=g.name;
+  input.blur();title.focus({preventScroll:true});
+ };
+ title.replaceWith(input);input.focus();input.select();
+}
 function heading(g,i){
  const h=document.createElement('h2'),art=styleIcons[g.k]||'star';
  h.innerHTML='<svg aria-hidden="true" class="glyph" viewBox="0 0 24 24"><path d="'+icons[art]+'"/></svg><span class="num">'+String(i+1).padStart(2,'0')+'</span>';
  if(!draft){const name=document.createElement('span');name.textContent=g.name;h.append(name);return h}
- const title=control('group-title drag-group',g.name,()=>openGroup(i));
+ const title=control('group-title drag-group',g.name,()=>renameGroup(title,g));
  title.title='重命名 · 拖动分类';
  title.setAttribute('aria-label','重命名 '+g.name);
  title.onkeydown=e=>{
@@ -1159,6 +1259,15 @@ function heading(g,i){
 }
 function rowList(i){return i<0?draft.pins:draft.sections[i].rows}
 function cell(item,i,j){
+ if(item.slot){
+  const themeButton=item.slot==='theme';
+  const label=themeButton?(theme==='c'?'浅色模式':'深色模式'):item.n||'自定义';
+  const button=control('legacy-slot',label,()=>{
+   if(themeButton&&!draft){applyTheme(theme==='c'?'e':'c');return}
+   if(!draft)startEdit();openRow(i,j)
+  });
+  button.dataset.j=j;button.dataset.kind=item.slot;return button
+ }
  const pin=i<0,el=anchor(pin?'':item.n,item.u);
  if(pin){
    const icon=roles[mode].icons[state[mode].defaults.findIndex(r=>r.u===item.u)]||'star';
@@ -1222,6 +1331,7 @@ function paintSections(){
  if(draft||!data.sections.length)board.append(addSlot('添加分类',()=>{if(!draft)startEdit();emptyGroup()},true));
  if(draft){
    $('undoNav').disabled=!undo.length;
+   populateLegacyActions();
    const all=newLayout(true).sections;
    const key=k=>moduleKey(k);
    const absent=all.filter(g=>!draft.sections.some(t=>key(t.k)===key(g.k)));
@@ -1237,8 +1347,8 @@ function openRow(i,j){
  const dialog=$('rowEditor'),form=dialog.querySelector('form');
  const sel=key=>form.querySelector('.'+key);
  const label=sel('label-field'),url=sel('url-field'),choices=sel('choices'),dest=sel('destination');
- sel('panel-title').textContent=i<0?(j<0?'添加常用网址':'修改常用网址'):j<0?'添加网址':'修改网址';
- label.value=item.n;url.value=item.u;label.maxLength=i<0?22:250;
+ sel('panel-title').textContent=i<0?(j<0?'添加常用网址':'修改常用网址'):j<0||item.slot?'添加网址':'修改网址';
+ label.value=item.slot?'':item.n;url.value=item.u||'';label.maxLength=i<0?22:250;
  sel('link-error').hidden=true;sel('row-options').open=j<0;
  choices.replaceChildren();dest.replaceChildren();
  choices.add(new Option('手动输入，或从导航中选择',''));
@@ -1272,7 +1382,7 @@ function applyLink(){
  const error=text=>{const msg=form.querySelector('.link-error');msg.textContent=text;msg.hidden=false;return false};
  if(!n||!u||!importedLink({n,u})||(/^[a-z][a-z0-9+.-]*:/i.test(raw)&&!/^https?:\/\//i.test(raw)&&!/^[-.\w]+:\d+/.test(raw)))return error('请填写名称和有效的网页地址。');
  const target=i<0?-1:Number(dest.value);
- if(rowList(target).some((r,index)=>r.u===u&&(i!==target||index!==j)))return error(target<0?'这个网址已经在常用区。':'该分类已经有这个网址。');
+ if(!(i===target&&rowList(i)[j]?.u===u)&&rowList(target).some((r,index)=>r.u===u&&(i!==target||index!==j)))return error(target<0?'这个网址已经在常用区。':'该分类已经有这个网址。');
  remember();
  const source=rowList(i),entry={n,u,changed:true};
  if(i===target&&j>=0)source[j]=entry;
@@ -1305,28 +1415,42 @@ $('undoNav').onclick=()=>{
  if(undo.length){draft=JSON.parse(undo.pop());render();message('已撤销上一步。')}
 };
 function previousGroups(){
- return [...classicGroups('main',localClassic().sections),...Object.keys(oldSources).flatMap(key=>classicGroups(key,read('old.'+key)))];
+ const sources=['main',...Object.keys(oldSources)];
+ const current=params.get('move');
+ if(sources.includes(current))sources.unshift(...sources.splice(sources.indexOf(current),1));
+ return sources.map(source=>({source,sections:classicGroups(source,source==='main'?localClassic().sections:read('old.'+source))})).filter(x=>x.sections.length)
+}
+function previewReplacement(source,sections){
+ if(!noForm())return;
+ if(!draft)startEdit();
+ remember();setExtras(false);
+ draft={sections:copy(sections),pins:[],seen:[...personal.keys()],classicSource:source,replacing:true};
+ render();window.scrollTo(0,0);
+ message('正在预览'+sourceNames[source]+'的 9 个分类。「保存」将替换当前身份的分类和常用网址，可在「更多」里恢复。');
 }
 function showClassicHint(){
- if(embed||!$('status').hidden)return;
- const existing=new Set(view.sections.map(g=>g.k));
- if(!previousGroups().some(g=>!existing.has(g.k)))return;
+ if(embed||!$('status').hidden||(view.classicSource&&!params.has('move')))return;
+ const candidates=previousGroups().filter(x=>x.source!==view.classicSource&&(!view.classicSource||params.get('move')===x.source));
+ if(!candidates.length)return;
  $('status').hidden=false;
- $('status').textContent='发现旧版设置。';
- const preview=control('preview-old','预览旧版分类',()=>{if(!draft)startEdit();$('importGroups').click()});
- $('status').append(preview);
-}
-$('importGroups').onclick=()=>{
- if(!draft||!noForm())return;
- const groups=previousGroups(),known=new Set(draft.sections.map(g=>g.k));
- const incoming=groups.filter(g=>!known.has(g.k));
- setExtras(false);
- if(!incoming.length){
-  message(groups.length?'这些旧版分类已在当前布局中。':'没有读到旧版分类。校外版和 DIY 版请从原站点击「切换新版」。');return
+ for(const {source,sections} of candidates){
+  const action=control('preview-old','用'+sourceNames[source]+'旧版布局替换当前布局',()=>previewReplacement(source,sections));
+  action.dataset.source=source;$('status').append(action);
  }
- remember();draft.sections.push(...incoming);render();
- document.querySelector('[data-section="'+incoming[0].k+'"]').scrollIntoView({block:'center'});
- message('已在末尾预览 '+incoming.length+' 个旧版分类。点击「保存」保留，也可以撤销。');
+ $('status').append('先预览，保存后生效。');
+}
+function populateLegacyActions(){
+ $('importGroups').replaceChildren(...previousGroups().map(({source,sections})=>{
+  const button=control('use-layout','用'+sourceNames[source]+'旧版布局替换当前布局',()=>previewReplacement(source,sections));
+  button.dataset.source=source;return button
+ }));
+ $('restorePrevious').hidden=!read(pack())?.previous;
+}
+$('restorePrevious').onclick=()=>{
+ if(!draft||!noForm())return;
+ const previous=read(pack())?.previous;if(!previous)return;
+ remember();draft=layout(previous);draft.replacing=true;setExtras(false);render();window.scrollTo(0,0);
+ message('正在预览替换前的布局。点击「保存」恢复，点击「取消」放弃。');
 };
 $('restoreGroup').onchange=()=>{
  const k=$('restoreGroup').value;
@@ -1346,7 +1470,7 @@ document.addEventListener('keydown',e=>{
    else if(JSON.stringify(draft)===baseline)finishEditing();
    else message('有未保存的更改。点击“取消”放弃，或点击“保存”保留。');
  }
- if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saving()}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();if(e.target.matches('.rename-title'))e.target.blur();saving()}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.matches('input,select,textarea')){e.preventDefault();$('undoNav').click()}
 });
 window.addEventListener('beforeunload',e=>{
@@ -1638,7 +1762,7 @@ document.addEventListener('dragstart',e=>{if(e.target.closest('#quick [data-g],#
 document.addEventListener('pointerdown',e=>{
  if(!e.isPrimary||e.button!==0||gesture||pending||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||embed)return;
  if(!draft&&e.pointerType!=='mouse')return;
- if(e.target.closest('.edit-group,.remove-link')||$('groupEditor').open)return;
+ if(e.target.closest('.edit-group,.remove-link,.rename-title')||$('groupEditor').open)return;
  const handle=e.target.closest('.drag-group,#board section h2');
  const grab=handle?handle.closest('section'):e.target.closest('[data-j][data-g]');
  if(!grab)return;

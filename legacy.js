@@ -33,7 +33,7 @@ const Legacy = (() => {
    ["27","本科生院办公网","https://bksy.zju.edu.cn/"],
    ["28","竺院办公网","http://office.ckc.zju.edu.cn/"],
    ["29","浙大百科全书","https://zjuers.com/welcome/"],
-   ["30","浙大校历","https://zjuers.com/banner/%E6%B5%99%E6%B1%9F%E5%A4%A7%E5%AD%A62023-2024%E5%AD%A6%E5%B9%B4%E6%A0%A1%E5%8E%86.pdf"]
+   ["30","浙大校历","https://zjuers.com/banner/%E6%B5%99%E6%B1%9F%E5%A4%A7%E5%AD%A62026-2027%E5%AD%A6%E5%B9%B4%E6%A0%A1%E5%8E%86.pdf"]
   ]],
   ["31","笔记 · 教程",[
    ["32","JiepengLab","https://jiepenglab.github.io/notebook/"],
@@ -126,9 +126,13 @@ const Legacy = (() => {
   });
  }
  function snapshot() {
-  const sections = read().filter(g=>g.changed).map(g=>({
-   name:g.name.trim() || '自定义', key:g.key,
-   rows:g.rows.filter(r=>r.n.trim() && r.u).map(({n,u,changed})=>({n,u,changed}))
+  const saved=read();
+  // Keep the nine original groups together, including unassigned positions.
+  if(!saved.some(g=>g.changed))return {sections:[],items:[]};
+  const sections=saved.map(g=>({
+   name:g.name.trim()||'自定义',key:g.key,
+   rows:g.rows.map(({id,n,u,changed})=>n.trim()&&u?{n,u,changed}:
+    {slot:id==='blackmode'?'theme':'blank',n:n.trim()||'自定义'})
   }));
   return {sections,items:sections.flatMap(g=>g.rows.filter(r=>r.changed).map(({n,u})=>({n,u})))};
  }
