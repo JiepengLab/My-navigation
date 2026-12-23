@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="./css/zui.min.css">
 <link rel="stylesheet" href="./css/style.css">
 <link rel="stylesheet" href="./css/media.css">
+<link rel="stylesheet" href="./engine-picker.css">
 <style>
 [hidden]{display:none!important}
 button{font:inherit;background:transparent;color:inherit;border:0;padding:0;cursor:pointer}
@@ -55,6 +56,9 @@ header .head-btn{position:absolute;right:12px;top:0;z-index:101;margin:0;height:
 #engine{position:absolute;inset:0 auto 0 0;width:80px;appearance:none;border:1px solid #ccc;color:#317ef3;background:white;text-align:center;font:15px 'Microsoft YaHei',sans-serif;letter-spacing:3px;cursor:pointer}
 #input{padding-right:12px}#so-btn{cursor:pointer}
 @media(max-width:767px){#engine{width:52px;font-size:13px;letter-spacing:0}#input{padding-left:59px;font-size:13px}#so-btn{font-size:14px}.sousuo{margin-top:78px}}
+#Select #engineToggle{position:absolute;left:4px;top:50%;transform:translateY(-50%);height:calc(100% - 4px);z-index:1}
+#Select #input{padding-left:60px;border:1px solid #ccc}
+#Select #engineMenu{width:min(calc(100% - 10px),380px)}
 </style>
 <script src="legacy.js?v=full-layout-1"></script>
 </head>
@@ -97,6 +101,7 @@ header .head-btn{position:absolute;right:12px;top:0;z-index:101;margin:0;height:
 <p id="warning" role="alert"></p>
 <footer><button type="button" id="reset">恢复此项默认值</button><button type="button" id="cancel">关闭</button><button class="primary">保存</button></footer>
 </form></dialog>
+<script src="./engine-picker.js"></script>
 <script>
 'use strict';
 const byId=id=>document.getElementById(id);
@@ -109,6 +114,7 @@ engine.onchange=()=>{
  try{localStorage.setItem('searchEngine',[engine.value,Legacy.engines[engine.selectedIndex][2]||''].join(','))}
  catch{notice('浏览器限制了站点存储，搜索引擎仅本次有效。')}
 };
+if(typeof enginePicker==='function')enginePicker(engine,byId('input'));
 byId('search').onsubmit=e=>{e.preventDefault();window.open(engine.value+encodeURIComponent(byId('input').value),'_blank','noopener,noreferrer')};
 byId('get-top').onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 window.addEventListener('scroll',()=>{byId('get-top').hidden=window.scrollY<240},{passive:true});

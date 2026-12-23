@@ -8,6 +8,7 @@ if(typeof Legacy!=='undefined' && Legacy.useClassic())location.replace('./classi
 </script>
 <meta name="description" content="面向浙大本科生、研究生和科研人员的非官方导航，提供教务、校园生活、科研与校外访问入口。">
 <meta name="referrer" content="no-referrer"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23195442%22/%3E%3Cpath fill=%22white%22 d=%22M5 7l10 4v15L5 22zm12 4 10-4v15l-10 4z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./engine-picker.css">
 <style>*{box-sizing:border-box}
 :root{--paper:#fbfbf7;--dark:#15191b;--muted:#565c63;--line:#ccced0;--accent:#124bf3;--face:#fff;--serif:"Noto Serif SC","Songti SC","Source Han Serif SC","STSong",serif;--sans:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
 body{margin:0;background:var(--paper);color:var(--dark);font:15px/1.5 var(--sans);min-height:100vh}
@@ -16,7 +17,7 @@ button,input,select{background:none;border:none;padding:0;min-width:0}
 [hidden]{display:none!important}button:hover,a:hover{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;z-index:2}
 svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
-.flex,nav,button,.brand,.tools,.tools a,form:where(#search),#quick a,h2,footer,.line,.engine,.head,.clock,.sites a{display:flex;align-items:center}
+.flex,nav,button,.brand,.tools,.tools a,form:where(#search),#quick a,h2,footer,.line,.head,.clock,.sites a{display:flex;align-items:center}
 button,.tools a{gap:6px}
 .frame{width:min(1180px,92%);margin:auto}
 header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:84px}
@@ -34,9 +35,10 @@ form:where(#search){flex:1;min-width:0;border:1px solid var(--line);border-radiu
 form:where(#search):focus-within{outline:2px solid var(--accent);outline-offset:2px}
 form:where(#search) input{flex:1;outline:none!important}
 input::placeholder{color:var(--muted);opacity:.85}
-.engine{position:relative;border-right:1px solid var(--line);padding-right:15px}
-.engine select{appearance:none;padding:2px 21px 2px 0;font-size:14px}
-.engine svg{position:absolute;right:16px;pointer-events:none;width:14px}
+#search{position:relative;padding-left:6px;gap:9px}
+.line:has(#engineMenu:not([hidden])){z-index:30;overflow:visible}
+.d .line:has(#engineMenu:not([hidden])) .poster{visibility:hidden}
+#engine{font-size:14px}
 kbd{color:var(--muted);font:14px/21px monospace;text-align:center;border:1px solid var(--line);border-radius:5px;width:22px}
 .go{justify-content:center;padding:11px 18px;border-radius:6px;background:var(--accent);color:white}
 .go:hover{color:white;filter:brightness(1.14)}
@@ -258,7 +260,7 @@ nav button,.a nav button,.b nav button,.c nav button,.d nav button{justify-conte
 .d .line{padding:0;box-shadow:none;border:none;background:none;overflow:visible}
 form:where(#search),.b form:where(#search),.c form:where(#search),.d form:where(#search){max-width:100%;padding:5px 6px 5px 12px;gap:9px;min-height:46px;font-size:14px}
 .b form:where(#search) .go,.d form:where(#search) .go,.go{padding:9px 11px}.a form:where(#search){padding-left:12px;min-height:46px}.a form:where(#search) .go{width:44px}
-.engine{padding-right:9px}.engine select{padding-right:16px;font-size:13px}.engine svg{right:9px}
+#search{padding-left:4px;gap:6px}
 .head,.a #home>.head{margin-bottom:10px}
 h2,.b h2,.a h2,.d h2{font-size:16px}
 #quick,.c #quick,.b #quick,.d #quick{gap:7px}
@@ -277,11 +279,11 @@ body[data-mode="ug"] footer a[href^="https://zjutools"]{display:none}
 @media(max-width:365px){footer{flex-wrap:wrap;gap:6px}}
 
 /* ZJUers-inspired layout */
-.e{--face:#fff;--paper:#f1f1f1;--dark:#333c46;--muted:#626972;--accent:#216cc7;--line:#ddd;font:14px/1.5 Arial,"Microsoft YaHei",sans-serif}
-.e .frame{width:min(1136px,92%)}
+.e{--face:#fff;--paper:#f2f2f2;--dark:#333c46;--muted:#626972;--accent:#216cc7;--line:#ddd;font:14px/1.5 Arial,"Microsoft YaHei",sans-serif}
+.e .frame{width:min(1170px,94%)}
 .e header{min-height:60px;position:relative;grid-template-columns:1fr auto auto;gap:35px;isolation:isolate}
 .e header:before{content:"";position:absolute;background:white;inset:0 -4vw;border-bottom:1px solid #e4e4e4;z-index:-1}
-.e{background:linear-gradient(white 59px,#e4e4e4 59px 60px,#f1f1f1 60px)}
+.e{background:linear-gradient(white 60px,#f2f2f2 60px)}
 .e header:before{display:none}
 .e .brand{font:400 26px/1.2 Arial,"Microsoft YaHei",sans-serif;letter-spacing:0;gap:9px;color:#414852}
 .e .markE{display:block;width:37px;height:37px}
@@ -289,21 +291,22 @@ body[data-mode="ug"] footer a[href^="https://zjutools"]{display:none}
 .e nav button[aria-pressed=true]{font-weight:500;color:#185eae}
 .e nav button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -11px;height:2px;background:#417fbe}
 .e .clock,.e kbd,.e section h2 .num,.e #home>.head h2,.e #quick svg{display:none}
-.e .line{margin:clamp(38px,8.8vh,81px) 0 6px;justify-content:center}
-.e form:where(#search){flex:0 1 650px;border:1px solid #ddd;min-height:50px;border-radius:10px;gap:14px;padding:0 0 0 16px}
+.e .line{margin:clamp(36px,8.8vh,80px) 0 6px;justify-content:center}
+.e #search{flex:0 1 650px;border:1px solid #e2e5e9;min-height:50px;border-radius:10px;gap:9px;padding:0 0 0 5px;font-size:16px}
+.e #search:focus-within{outline:none;border-color:#82afe7}
+.e #engineMenu{width:100%}
 .e form:where(#search) .go{background:transparent;color:#2878cf;border-radius:0 10px 10px 0;border-left:1px solid #ddd;align-self:stretch;padding:0 26px}
 .e form:where(#search) .go:hover{color:white;background:#458bdb}
 .e form:where(#search) .go svg{display:none}.e form:where(#search) .go:after{content:'GO';font:bold 16px Arial}
 .e #home{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0}
 .e #quick{order:1;display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:4px}
-.e #quick a,.e #home>.head button{font:400 13px/1.4 "Microsoft YaHei",sans-serif;min-height:27px;padding:3px 9px;border:none;background:transparent;color:#556575}
-.e #quick a:hover,.e #home>.head button:hover{color:#155fb6;text-decoration:underline}
-.e #home>.head{order:2;margin:0 0 0 8px}
-.e #home>.head button{color:#2361a9}
-.e #board{order:3;flex-basis:100%;gap:25px 28px;margin:27px 0}
-.e section h2{font:400 16px/1.5 "Microsoft YaHei",sans-serif;color:#5f6771;letter-spacing:0;padding:0 0 6px 6px}
-.e .sites{gap:5px}
-.e .sites a{font:400 14px/1.4 Arial,"Microsoft YaHei",sans-serif;color:#535d6c;border-radius:2px;min-height:45px}
+.e #quick a{font:400 13px/1.4 "Microsoft YaHei",sans-serif;min-height:27px;padding:3px 9px;border:none;background:transparent;color:#556575}
+.e #quick a:hover{color:#155fb6;text-decoration:underline}
+.e #home>.head{display:none}
+.e #board{order:3;flex-basis:100%;gap:14px 28px;margin:27px 0;padding:0 29px}
+.e section h2{font:400 16px/1.5 "Microsoft YaHei",sans-serif;color:#707070;letter-spacing:0;padding:0 0 10px 6px}
+.e .sites{gap:5px 6px}
+.e .sites a{font:400 14px/1.4 Arial,"Microsoft YaHei",sans-serif;color:#626870;border-radius:2px;min-height:45px}
 .e .sites a:hover,.e .sites a:focus-visible{background:#3888dc;color:white}
 .e footer{border-top-color:#d1d1d1}
 #bar{background:#f4f5f7;min-height:75px;padding:10px 3.3%;justify-content:space-between;box-shadow:none;border:none}
@@ -324,7 +327,7 @@ body.showroom{background:#f4f5f7}
 .c .tools button:hover{color:var(--accent)}
 @media(max-width:1220px){
 #overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}
-.e #board{gap:23px 20px}
+.e #board{gap:15px 20px;padding:0 12px}
 }
 @media(max-width:980px){
 .b nav{gap:7px}.b nav button{font-size:14px;padding:0 1px}
@@ -338,8 +341,8 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 .e .brand{font-size:20px}.e .markE{width:29px;height:29px}
 .e nav{gap:0;border-bottom:1px solid #d2d2d2}
 .e nav button[aria-pressed=true]:after{bottom:-1px}
-.e .line{margin:19px 0 9px}.e form:where(#search){min-height:46px;gap:8px;padding-left:11px}.e form:where(#search) .go{padding:0 13px}
-.e #board{grid-template-columns:1fr;margin-top:20px}.e #quick{display:grid;width:100%;gap:4px}.e #quick a{background:#fafafa;border:1px solid #ddd;min-height:38px}.e #home>.head{margin:4px 0 0 auto}
+.e .line{margin:19px 0 9px}.e #search{min-height:46px;gap:5px;padding-left:4px}.e form:where(#search) .go{padding:0 13px}
+.e #board{grid-template-columns:1fr;margin-top:20px;padding:0}.e #quick{display:grid;width:100%;gap:4px}.e #quick a{background:transparent;border:none;min-height:33px}
 .d .tools,.a .tools,.c .tools,.b .tools,.e .tools{gap:13px;font-size:13px}.b .tools button{font-size:13px}
 #overview{grid-template-columns:1fr;padding:10px 14px 30px;gap:23px}
 #bar{min-height:63px;gap:0}#bar b{display:block;font-size:18px}
@@ -383,18 +386,14 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 #carry summary{cursor:pointer}#carry .flex{gap:18px}
 
 #board section{position:relative;min-width:0}
-#board section h2{padding-right:48px;min-height:26px;overflow-wrap:anywhere}
-#board .edit-group{position:absolute;right:0;top:0;min-height:27px;padding:2px 3px;gap:4px;font:400 12px var(--sans);color:var(--muted);border-radius:5px}
-#board .edit-group:hover{color:var(--accent);background:var(--face)}
-#board .edit-group svg{width:14px;height:14px}
+#board section h2{min-height:26px;overflow-wrap:anywhere}
 #board .dummylink{border:1px dashed var(--line);grid-column:1/-1;padding:12px;justify-content:center;color:var(--muted);font-size:14px;border-radius:6px}
-.d #board .edit-group{right:12px;top:11px;color:#403934}
-.b #board section h2{padding-left:48px}
+.d #board .group-menu{right:12px;top:11px;color:#403934}
+.b.editing #board section h2{padding-left:65px}
 .d .num{display:none}
 #board .sites a{overflow-wrap:anywhere}
 
 #board .sites a{overflow-wrap:anywhere}
-#board .edit-group{color:var(--muted)}
 #board section h2{scroll-margin-top:130px}
 #board section{scroll-margin:128px 0 36px}
 #board section:nth-child(n+7){--color:#c8e5dc}
@@ -425,7 +424,16 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 #carry .flex{flex-wrap:wrap}
 .editing{padding-bottom:100px}
 #editNav[aria-pressed=true]{color:var(--accent)}
-#editNav[aria-pressed=true] svg{opacity:.75}
+#editNav svg{width:18px;height:18px}
+.tools button{white-space:nowrap}
+@media(min-width:1031px){.c header{grid-template-columns:1fr auto auto;gap:24px}}
+@media(min-width:741px) and (max-width:1030px){
+ .c header{grid-template-columns:1fr auto auto;gap:16px}.c nav button{padding:0 9px}
+ .frame header .tools{gap:11px;font-size:13px}.b header .tools button{font-size:13px}
+}
+@media(min-width:741px) and (max-width:870px){.frame header .tools button:not(#editNav) svg{display:none}.frame header .tools{gap:9px}.frame header .tools #editNav{gap:4px}}
+@media(max-width:480px){.frame header .tools{gap:9px}.frame header .tools button:not(#editNav) svg{display:none}}
+@media(max-width:360px){.frame header .tools{gap:7px}.frame header .tools button{font-size:12px}.frame header #editNav{gap:3px}}
 #board .group-title{display:inline;text-align:left;line-height:inherit;letter-spacing:inherit;touch-action:none;cursor:grab}
 #board .group-title:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 #board .group-title:active{cursor:grabbing}
@@ -438,8 +446,8 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 .editing #board h2{touch-action:none}
 .editing #board [data-j],.editing #quick [data-j]{touch-action:none;cursor:grab}
 .editing #board [data-j]:hover,.editing #quick [data-j]:hover{outline:1px dashed var(--accent);outline-offset:-1px}
-#board .group-menu{font-size:19px;line-height:1}
-#board .group-menu:hover{box-shadow:0 0 0 1px var(--line)}
+#board .group-menu{position:absolute;right:0;top:0;width:28px;min-height:27px;justify-content:center;color:var(--muted);border-radius:5px;font-size:19px;line-height:1}
+#board .group-menu:hover{color:var(--accent);background:var(--face);box-shadow:0 0 0 1px var(--line)}
 #rowEditor form,#groupEditor form{display:grid;gap:13px;padding:0;border:0;background:transparent;outline:none}
 #rowEditor label,#groupEditor label{margin:0}
 #rowEditor label input,#rowEditor label select,#groupEditor label input{display:block}
@@ -543,7 +551,7 @@ body.grabbing #quick{min-height:30px}
 <nav aria-label="切换身份">
 <button data-id="ug">本科生</button><button data-id="grad">研究生</button><button data-id="lab">科研人员</button>
 </nav>
-<div class="tools"><button id="oldButton" aria-haspopup="dialog">旧版</button><button id="change"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/></svg>外观</button><button id="routeButton" aria-haspopup="dialog">校外访问<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+<div class="tools"><button id="editNav" aria-pressed="false"><svg class="ui-icon cog" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 3.4 10 2h4l.6 1.4.4 1.2 2 .9 2.3-.8 2 3.5-1.8 1.7v4.2l1.8 1.7-2 3.5-2.3-.8-2 .9-.4 1.2L14 22h-4l-.6-1.4-.4-1.2-2-.9-2.3.8-2-3.5 1.8-1.7V9.9L2.7 8.2l2-3.5 2.3.8 2-.9z M15.6 12a3.6 3.6 0 1 1-7.2 0 3.6 3.6 0 1 1 7.2 0"/></svg>自定义</button><button id="oldButton" aria-haspopup="dialog">旧版</button><button id="change"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/></svg>外观</button><button id="routeButton" aria-haspopup="dialog">校外访问<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
 </header>
 <div class="line"><svg viewBox="0 0 220 120" class="poster" aria-hidden="true"><g stroke="#222" stroke-width="1.7"><path fill="#ff824d" d="M56 9 62 37 89 21 77 46 109 51 83 65 104 88 74 82 78 111 58 89 40 113 38 85 5 95 27 70 1 58 32 51 13 25 44 37Z"/><path fill="#a998f8" d="m133 8 46 36-41 41-39-41Z"/><circle fill="#72c4a7" cx="175" cy="91" r="34"/><path fill="#fff" d="m102 62 5 17 16 5-16 5-5 18-5-18-16-5 16-5z"/></g></svg>
 <svg class="ornaments" aria-hidden="true" viewBox="0 0 1140 145" preserveAspectRatio="none">
@@ -554,13 +562,13 @@ body.grabbing #quick{min-height:30px}
 </svg>
 <div class="clock"><svg viewBox="0 0 68 68" class="dial" aria-hidden="true"><circle cx="34" cy="34" r="31" stroke="#44505f" stroke-width="2" stroke-dasharray="1 3.0579"/><circle id="arc" cx="34" cy="34" r="25" stroke="var(--accent)" stroke-width="2" transform="rotate(-90 34 34)" pathLength="60"/><path id="hour" d="M34 34V21" stroke-width="3"/><path id="minute" d="M34 34V16"/><circle cx="34" cy="34" r="2" fill="var(--accent)" stroke="none"/></svg><time id="now"></time><div id="date"></div></div>
 <form id="search" method="get" target="_blank" rel="noopener">
-<div class="engine"><select id="engine" aria-label="搜索引擎"></select><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+<select id="engine" aria-label="搜索引擎"></select>
 <input type="search" id="q" autocomplete="off" aria-label="查找所有身份的站点，回车搜索网页" placeholder="查找站点或搜索网页" required><kbd aria-hidden="true">/</kbd>
 <button class="go" aria-label="搜索网页"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button></form>
 </div>
 <p hidden id="status" role="status"></p>
 <main>
-<div id="home"><div class="head"><h2>我的常用</h2><button id="editNav"><svg viewBox="0 0 24 24"><path d="M4 15 16 3q1-1 3 1t1 3L8 19l-5 1zM14 5l4 4M12 20h9"/></svg>编辑导航</button></div>
+<div id="home"><div class="head"><h2>我的常用</h2></div>
 <div id="quick"></div><div id="board"></div></div>
 <div id="results" hidden><div class="head"><h2 id="count" aria-live="polite"></h2><button id="clear">清空搜索</button></div><div id="matches"></div><p id="nothing">未找到匹配站点，可按回车在所选搜索引擎中查找。</p></div>
 </main>
@@ -629,6 +637,7 @@ body.grabbing #quick{min-height:30px}
   <div class="group-actions"><span class="stretch"></span><button type="button" class="back">取消</button><button class="go">确定</button></div>
  </form>
 </dialog>
+<script src="./engine-picker.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -1042,10 +1051,11 @@ function startJourney(item){
 
 function syncEngine(){
  const [action,param]=engines[$('engine').value];$('search').action=action;$('q').name=param;
- $('q').placeholder=window.innerWidth<550?'查找站点或搜索':'查找所有站点，或按回车搜索'+$('engine').value
+ $('q').placeholder=window.innerWidth<550?'查找站点或搜索':'查找站点，或按回车用'+$('engine').value+'搜索'
 }
 for(const n of Object.keys(engines))$('engine').add(new Option(n,n));
 $('engine').onchange=()=>{state[mode].engine=$('engine').value;persist();syncEngine()};
+const picker=typeof enginePicker==='function'?enginePicker($('engine'),$('q')):null;
 window.addEventListener('resize',syncEngine);
 
 // Each theme uses the same user changes. Keep different default grids editable by
@@ -1123,11 +1133,10 @@ function setExtras(open){
  $('extras').hidden=!open;
  $('moreNav').setAttribute('aria-expanded',String(open))
 }
-function startEdit(k){
+function startEdit(){
  if(draft)return;
  draft=copy(view);undo=[];baseline=JSON.stringify(draft);lastVersion=JSON.stringify(read(pack()));
  $('q').value='';render();message();
- if(k)focusGroup(k);
 }
 function focusGroup(k){
  const g=document.querySelector('[data-section="'+k+'"]');
@@ -1311,15 +1320,13 @@ function paintSections(){
  data.sections.forEach((g,i)=>{
    const s=document.createElement('section');s.dataset.section=g.k;s.dataset.group=i;
    if(g.k==='personal')s.className='personal';
-   const title=heading(g,i);
-   const edit=draft?control('edit-group group-menu','分类操作 '+g.name,()=>openGroup(i,true)):
-     control('edit-group','编辑分类 '+g.name,()=>startEdit(g.k));
-   edit.innerHTML=draft?'⋯':'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons.pen+'"/></svg>编辑';
-   s.append(title,edit);
+   s.append(heading(g,i));
    const grid=document.createElement('div');grid.className='sites';
    grid.append(...g.rows.map((item,j)=>cell(item,i,j)));
    s.append(grid);
    if(draft){
+     const menu=control('group-menu','分类操作 '+g.name,()=>openGroup(i,true));
+     menu.textContent='⋯';s.insertBefore(menu,grid);
      const add=addSlot('在「'+g.name+'」添加网址',()=>openRow(i,-1));
      if(g.rows.length&&g.rows.length%3===0)add.classList.add('in-heading');
      grid.append(add)
@@ -1395,17 +1402,17 @@ function render(){
  $('editBar').hidden=!draft;
  $('editNav').setAttribute('aria-pressed',String(!!draft));
  for(const node of document.querySelectorAll('.frame header,#search'))node.inert=!!draft;
- $('editBadge').textContent=role.name+' · 编辑导航';
+ $('editBadge').textContent=role.name+' · 自定义';
  if(!draft){
   view=layout();
   if($('status').querySelector('.preview-old')){$('status').replaceChildren();$('status').hidden=true}
   if(!new URLSearchParams(location.search).has('move'))showClassicHint();
  }
  for(const el of document.querySelectorAll('nav button'))el.setAttribute('aria-pressed',String(el.dataset.id===mode));
- $('engine').value=state[mode].engine;syncEngine();
+ $('engine').value=state[mode].engine;picker?.close();picker?.refresh();syncEngine();
  paintSections();populateChoices();findSites()
 }
-$('editNav').onclick=()=>{if(!draft)startEdit();else $('moreNav').focus()};
+$('editNav').onclick=()=>startEdit();
 $('cancelNav').onclick=finishEditing;
 $('saveNav').onclick=saving;
 $('addGroup').onclick=emptyGroup;
@@ -1762,7 +1769,7 @@ document.addEventListener('dragstart',e=>{if(e.target.closest('#quick [data-g],#
 document.addEventListener('pointerdown',e=>{
  if(!e.isPrimary||e.button!==0||gesture||pending||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||embed)return;
  if(!draft&&e.pointerType!=='mouse')return;
- if(e.target.closest('.edit-group,.remove-link,.rename-title')||$('groupEditor').open)return;
+ if(e.target.closest('.group-menu,.remove-link,.rename-title')||$('groupEditor').open)return;
  const handle=e.target.closest('.drag-group,#board section h2');
  const grab=handle?handle.closest('section'):e.target.closest('[data-j][data-g]');
  if(!grab)return;

@@ -1,0 +1,15 @@
+#engineToggle,#engineMenu button{display:flex;align-items:center;justify-content:center;gap:7px;padding:0;background:transparent;border:0;color:var(--muted,#586474);border-radius:7px;cursor:pointer;font:14px/1.3 "Segoe UI","Microsoft YaHei",sans-serif}
+#engineToggle{width:48px;height:38px;flex:none;gap:5px}
+#engineToggle:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-3px}
+#engineToggle[aria-expanded=true]:after{transform:rotate(225deg);margin-top:3px}
+#engineToggle svg,#engineMenu svg{display:block;width:23px;height:23px;flex:none;color:var(--brand);fill:currentColor;stroke:none}
+#engineMenu svg{width:20px;height:20px}
+.c #engineToggle svg,.c #engineMenu svg{color:var(--night)}
+#engineMenu{position:absolute;top:calc(100% + 9px);left:0;width:min(100%,420px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:10px;margin:0;background:var(--face,#fff);border:1px solid var(--line,#dce2eb);border-radius:12px;box-shadow:0 10px 30px #11284a1c;z-index:60}
+#engineMenu[hidden]{display:none}
+#engineMenu button{min-width:0;min-height:42px;color:var(--dark,#353d49);white-space:nowrap}
+#engineToggle:hover,#engineToggle[aria-expanded=true],#engineMenu button:hover,#engineMenu button[aria-pressed=true]{background:color-mix(in srgb,var(--accent,#2467b4) 10%,transparent);color:var(--accent,#175d9f)}
+#engineMenu button[aria-pressed=true]{font-weight:600}
+#engineToggle:focus-visible,#engineMenu button:focus-visible{outline:2px solid var(--accent,#3280fc);outline-offset:-2px}
+@media(max-width:440px){#engineMenu{padding:6px;gap:3px}#engineMenu button{gap:4px;font-size:13px}#engineMenu svg{width:17px;height:17px}}
+@media(max-width:350px){#engineMenu button{flex-direction:column;padding:6px 0;font-size:12px}}
