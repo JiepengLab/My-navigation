@@ -794,7 +794,11 @@ function receivePrevious(){
  const timeout=setTimeout(()=>finish(false),9500);
  function finish(ok){
    clearTimeout(timeout);window.removeEventListener('message',receive);bridge.remove();
-   if(ok)history.replaceState(null,'',landing());
+   if(ok){
+    // Keep this tab on the new page without changing the main site's preference.
+    history.replaceState(null,'',landing());
+    if(typeof Legacy!=='undefined' && Legacy.useClassic())history.replaceState(null,'','?modern=1');
+   }
    else notice('暂时没有读到原浏览器里的自定义链接。原数据仍然保留，稍后重新访问原网址可再试。')
  }
  function receive(event){
