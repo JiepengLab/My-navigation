@@ -287,7 +287,7 @@ body[data-mode="ug"] footer a[href^="https://zjutools"]{display:none}
 .e nav{gap:18px}.e nav button{color:#626972;font-size:14px;padding:0 3px}
 .e nav button[aria-pressed=true]{font-weight:500;color:#185eae}
 .e nav button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -11px;height:2px;background:#417fbe}
-.e .clock,.e kbd,.e section h2 .num,.e .head h2,.e #quick svg{display:none}
+.e .clock,.e kbd,.e section h2 .num,.e #home>.head h2,.e #quick svg{display:none}
 .e .line{margin:clamp(38px,8.8vh,81px) 0 6px;justify-content:center}
 .e form{flex:0 1 650px;border:1px solid #ddd;min-height:50px;border-radius:10px;gap:14px;padding:0 0 0 16px}
 .e form .go{background:transparent;color:#2878cf;border-radius:0 10px 10px 0;border-left:1px solid #ddd;align-self:stretch;padding:0 26px}
@@ -388,6 +388,55 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 .e [data-section="classroom"] .sites a:nth-last-child(2):nth-child(3n+1),.e [data-section="classroom"] .sites a:last-child:nth-child(3n+2){grid-column:span 3}
 #carry{margin-top:21px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
 #carry summary{cursor:pointer}#carry .flex{gap:18px}
+
+#board section{position:relative;min-width:0}
+#board section h2{padding-right:48px;min-height:26px;overflow-wrap:anywhere}
+#board .edit-group{position:absolute;right:0;top:0;min-height:27px;padding:2px 3px;gap:4px;font:400 12px var(--sans);color:var(--muted);border-radius:5px}
+#board .edit-group:hover{color:var(--accent);background:var(--face)}
+#board .edit-group svg{width:14px;height:14px}
+#board .dummylink{border:1px dashed var(--line);grid-column:1/-1;padding:12px;justify-content:center;color:var(--muted);font-size:14px;border-radius:6px}
+.d #board .edit-group{right:12px;top:11px;color:#403934}
+.b #board section h2{padding-left:48px}
+.d .num{display:none}
+#board .sites a{overflow-wrap:anywhere}
+#module{width:min(560px,94vw);padding:0;overflow:hidden;max-height:min(760px,90dvh);font-size:14px}
+#module[open]{display:flex;flex-direction:column}
+#module .mod-top,#module .mod-foot{flex:none;padding:18px 22px}
+#module .mod-top{border-bottom:1px solid var(--line)}
+#module .mod-foot{border-top:1px solid var(--line)}
+#module .head{margin:0;gap:12px}
+#module .head h2{font:650 18px var(--sans);overflow-wrap:anywhere}
+#modLead,.mod-row{display:flex;align-items:center;gap:10px}
+#modLead{margin-top:18px}
+#modName{margin:0;font-weight:600}
+#modAdd{flex:none;padding:10px 14px}
+#modRows,#modFields{overflow:auto;padding:0 22px;min-height:60px;overscroll-behavior:contain}
+#modFields{padding-bottom:8px}
+.mod-row{padding:8px 0;border-bottom:1px solid var(--line);gap:4px}
+.mod-row:last-child{border:0}
+.mod-row .mod-info{min-width:0;flex:1;display:block;padding:2px 0;text-align:left}
+.mod-row .mod-info span,.mod-row .mod-info small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mod-row small{color:var(--muted);font-size:12px;margin-top:3px}
+.mod-row button:not(.mod-info){font-size:13px;padding:8px;justify-content:center;min-height:36px}
+.mod-row .remove-row{color:#b23527}.c .mod-row .remove-row{color:#ffaca4}
+.mod-row button:disabled{opacity:.23;cursor:default}
+.mod-row button svg{width:16px;height:16px}
+#modHint{margin:0 0 12px;font-size:12px}
+#modHint.warn{color:#b23527}.c #modHint.warn{color:#ffa48c}
+#module .mod-foot .flex{gap:20px;justify-content:flex-end}
+#modDefault{margin-right:auto;color:var(--muted);font-size:13px}
+#module .go{padding:10px 16px;flex:none}
+@media(max-width:560px){
+ #module .mod-top,#module .mod-foot{padding:14px}
+ #module .mod-foot .flex{gap:13px}
+ #modRows,#modFields{padding:0 14px}
+ .mod-row{gap:0}
+ .mod-row button:not(.mod-info){padding:8px 6px;min-height:40px}
+ #module .go{padding:10px 12px}
+ #board .edit-group{min-height:32px;top:-3px}
+ .d #board .edit-group{top:9px}
+ #module{max-height:92dvh}
+}
 </style>
 </head>
 <body><div id="bar" hidden><div><b>选择外观</b><span class="explain">点击预览即可应用。身份与外观保存在当前浏览器，所有身份共用所选外观。</span></div><button id="back"><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></svg>返回首页</button></div><div id="overview" hidden></div><div class="frame">
@@ -444,7 +493,24 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 <details id="moreHelp"><summary>如果 WebVPN 没有打开目标网站</summary>
 <p>登录<a id="openPortal" href="https://webvpn.zju.edu.cn/" target="_blank" rel="noreferrer">浙大 WebVPN ↗</a>，在访问跳转框选择 <strong id="protocol"></strong>，输入 <code id="hostName"></code>。<span id="subpath"></span></p>
 </details>
-</div></div><dialog id="editor" aria-labelledby="title">
+</div></div><dialog id="module" aria-labelledby="modHeading">
+ <div class="mod-top">
+   <div class="head"><h2 id="modHeading">编辑分类</h2><button id="modDismiss" aria-label="取消编辑"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
+   <div id="modLead"><input id="modName" maxlength="20" aria-label="分类名称" placeholder="分类名称"><button id="modAdd" class="go">＋ 添加网址</button></div>
+ </div>
+ <div id="modRows"></div>
+ <div id="modFields" hidden>
+   <label>从导航选择<select id="modSelect"></select></label>
+   <label>网站名称<input id="modLabel" maxlength="250" placeholder="例如，课程主页" autocomplete="off"></label>
+   <label>网址<input id="modUrl" maxlength="8192" placeholder="https://" autocomplete="off" inputmode="url"></label>
+ </div>
+ <div class="mod-foot">
+   <p id="modHint" role="status"></p>
+   <div class="flex" id="modControls"><button id="modDefault">恢复此分类默认值</button><button id="modCancel">取消</button><button id="modSave" class="go">保存</button></div>
+   <div class="flex" id="rowControls" hidden><button id="rowCancel">返回</button><button id="rowSave" class="go">确定</button></div>
+ </div>
+</dialog>
+<dialog id="editor" aria-labelledby="title">
 <div class="head"><h2 id="title"></h2><button id="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
 <p>常用网址和搜索引擎按身份分别保存，仅在当前浏览器有效。</p>
 <label>常用位置<select id="slot"></select></label>
@@ -454,7 +520,7 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 <p id="err" role="alert"></p>
 <div class="bottom flex"><button id="reset">恢复此项默认值</button><button class="go" id="save">保存</button></div>
 <details id="carry"><summary>自定义链接备份</summary>
-<p>导入旧地址导出的 JSON，或备份当前已读取的自定义链接。导入仅添加链接，不覆盖常用位置。</p>
+<p>导出迁入的网址和当前身份下新增或修改的网址。导入的链接会放在自定义链接区，不替换分类布局和常用位置。</p>
 <div class="flex"><button id="readFile">导入文件</button><button id="saveFile">下载链接备份</button></div>
 <input type="file" hidden id="copyFile" accept=".json,application/json">
 <p role="status" id="transferStatus"></p></details>
@@ -598,7 +664,7 @@ function personalRows(){
  return Array.from(personal.values(),p=>({...p,group:'自定义链接'}))
 }
 function populateChoices(){
- const all=new Map([...directory,...personalRows()].map(x=>[x.u,x]));
+ const all=new Map([...directory,...activeSites()].map(x=>[x.u,x]));
  const select=$('from'),keep=select.value;
  select.replaceChildren(new Option('自定义网址',''));
  unique.clear();
@@ -611,14 +677,14 @@ function addPersonal(){
  if(!personal.size)return;
  const section=document.createElement('section');
  section.className='personal';
- section.innerHTML='<h2>自定义链接</h2><div class="sites"></div>';
- for(const {n,u} of personal.values())section.lastChild.append(anchor(n,u));
+ section.innerHTML='<h2></h2><div class="sites"></div>';
+ mountGroup(section,'personal');
  $('board').append(section)
 }
 $('readFile').onclick=()=>$('copyFile').click();
 $('saveFile').onclick=()=>{
- const items=[...personal.values()];
- if(!items.length){$('transferStatus').textContent='没有已迁入的自定义链接。';return}
+ const items=[...new Map([...personal.values(),...activeSites().filter(x=>x.changed)].map(({n,u})=>[n+u,{n,u}])).values()];
+ if(!items.length){$('transferStatus').textContent='还没有需要备份的自定义链接。';return}
  const a=document.createElement('a');a.download='my-links.json';
  a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
@@ -815,6 +881,164 @@ function syncEngine(){
 for(const n of Object.keys(engines))$('engine').add(new Option(n,n));
 $('engine').onchange=()=>{state[mode].engine=$('engine').value;persist();syncEngine()};
 window.addEventListener('resize',syncEngine);
+
+// Each theme uses the same user changes. Keep different default grids editable by
+// storing only changed rows, removals and ordering against stable source IDs.
+const moduleKey=k=>'module.'+mode+'.'+({classroom:'course',living:'student',network:'campus'}[k]||k);
+function stock(k){
+ if(k==='personal')return {name:'自定义链接',rows:personalRows().map(r=>({...r,id:JSON.stringify([r.n,r.u])}))};
+ const [name,links]=groups[k];
+ return {name,rows:links.map(([title,raw,keywords])=>{
+   const u=address(raw);
+   const n=['classroom','network','living'].includes(k)?classicNames[title]||title:title;
+   return {id:u,n,u,keywords};
+ })};
+}
+function rowsFor(k){
+ const original=stock(k),prefs=read(moduleKey(k));
+ if(!prefs||!Array.isArray(prefs.rows)||!Array.isArray(prefs.order)||!Array.isArray(prefs.remove))return original;
+ const map=new Map(original.rows.map(r=>[r.id,r]));
+ for(const x of prefs.rows){
+   const link=importedLink(x);
+   if(link&&typeof x.id==='string')map.set(x.id,{...link,id:x.id,changed:true})
+ }
+ for(const id of prefs.remove)map.delete(id);
+ const rows=[];
+ for(const id of prefs.order)if(map.has(id)){rows.push(map.get(id));map.delete(id)}
+ return {name:typeof prefs.title==='string'&&prefs.title.trim()?prefs.title:original.name,rows:rows.concat([...map.values()])}
+}
+function activeSites(){
+ const all=[...visibleGroups()];if(personal.size)all.push('personal');
+ return all.flatMap(k=>{const {name,rows}=rowsFor(k);return rows.map(r=>({...r,group:name}))})
+}
+function mountGroup(section,k){
+ const {name,rows}=rowsFor(k);
+ const label=document.createElement('span');
+ label.textContent=name;
+ section.querySelector('h2').append(label);
+ const grid=section.querySelector('.sites');
+ const edit=document.createElement('button');
+ edit.className='edit-group';edit.setAttribute('aria-label','编辑分类 '+name);
+ edit.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons.pen+'"/></svg>编辑';
+ edit.onclick=()=>openGroup(k);
+ section.append(edit);
+ for(const {n,u} of rows)grid.append(anchor(n,u));
+ if(!rows.length){
+   const add=document.createElement('button');add.className='dummylink';add.textContent='＋ 添加网址';
+   add.onclick=()=>{openGroup(k);editRow(-1)};grid.append(add)
+ }
+}
+let draft;
+function hint(message,warn=false){
+ $('modHint').textContent=message;
+ $('modHint').classList.toggle('warn',warn)
+}
+function openGroup(k){
+ const data=rowsFor(k);
+ draft={k,rows:data.rows,initial:data.rows.slice(),index:-1,reset:false,sorted:false};
+ $('modName').value=data.name;
+ showRows();$('module').showModal();$('modRows').scrollTop=0;
+ $('modAdd').focus({preventScroll:true})
+}
+function showRows(){
+ $('modHeading').textContent=roles[mode].name+' · 编辑分类';
+ $('modRows').hidden=$('modControls').hidden=$('modLead').hidden=false;
+ $('modFields').hidden=$('rowControls').hidden=true;
+ hint('调整只影响当前身份，点击保存后在所有外观中生效。');
+ drawRows()
+}
+function drawRows(){
+ const list=$('modRows'),y=list.scrollTop;
+ list.replaceChildren();
+ if(!draft.rows.length){
+   const info=document.createElement('p');info.textContent='此分类暂无网址，可以添加或恢复默认值。';list.append(info)
+ }
+ draft.rows.forEach(({n,u},i)=>{
+   const row=document.createElement('div');row.className='mod-row';
+   row.innerHTML='<button class="mod-info"><span></span><small></small></button><button class="up"><svg viewBox="0 0 24 24"><path d="M5 14l7-7 7 7"/></svg></button><button class="down"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button><button class="revise">修改</button><button class="remove-row">移除</button>';
+   row.querySelector('span').textContent=n;
+   row.querySelector('small').textContent=new URL(u).hostname;
+   const [info,up,down,change,remove]=row.querySelectorAll('button');
+   info.title=u;info.onclick=change.onclick=()=>editRow(i);
+   for(const [b,title] of [[up,'上移'],[down,'下移'],[change,'修改'],[remove,'移除']]){
+     b.setAttribute('aria-label',title+' '+n);b.title=title
+   }
+   up.disabled=i===0;down.disabled=i===draft.rows.length-1;
+   function move(delta){
+     const j=i+delta;
+     [draft.rows[i],draft.rows[j]]=[draft.rows[j],draft.rows[i]];
+     draft.sorted=true;drawRows();list.children[j].scrollIntoView({block:'nearest'})
+   }
+   up.onclick=()=>move(-1);down.onclick=()=>move(1);
+   remove.onclick=()=>{draft.rows.splice(i,1);drawRows();hint('已从列表移除“'+n+'”。保存前可以取消本次编辑。')};
+   list.append(row)
+ });
+ list.scrollTop=y
+}
+function editRow(i){
+ draft.index=i;
+ const current=draft.rows[i]||{n:'',u:''};
+ $('modLead').hidden=$('modRows').hidden=$('modControls').hidden=true;
+ $('modFields').hidden=$('rowControls').hidden=false;
+ $('modHeading').textContent=i<0?'添加网址':'修改网址';
+ const pick=$('modSelect');
+ pick.replaceChildren(new Option('手动填写',''));
+ for(const option of Array.from($('from').options).slice(1))pick.add(new Option(option.text,option.value));
+ pick.value=unique.get(current.u)?.n===current.n?current.u:'';
+ $('modLabel').value=current.n;$('modUrl').value=current.u;
+ hint('可从已有站点中选择，也可输入网址。未写协议时默认使用 HTTPS。');
+ $('modFields').scrollTop=0;
+ $('modLabel').focus()
+}
+$('modSelect').onchange=()=>{
+ const selected=unique.get($('modSelect').value);
+ if(selected){$('modLabel').value=selected.n;$('modUrl').value=selected.u}
+};
+$('modLabel').oninput=$('modUrl').oninput=()=>{$('modSelect').value=''};
+$('rowSave').onclick=()=>{
+ const i=draft.index,n=$('modLabel').value.trim(),raw=$('modUrl').value.trim();
+ const u=address(raw);
+ if(!n||!u||!importedLink({n,u})||(/^[a-z][a-z0-9+.-]*:/i.test(raw)&&!/^https?:\/\//i.test(raw)&&!/^[-.\w]+:\d+/.test(raw))){
+   hint('请填写名称和有效的 HTTP 或 HTTPS 网址。',true);return
+ }
+ if(draft.rows.some((r,j)=>i!==j&&r.u===u)){hint('这个网址已经在该分类中。',true);return}
+ const id=i<0?'user-'+Date.now()+'-'+Math.random().toString(36).slice(2):draft.rows[i].id;
+ draft.rows[i<0?draft.rows.length:i]={n,u,id,changed:true};
+ showRows();$('modRows').children[i<0?draft.rows.length-1:i].scrollIntoView({block:'nearest'});
+ hint('已更新列表。点击“保存”应用本次修改。')
+};
+$('modAdd').onclick=()=>editRow(-1);
+$('rowCancel').onclick=showRows;
+$('modDismiss').onclick=$('modCancel').onclick=()=>$('module').close();
+$('modDefault').onclick=()=>{
+ const base=stock(draft.k);
+ draft.reset=true;draft.sorted=false;draft.rows=base.rows;
+ draft.initial=base.rows.slice();$('modName').value=base.name;
+ showRows();hint('已预览默认列表。保存后会清除此分类的改动。')
+};
+$('modSave').onclick=()=>{
+ const name=$('modName').value.trim();
+ if(!name){hint('请填写分类名称。',true);return}
+ const key=moduleKey(draft.k),old=draft.reset?null:read(key);
+ const removed=new Set(Array.isArray(old?.remove)?old.remove:[]);
+ const ids=new Set(draft.rows.map(row=>row.id));
+ for(const row of draft.initial)if(!ids.has(row.id))removed.add(row.id);
+ const rows=draft.rows.filter(r=>r.changed).map(({id,n,u})=>({id,n,u}));
+ const order=draft.sorted?Array.from(ids):(Array.isArray(old?.order)?old.order.filter(id=>ids.has(id)):[]);
+ const title=name===stock(draft.k).name?'':name;
+ try{
+   if(!title&&!rows.length&&!order.length&&!removed.size)localStorage.removeItem(storage+key);
+   else localStorage.setItem(storage+key,JSON.stringify({title,rows,order,remove:[...removed]}))
+ }catch{hint('浏览器未能保存，请检查站点存储权限或空间。',true);return}
+ $('module').close();populateChoices();render()
+};
+$('module').addEventListener('cancel',event=>{
+ if(!$('modFields').hidden){event.preventDefault();showRows()}
+});
+$('modFields').addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&!e.isComposing&&e.target.tagName==='INPUT'){e.preventDefault();$('rowSave').click()}
+});
+
 function render(){
  const role=roles[mode];document.body.dataset.mode=mode;document.title='求是导航 · '+role.name;
  for(const el of document.querySelectorAll('nav button'))el.setAttribute('aria-pressed',String(el.dataset.id===mode));
@@ -828,12 +1052,12 @@ function render(){
  });
  $('board').replaceChildren();
  visibleGroups().forEach((k,i)=>{
- const [name,rows]=groups[k],s=document.createElement('section');s.dataset.section=k;const art=({classroom:'cap',network:'chip',living:'chat',course:'cap',findpapers:'library',student:'chat',learn:'chip',campus:'mail',tools:'pen',degree:'cap',literature:'library',write:'pen',gradlife:'chat',labtools:'flask',admin:'case',frontier:'lens'})[k];
- s.innerHTML='<h2><svg viewBox="0 0 24 24" class="glyph" aria-hidden="true"><path d="'+icons[art]+'"/></svg><span class="num">0'+(i+1)+'</span>'+name+'</h2><div class="sites"></div>';
- for(const [n,u] of rows)s.lastChild.append(anchor(['classroom','network','living'].includes(k)?classicNames[n]||n:n,address(u)));
+ const s=document.createElement('section');s.dataset.section=k;const art=({classroom:'cap',network:'chip',living:'chat',course:'cap',findpapers:'library',student:'chat',learn:'chip',campus:'mail',tools:'pen',degree:'cap',literature:'library',write:'pen',gradlife:'chat',labtools:'flask',admin:'case',frontier:'lens'})[k];
+ s.innerHTML='<h2><svg viewBox="0 0 24 24" class="glyph" aria-hidden="true"><path d="'+icons[art]+'"/></svg><span class="num">0'+(i+1)+'</span></h2><div class="sites"></div>';
+ mountGroup(s,k);
  $('board').append(s)
  });
- addPersonal();findSites()
+ addPersonal();populateChoices();findSites()
 }
 for(const el of document.querySelectorAll('nav button')){
  el.onclick=()=>{mode=el.dataset.id;save('active',mode);$('q').value='';render()}
@@ -842,7 +1066,7 @@ function findSites(){
  const q=$('q').value.trim().toLowerCase();$('home').hidden=!!q;$('results').hidden=!q;
  $('matches').replaceChildren();if(!q)return;
  const seen=new Set();
- const list=[...state[mode].pins.map(p=>({...p,group:'我的常用'})),...personalRows(),...sites(visibleGroups()),...directory];
+ const list=[...state[mode].pins.map(p=>({...p,group:'我的常用'})),...activeSites(),...directory];
  for(const {n,u,group,keywords=''} of list){
  if(seen.has(u)||![n,classicNames[n]||'',u.replace(/^https?:\/\//,''),group,keywords].some(t=>t.toLowerCase().includes(q)))continue;
  seen.add(u);const a=anchor(n,u),small=document.createElement('small');small.textContent=group;a.append(small);$('matches').append(a)
@@ -852,7 +1076,7 @@ function findSites(){
 $('q').oninput=findSites;
 $('clear').onclick=()=>{$('q').value='';findSites();$('q').focus()};
 document.addEventListener('keydown',e=>{
- if(!$('journey').hidden||$('routes').open||$('editor').open||!$('overview').hidden)return;
+ if($('module').open||!$('journey').hidden||$('routes').open||$('editor').open||!$('overview').hidden)return;
  if(e.key==='/'&&!['INPUT','SELECT'].includes(e.target.tagName)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$('q').focus()}
  if(e.key==='Escape'){$('q').value='';findSites();$('q').blur()}
 });
