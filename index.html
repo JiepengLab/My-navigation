@@ -481,11 +481,6 @@ header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1
 .c.editing #quick>.edit-link{width:100%}
 .c .link-actions{flex-wrap:wrap}
 #board .blank{grid-column:1/-1;border:1px dashed var(--line);padding:22px;justify-content:center;gap:8px}
-.drag-float{position:fixed;top:0;left:0;z-index:100;pointer-events:none;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4;background:var(--dark);color:var(--paper);font-size:14px;font-weight:600;box-shadow:0 8px 26px #10141930;padding:11px 19px;border-radius:8px}
-.grabbed{opacity:.35!important}
-.landing{outline:2px solid var(--accent)!important;outline-offset:2px}
-body.grabbing *,body.grabbing{cursor:grabbing!important;user-select:none!important}
-@media(pointer:fine){#board h2,#board .sites a,#quick a{cursor:grab;user-select:none}#board .sites a:hover,#quick a:hover{cursor:pointer}}
 @media(min-width:941px) and (max-width:1150px){.editing #board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1101px){.c.editing .frame{grid-template-rows:0 0 auto}.c.editing #quick>.edit-link{padding:8px}.c.editing .link-actions button{padding:6px 5px}}
 @media(max-width:1100px){.c.editing #quick{margin-top:0}.c.editing #board{margin-top:20px}}
@@ -501,6 +496,54 @@ body.grabbing *,body.grabbing{cursor:grabbing!important;user-select:none!importa
 }
 @media(max-width:360px){.edit-inner button,.edit-inner .go{padding:8px 6px;font-size:12px}.group-tools button{width:25px}.link-actions button{padding:7px}}
 
+
+/* Variable-length shortcut grid */
+#home>.head .pin-actions{display:none}
+.editing #home>.head .pin-actions{display:flex;align-items:center;gap:13px}
+.editing #home>.head .pin-actions button{display:flex;align-items:center;color:var(--accent);background:none;font-size:13px;font-weight:550;padding:5px 2px}
+.editing #home>.head .pin-actions #resetPins{font-weight:400;color:var(--muted)}
+.editing #home>.head h2{display:flex;font-size:16px}
+.e.editing #home>.head{display:flex;order:0;margin:16px 0 9px;flex-basis:100%}
+.e.editing #quick{margin-top:0}
+.c.editing #home>.head{flex-wrap:wrap;gap:5px}
+.editing #quick .tile{align-items:stretch;justify-content:center;flex-direction:row;padding:0}
+.editing #quick .tile-open{padding:8px 22px 8px 7px;overflow-wrap:anywhere}
+.editing #quick .remove-link svg{margin:0;color:var(--muted);width:14px;height:14px}
+.editing #quick .remove-link:hover svg{color:var(--accent)}
+#quick:empty{display:none}
+.editing #quick:empty,.grabbing #quick:empty{display:grid;min-height:55px;border:1px dashed var(--accent);border-radius:9px;padding:8px}
+#quick:empty:after{content:"拖入网址，或点击添加常用";grid-column:1/-1;align-self:center;text-align:center;color:var(--muted);font-size:13px}
+.a:not(.editing) #quick{border:none;gap:1px;background:transparent}
+.a #quick a{border:none!important}
+#quick a,#quick .tile{min-width:0;overflow-wrap:anywhere}
+.c #quick a:after{content:counter(hot,decimal-leading-zero)}
+@media(min-width:1101px){.c.editing #quick{margin-top:102px}.c.editing #home>.head{flex-direction:column;align-items:start}}
+@media(min-width:941px){#home #quick{grid-template-columns:repeat(var(--wide,6),minmax(0,1fr))}}
+@media(max-width:940px){#home #quick{grid-template-columns:repeat(var(--small,3),minmax(0,1fr))}}
+@media(max-width:740px){.editing #quick .tile{min-height:53px}.editing #home>.head .pin-actions{gap:10px}}
+/* The lifted card is a visual copy, never a second interactive target. */
+:is(.drag-float,.drag-return){position:fixed;top:0;left:0;pointer-events:none;z-index:200;will-change:transform;transform-origin:0 0;isolation:isolate}
+:is(.drag-float,.drag-return),:is(.drag-float,.drag-return) *{pointer-events:none!important}
+:is(.drag-float,.drag-return)>div{position:relative;border-radius:9px;transform-origin:50% 50%;background:var(--face);box-shadow:0 1px 2px #122a381b,0 8px 15px #142b4517,0 21px 35px -10px #142b454d,0 0 0 1px color-mix(in srgb,var(--accent) 50%,transparent);transform:translateY(-7px) scale(1.065) rotate(-1.6deg)}
+:is(.drag-float,.drag-return).block>div{transform:translateY(-8px) scale(1.025) rotate(-1.15deg);border-radius:12px;box-shadow:0 3px 9px #142b4518,0 28px 54px -12px #142b4560,0 0 0 1px color-mix(in srgb,var(--accent) 42%,transparent)}
+:is(.drag-float,.drag-return).block>div:before{content:"";position:absolute;inset:-6px;background:var(--face);border-radius:12px;z-index:-1}
+:is(.drag-float,.drag-return).block.padded>div:before{display:none}
+:is(.drag-float,.drag-return)>*:first-child>*{margin:0!important;left:0!important;top:0!important}
+body.grabbing{overflow-anchor:none;cursor:grabbing;user-select:none}
+body.grabbing *{cursor:grabbing!important;user-select:none!important}
+body.grabbing .sites a,body.grabbing #quick a{transition:none;transform:none}
+body.grabbing #home .drag-gap{position:relative;box-sizing:border-box;background:color-mix(in srgb,var(--accent) 9%,var(--face))!important;border:1.5px dashed var(--accent)!important;box-shadow:inset 0 1px 5px #1d324413!important;outline:none;min-width:0;border-radius:7px;color:transparent!important}
+body.grabbing #home .drag-gap:after{content:none!important}
+body.grabbing #home .drag-gap>*{visibility:hidden;pointer-events:none}
+body.grabbing #home section.drag-gap{border-radius:12px}
+body.grabbing #home .copy-origin{opacity:.56}
+body.grabbing #quick .drag-gap{min-height:var(--pin-height,48px)}
+body.grabbing #board .sites .drag-gap{min-height:var(--cell-height,44px)}
+body.grabbing .dummylink{display:none}
+body.grabbing .sites{min-height:44px}
+body.grabbing #quick{min-height:30px}
+@media(prefers-reduced-motion:reduce){:is(.drag-float,.drag-return)>div,:is(.drag-float,.drag-return).block>div{transform:none}}
+@media(pointer:fine){#board h2,#board .sites a,#quick a{cursor:grab;user-select:none}#board .sites a:hover,#quick a:hover{cursor:pointer}}
 </style>
 </head>
 <body><div id="editBar" hidden>
@@ -546,7 +589,7 @@ body.grabbing *,body.grabbing{cursor:grabbing!important;user-select:none!importa
 </div>
 <p hidden id="status" role="status"></p>
 <main>
-<div id="home"><div class="head"><h2>我的常用</h2><button id="editNav"><svg viewBox="0 0 24 24"><path d="M4 15 16 3q1-1 3 1t1 3L8 19l-5 1zM14 5l4 4M12 20h9"/></svg>编辑导航</button></div>
+<div id="home"><div class="head"><h2>我的常用</h2><button id="editNav"><svg viewBox="0 0 24 24"><path d="M4 15 16 3q1-1 3 1t1 3L8 19l-5 1zM14 5l4 4M12 20h9"/></svg>编辑导航</button><div class="pin-actions"><button id="resetPins">还原常用</button><button id="addPin">＋ 添加常用</button></div></div>
 <div id="quick"></div><div id="board"></div></div>
 <div id="results" hidden><div class="head"><h2 id="count" aria-live="polite"></h2><button id="clear">清空搜索</button></div><div id="matches"></div><p id="nothing">未找到匹配站点，可按回车在所选搜索引擎中查找。</p></div>
 </main>
@@ -727,14 +770,14 @@ function personalRows(){
  return Array.from(personal.values(),p=>({...p,group:'自定义链接'}))
 }
 function populateChoices(){
- const all=new Map([...directory,...activeSites()].map(x=>[x.u,x]));
+ const all=new Map([...directory,...activeSites(),...(draft||view).pins].map(x=>[x.u,x]));
  unique.clear();
  for(const [u,r] of all)unique.set(u,r)
 }
 
 $('readFile').onclick=()=>$('copyFile').click();
 $('saveFile').onclick=()=>{
- const items=[...new Map([...personal.values(),...view.sections.flatMap(g=>g.rows).filter(x=>x.changed)].map(({n,u})=>[n+u,{n,u}])).values()];
+ const items=[...new Map([...personal.values(),...view.sections.flatMap(g=>g.rows).filter(x=>x.changed),...view.pins.filter(x=>x.changed)].map(({n,u})=>[n+u,{n,u}])).values()];
  if(!items.length){$('transferStatus').textContent='还没有需要备份的自定义链接。';return}
  const a=document.createElement('a');a.download='my-links.json';
  a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}));
@@ -982,7 +1025,7 @@ function appendImports(data){
 }
 function layout(){
  const data=read(pack());
- if(!Array.isArray(data?.sections)||!Array.isArray(data?.pins)||data.pins.length!==6||!data.pins.every(importedLink))return newLayout();
+ if(!Array.isArray(data?.sections)||!Array.isArray(data?.pins)||!data.pins.every(importedLink))return newLayout();
  const sections=[],keys=new Set();
  for(const g of data.sections){
   if(!g||typeof g.k!=='string'||!(Object.hasOwn(styleIcons,g.k)||/^u-[a-z0-9-]+$/.test(g.k))||!Array.isArray(g.rows)||typeof g.name!=='string'||keys.has(g.k))continue;
@@ -995,7 +1038,7 @@ function activeSites(){
  return (draft||view||layout()).sections.flatMap(g=>g.rows.map(r=>({...r,group:g.name})))
 }
 function message(text='',warning=false){
- $('editTip').textContent=text||'拖动手柄排列分类，拖动格子移动网址，点击格子修改。';
+ $('editTip').textContent=text||'拖动手柄排列分类，拖动格子移动网址。拖到常用区会保留原链接。';
  $('editTip').classList.toggle('warn',warning)
 }
 function remember(){
@@ -1097,16 +1140,15 @@ function cell(item,i,j){
  if(!draft){
    el=anchor(pin?'':item.n,item.u);
    if(pin){
-     const icon=item.u===state[mode].defaults[j].u?roles[mode].icons[j]:'star';
+     const icon=roles[mode].icons[state[mode].defaults.findIndex(r=>r.u===item.u)]||'star';
      el.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[icon]+'"/></svg>';
      const span=document.createElement('span');span.textContent=item.n;el.append(span)
    }
    el.title=item.n+(el.title?' · '+el.title:'');el.draggable=false;
  }else{
-   el=document.createElement(pin?'button':'div');el.className='tile';
+   el=document.createElement('div');el.className='tile';
    const launch=()=>openRow(i,j);
-   if(pin){el.textContent=item.n;el.onclick=launch}
-   else{
+   {
      const edit=control('tile-open',item.n,launch);edit.title='点击编辑，拖动移动 · '+item.u;
      const remove=control('remove-link','移除 '+item.n,()=>{
        if(!noForm())return;
@@ -1117,8 +1159,20 @@ function cell(item,i,j){
  el.dataset.g=i;el.dataset.j=j;
  return el
 }
+function pinColumns(count){
+ for(const [name,max] of [['wide',8],['small',3]]){
+   const cols=count?Math.ceil(count/Math.ceil(count/max)):1;
+   $('quick').style.setProperty('--'+name,cols)
+ }
+}
+$('addPin').onclick=()=>openRow(-1,-1);
+$('resetPins').onclick=()=>{
+ if(!noForm())return;
+ remember();draft.pins=copy(state[mode].defaults);render();message('已还原此身份的常用网址。可以撤销。')
+};
 function paintSections(){
  const data=draft||view,board=$('board');
+ pinColumns(data.pins.length);
  $('quick').replaceChildren(...data.pins.map((r,j)=>cell(r,-1,j)));
  board.replaceChildren();
  const custom=data.sections.some(g=>g.k.startsWith('u-'))||data.sections.findIndex(g=>g.k==='findpapers')!==3;
@@ -1167,7 +1221,7 @@ function openRow(i,j){
  const form=$('tileForm').content.firstElementChild.cloneNode(true);
  const sel=key=>form.querySelector('.'+key);
  const label=sel('label-field'),url=sel('url-field'),choices=sel('choices'),dest=sel('destination');
- sel('panel-title').textContent=i<0?'常用网址 '+(j+1):j<0?'添加网址':'修改网址';
+ sel('panel-title').textContent=i<0?(j<0?'添加常用网址':'修改常用网址'):j<0?'添加网址':'修改网址';
  label.value=item.n;url.value=item.u;
  if(i<0)label.maxLength=22;
  choices.add(new Option('手动输入，或从导航中选择',''));
@@ -1177,7 +1231,7 @@ function openRow(i,j){
  dest.hidden=i<0;
  draft.sections.forEach((g,index)=>dest.add(new Option('分类 · '+g.name,index)));
  if(i>=0)dest.value=i;
- sel('reset-pin').hidden=i>=0;
+ sel('reset-pin').hidden=i>=0||j<0||!state[mode].defaults[j];
  sel('reset-pin').onclick=()=>{const original=state[mode].defaults[j];label.value=original.n;url.value=original.u;choices.value=''};
  for(const [cls,step] of [['earlier',-1],['later',1]]){
    const button=sel(cls);button.hidden=j<0;button.disabled=!list[j+step];
@@ -1201,7 +1255,7 @@ function applyLink(){
  const error=text=>{const msg=form.querySelector('.link-error');msg.textContent=text;msg.hidden=false;form.scrollIntoView({block:'nearest'});return false};
  if(!n||!u||!importedLink({n,u})||(/^[a-z][a-z0-9+.-]*:/i.test(raw)&&!/^https?:\/\//i.test(raw)&&!/^[-.\w]+:\d+/.test(raw)))return error('请填写名称和有效的网页地址。');
  const target=i<0?-1:Number(dest.value);
- if(target>=0&&rowList(target).some((r,index)=>r.u===u&&(i!==target||index!==j)))return error('该分类已经有这个网址。');
+ if(rowList(target).some((r,index)=>r.u===u&&(i!==target||index!==j)))return error(target<0?'这个网址已经在常用区。':'该分类已经有这个网址。');
  remember();
  const source=rowList(i),entry={n,u,changed:true};
  if(i===target&&j>=0)source[j]=entry;
@@ -1252,64 +1306,284 @@ window.addEventListener('beforeunload',e=>{
  if(draft&&(pending||JSON.stringify(draft)!==baseline)){e.preventDefault();e.returnValue=true}
 });
 
-// One pointer session supports both the mouse and touch. Moving the preview never
-// moves the source element, so cancelling a drag does not modify the draft.
+
+// Measure final grid slots separately from the moving pixels. A displaced
+// neighbour never becomes a second drop target just because it is animating.
 let gesture=null,blockClick=0;
-function stopDrag(){
- const g=gesture;if(!g)return;
- gesture=null;cancelAnimationFrame(g.frame);
- g.ghost?.remove();g.grab.classList.remove('grabbed');
- g.target?.el.classList.remove('landing');document.body.classList.remove('grabbing');
- if(g.grab.hasPointerCapture(g.pid))g.grab.releasePointerCapture(g.pid);
- if(g.live)blockClick=performance.now()+300
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const easeMove='cubic-bezier(.18,.78,.21,1)';
+const moving=new Map();
+function positions(){
+ const nodes=document.querySelectorAll('#quick > [data-j],#board > section[data-group],#board .sites > [data-j]');
+ return new Map(Array.from(nodes,node=>[node,node.getBoundingClientRect()]))
 }
-function dropTarget(g){
- const node=document.elementFromPoint(g.x,g.y);
- if(!node||node.closest('#editBar'))return null;
- const section=node.closest('#board section[data-group]');
- if(g.group)return section?{el:section,i:Number(section.dataset.group)}:null;
- const tile=node.closest('[data-j][data-g]');
- if(tile)return {el:tile,i:Number(tile.dataset.g),j:Number(tile.dataset.j)};
- if(section)return {el:section.querySelector('.sites'),i:Number(section.dataset.group),j:-1};
- return null
+function stopShift(){
+ for(const a of moving.values())a.cancel();
+ moving.clear()
 }
-function previewDrag(g){
- g.ghost.style.transform='translate('+Math.max(4,Math.min(g.x+12,innerWidth-g.ghost.offsetWidth-8))+'px,'+Math.max(0,g.y-44)+'px)';
- const target=dropTarget(g);
- if(g.target?.el!==target?.el){g.target?.el.classList.remove('landing');target?.el.classList.add('landing')}
- g.target=target
+function slide(el,dx,dy){
+ if(Math.abs(dx)+Math.abs(dy)<1||reduced())return;
+ const a=el.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:215,easing:easeMove});
+ moving.set(el,a);
+ a.onfinish=()=>{if(moving.get(el)===a)moving.delete(el)}
+}
+function shiftNeighbours(first,last,groupsOnly){
+ const offsets=new Map();
+ for(const [el,to] of last){
+   const from=first.get(el);if(!from)continue;
+   const dx=from.left-to.left,dy=from.top-to.top;
+   if(el.matches('section'))offsets.set(el,[dx,dy]);
+   else if(groupsOnly)continue;
+   const parent=el.matches('section')?null:el.closest('section');
+   const [px,py]=offsets.get(parent)||[0,0];
+   slide(el,dx-px,dy-py)
+ }
+}
+function lift(g){
+ const el=g.grab,box=el.getBoundingClientRect();
+ g.ox=g.x0-box.left;g.oy=g.y0-box.top;g.width=box.width;g.height=box.height;
+ const ghost=document.createElement('div'),holder=document.createElement('div');
+ ghost.className='drag-float'+(g.group?' block':'')+(draft||theme==='d'?' padded':'');
+ ghost.inert=true;ghost.setAttribute('aria-hidden','true');
+ const clone=el.cloneNode(true);
+ const original=[el,...el.querySelectorAll('*')],children=[clone,...clone.querySelectorAll('*')];
+ // Freeze the source appearance outside its grid, including the real group,
+ // its icons, custom title, text wrapping and theme-specific background.
+ const keep='display position top right bottom left color background-color background-image box-sizing padding margin border border-radius font text-align line-height letter-spacing white-space overflow-wrap overflow width height min-width min-height max-width flex flex-direction align-items justify-content grid-template-columns grid-template-rows grid-column grid-row gap opacity fill stroke stroke-width text-overflow'.split(' ');
+ original.forEach((src,i)=>{
+   const out=children[i],style=getComputedStyle(src);
+   for(const prop of keep)out.style.setProperty(prop,style.getPropertyValue(prop));
+   if(src.tagName==='INPUT')out.value=src.value;
+   out.removeAttribute('id');out.removeAttribute('href');out.removeAttribute('class');
+   out.style.transition='none';out.style.pointerEvents='none'
+ });
+ Object.assign(clone.style,{width:box.width+'px',height:box.height+'px',position:'relative',transform:'none'});
+ Object.assign(ghost.style,{width:box.width+'px',height:box.height+'px'});
+ Object.assign(holder.style,{width:'100%',height:'100%',borderRadius:getComputedStyle(el).borderRadius});
+ holder.append(clone);ghost.append(holder);document.body.append(ghost);
+ if(g.group&&theme==='e'&&!draft){holder.style.background='var(--paper)';holder.style.setProperty('--face','var(--paper)')}
+ g.ghost=ghost;g.holder=holder;
+ if(!reduced())holder.animate([{transform:'none',boxShadow:'none'},{transform:getComputedStyle(holder).transform,boxShadow:getComputedStyle(holder).boxShadow}],{duration:155,easing:'cubic-bezier(.18,.8,.25,1.15)'})
+}
+function showLift(g){
+ const x=g.x-g.ox,y=g.y-g.oy;
+ g.ghost.style.transform='translate3d('+x+'px,'+y+'px,0)'
+}
+function finishLift(g,destination){
+ if(!g.ghost)return;
+ if(!destination||reduced()){g.ghost.remove();return}
+ const end=destination.getBoundingClientRect();
+ if(!end.width||!end.height){g.ghost.remove();return}
+ const fly=g.ghost;
+ fly.className=fly.className.replace('drag-float','drag-return');
+ const last='translate3d('+end.left+'px,'+end.top+'px,0) scale('+(end.width/g.width)+','+(end.height/g.height)+')';
+ const opts={duration:185,easing:easeMove,fill:'forwards'};
+ g.holder.animate([{transform:getComputedStyle(g.holder).transform},{transform:'none',boxShadow:'none'}],opts);
+ const travel=fly.animate([{transform:fly.style.transform,opacity:1},{offset:.72,opacity:.96},{transform:last,opacity:0}],opts);
+ destination.animate([{opacity:.12},{offset:.58,opacity:.48},{opacity:1}],{duration:185});
+ travel.onfinish=travel.oncancel=()=>fly.remove()
+}
+function pageRect(el){
+ const r=el.getBoundingClientRect();
+ return {left:r.left+scrollX,top:r.top+scrollY,right:r.right+scrollX,bottom:r.bottom+scrollY,w:r.width,h:r.height}
+}
+function measureZones(g){
+ if(g.group){
+   g.blocks=Array.from($('board').children,el=>pageRect(el));return
+ }
+ g.zones=[...g.lists].map(([i,parent])=>{
+   const region=pageRect(i===-1?parent:parent.closest('section'));
+   const slots=Array.from(parent.children).filter(el=>el===g.gap||el.hasAttribute('data-j')).map(el=>({rect:pageRect(el),slot:el===g.gap}));
+   return {i,region,slots}
+ })
+}
+function distance(b,x,y){
+ const dx=Math.max(0,b.left-x,x-b.right),dy=Math.max(0,b.top-y,y-b.bottom);
+ return dx*dx+dy*dy
+}
+function nearest(list,rect,x,y,limit=Infinity){
+ let found=-1,best=limit*limit;
+ list.forEach((item,i)=>{const d=distance(rect(item),x,y);if(d<best){best=d;found=i}});
+ return found
+}
+function pointerSlot(g){
+ if(g.x<0||g.y<0||g.x>innerWidth||g.y>innerHeight||(draft&&g.y<$('editBar').getBoundingClientRect().bottom))return null;
+ const x=g.x+scrollX,y=g.y+scrollY;
+ if(g.group){
+   const i=nearest(g.blocks,b=>b,x,y,22);
+   return i<0?null:{i}
+ }
+ const zone=g.zones[nearest(g.zones,z=>z.region,x,y,14)];
+ if(!zone)return null;
+ const {i,slots}=zone;
+ if(!slots.length)return {i,j:0};
+ const last=slots.at(-1).rect;
+ const idx=nearest(slots,s=>s.rect,x,y);
+ const hit=slots[idx].rect;
+ // Keep a small dead band around the insertion space to avoid flip-flopping.
+ if(i===g.target?.i){
+   const current=slots[g.target.j];
+   if(current?.slot&&distance(current.rect,x,y)<=9)return g.target
+ }
+ let j=idx;
+ if(!slots.some(s=>s.slot)){
+   const stacked=i===-1&&theme==='c'&&innerWidth>1100;
+   if(stacked?y>hit.top+hit.h*.66:x>hit.left+hit.w*.68)j++;
+   if(y>last.bottom+4)j=slots.length
+ }
+ return {i,j}
+}
+function undoPreview(g){
+ g.gap?.remove();
+ if(g.beforeSource?.parentNode)g.beforeSource.replaceWith(g.grab);
+ if(g.beforeTwin?.parentNode)g.beforeTwin.replaceWith(g.twin);
+ g.grab.classList.remove('copy-origin');
+ g.twin=g.beforeSource=g.beforeTwin=null
+}
+function showSlot(g,target){
+ const old=g.target;
+ if(target===old||old&&target&&old.i===target.i&&(g.group||old.j===target.j))return;
+ const first=positions();stopShift();undoPreview(g);
+ g.target=target;
+ if(target){
+   const to=g.group?$('board'):g.lists.get(target.i);
+   const copyMode=!g.group&&target.i!==g.i&&(g.i===-1||target.i===-1);
+   const tileNodes=g.group?[...to.children]:[...to.querySelectorAll(':scope > [data-j]')];
+   const twin=copyMode?tileNodes.find(t=>g.row(target.i)[Number(t.dataset.j)].u===g.row(g.i)[g.j].u):null;
+   if(!copyMode){
+     g.beforeSource=document.createComment('origin');g.grab.replaceWith(g.beforeSource)
+   }else{
+     g.grab.classList.add('copy-origin');
+     if(twin){
+       g.twin=twin;g.beforeTwin=document.createComment('pin');twin.replaceWith(g.beforeTwin)
+     }
+   }
+   const others=tileNodes.filter(n=>n!==g.grab&&n!==twin);
+   const pos=Math.min(others.length,g.group?target.i:target.j);
+   if(!g.group)target.j=pos;
+   const gap=document.createElement(g.group?'section':draft?'div':'a');
+   gap.className='drag-gap'+(g.group||!draft?'':' tile');
+   gap.setAttribute('aria-hidden','true');
+   if(g.group){
+     gap.dataset.section=g.grab.dataset.section;gap.style.height=g.height+'px'
+   }else{
+     const sample=others[0]||twin||(!copyMode&&target.i===g.i?g.grab:null);
+     const rect=sample&&first.get(sample);
+     const height=rect?.height||(!draft&&target.i<0&&theme==='e'?28:46);
+     gap.style.setProperty(target.i<0?'--pin-height':'--cell-height',height+'px');
+     if(target.i===-1&&theme==='e'&&!draft&&innerWidth>740)gap.style.width=Math.min(165,Math.max(63,g.width))+'px'
+   }
+   g.gap=gap;
+   to.insertBefore(gap,others[pos]||null)
+ }
+ if(!g.group)pinColumns($('quick').children.length);
+ measureZones(g);
+ shiftNeighbours(first,positions(),g.group)
+}
+function updateDrag(g){
+ showLift(g);
+ const target=pointerSlot(g);
+ const x=g.x+scrollX,y=g.y+scrollY;
+ if(Math.hypot(x-g.lastX,y-g.lastY)<3)return;
+ g.lastX=x;g.lastY=y;showSlot(g,target)
 }
 function scrollEdge(){
  const g=gesture;if(!g?.live)return;
  const ceiling=draft?$('editBar').getBoundingClientRect().bottom:0;
- const speed=g.y<ceiling+48?-Math.min(18,Math.ceil((ceiling+48-g.y)/3)):
-   g.y>innerHeight-52?Math.min(18,Math.ceil((g.y-innerHeight+52)/3)):0;
- if(speed){window.scrollBy(0,speed);previewDrag(g)}
+ const speed=g.y<ceiling+40?-Math.min(17,Math.ceil((ceiling+40-g.y)/3)):
+   g.y>innerHeight-48?Math.min(17,Math.ceil((g.y-innerHeight+48)/3)):0;
+ if(speed){const old=scrollY;window.scrollBy(0,speed);if(old!==scrollY)updateDrag(g)}
  g.frame=requestAnimationFrame(scrollEdge)
 }
-function drop(g,target){
- if(!target||g.i===target.i&&(g.group||g.j===target.j))return;
+
+function commitMove(g,target){
+ if(!target||g.i===target.i&&(g.group||g.j===target.j))return null;
  const data=draft||view;
- if(!g.group&&g.i!==target.i&&target.i>=0){
-   const item=(g.i<0?data.pins:data.sections[g.i].rows)[g.j];
-   if(data.sections[target.i].rows.some(x=>x.u===item.u)){
-     if(!draft)startEdit();message('目标分类已有这个网址，未移动。',true);return
-   }
+ const before=g.row(g.i);
+ const entry=g.group?null:before[g.j];
+ const dest=g.group?null:g.row(target.i);
+ const duplicate=!g.group&&g.i!==target.i?dest.findIndex(r=>r.u===entry.u):-1;
+ if(duplicate>=0&&g.i>=0&&target.i>=0){
+   if(!draft)startEdit();message('目标分类已有这个网址，未移动。',true);return null
  }
  if(!draft)startEdit();
- remember();let note='已调整顺序，点击“保存”应用。';
+ remember();
+ let note='已调整顺序，点击“保存”应用。';
  if(g.group)order(draft.sections,g.i,target.i);
  else{
    const from=rowList(g.i),to=rowList(target.i);
-   if(g.i===target.i)order(from,g.j,target.j<0?to.length-1:target.j);
-   else if(target.i<0){to[target.j]={...from[g.j]};note='已复制到常用位。原分类保留此网址。'}
-   else{
-     const entry=g.i<0?{...from[g.j],changed:true}:from.splice(g.j,1)[0];
-     to.splice(target.j<0?to.length:target.j,0,entry);
-     note=g.i<0?'已复制到目标分类。常用位保持不变。':'已移动到“'+draft.sections[target.i].name+'”。'
+   if(g.i===target.i)order(from,g.j,target.j);
+   else if(g.i===-1||target.i===-1){
+     if(duplicate>=0){
+       order(to,duplicate,target.j);note='这个网址已经存在，已调整位置。'
+     }else{
+       to.splice(target.j,0,{...entry,changed:true});
+       note=target.i<0?'已添加到常用区，原分类保留此网址。':'已添加到目标分类，常用区保留此网址。'
+     }
+   }else{
+     to.splice(target.j,0,from.splice(g.j,1)[0]);
+     note='已移动到“'+draft.sections[target.i].name+'”。'
    }
  }
- render();message(note)
+ render();message(note);
+ return g.group?$('board').children[target.i]:document.querySelector('[data-g="'+target.i+'"][data-j="'+target.j+'"]')
+}
+// render() rebuilds the board. Match surviving elements to their new nodes
+// so a quick release can complete the displacement instead of snapping.
+function recordNeighbours(g,first){
+ const data=draft||view;
+ const snapshot=[];
+ for(const [el,r] of first){
+   const block=el.matches('section');
+   const i=Number(block?el.dataset.group:el.dataset.g);
+   const key=i===-1?'pins':data.sections[i]?.k;
+   const item=block?null:g.row(i)?.[Number(el.dataset.j)];
+   if(key)snapshot.push({key,item,r})
+ }
+ return snapshot
+}
+function landNeighbours(g,snapshot,dest){
+ const first=new Map(),sections=new Map(draft.sections.map((s,i)=>[s.k,i]));
+ for(const {key,item,r} of snapshot){
+   const i=key==='pins'?-1:sections.get(key);if(i===undefined)continue;
+   const section=i<0?$('quick'):$('board').children[i];
+   if(!section)continue;
+   let el=section;
+   if(item){
+     const j=rowList(i).findIndex(x=>x.u===item.u&&x.n===item.n);
+     if(j<0)continue;
+     el=section.querySelector('[data-j="'+j+'"]')
+   }
+   if(el&&el!==dest)first.set(el,r)
+ }
+ shiftNeighbours(first,positions(),g.group)
+}
+function stopDrag(apply=false){
+ const g=gesture;if(!g)return;
+ gesture=null;cancelAnimationFrame(g.frame);
+ if(document.body.hasPointerCapture(g.pid))document.body.releasePointerCapture(g.pid);
+ if(!g.live)return;
+ blockClick=performance.now()+350;
+ const first=positions(),snapshot=recordNeighbours(g,first);
+ stopShift();undoPreview(g);pinColumns((draft||view).pins.length);
+ document.body.classList.remove('grabbing');
+ const dest=apply===true?commitMove(g,g.target):null;
+ if(dest)landNeighbours(g,snapshot,dest);
+ else shiftNeighbours(first,positions(),g.group);
+ const original=g.group?$('board').children[g.i]:document.querySelector('[data-g="'+g.i+'"][data-j="'+g.j+'"]');
+ finishLift(g,dest||original)
+}
+function startDrag(g){
+ if(!g.grab.isConnected){stopDrag();return}
+ g.live=true;
+ document.body.setPointerCapture(g.pid);
+ const data=draft||view;
+ g.row=i=>i===-1?data.pins:data.sections[i]?.rows;
+ g.lists=new Map([[-1,$('quick')]]);
+ for(const s of $('board').querySelectorAll('section[data-group]'))g.lists.set(Number(s.dataset.group),s.querySelector('.sites'));
+ stopShift();lift(g);document.body.classList.add('grabbing');
+ g.lastX=g.x0+scrollX;g.lastY=g.y0+scrollY;
+ showSlot(g,{i:g.i,j:g.j});g.frame=requestAnimationFrame(scrollEdge)
 }
 document.addEventListener('dragstart',e=>{if(e.target.closest('#quick [data-g],#board [data-g],#board h2'))e.preventDefault()});
 document.addEventListener('pointerdown',e=>{
@@ -1320,23 +1594,16 @@ document.addEventListener('pointerdown',e=>{
  const grab=handle?handle.closest('section'):e.target.closest('[data-j][data-g]');
  if(!grab)return;
  const i=Number(handle?grab.dataset.group:grab.dataset.g),j=Number(grab.dataset.j);
- gesture={pid:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,grab,group:!!handle,i,j,live:false};
+ gesture={pid:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,grab,group:!!handle,i,j,live:false}
 });
 document.addEventListener('pointermove',e=>{
  const g=gesture;if(!g||g.pid!==e.pointerId)return;
  g.x=e.clientX;g.y=e.clientY;
  if(!g.live){
-   if(Math.hypot(g.x-g.x0,g.y-g.y0)<7)return;
-   g.live=true;
-   if(!g.grab.isConnected){stopDrag();return}
-   g.grab.setPointerCapture(g.pid);
-   document.body.classList.add('grabbing');g.grab.classList.add('grabbed');
-   const data=draft||view;
-   const name=g.group?data.sections[g.i].name:(g.i<0?data.pins:data.sections[g.i].rows)[g.j].n;
-   g.ghost=document.createElement('div');g.ghost.className='drag-float';g.ghost.textContent=name;
-   document.body.append(g.ghost);g.frame=requestAnimationFrame(scrollEdge)
+   if(Math.hypot(g.x-g.x0,g.y-g.y0)<6)return;
+   startDrag(g);if(!gesture)return
  }
- e.preventDefault();previewDrag(g)
+ e.preventDefault();updateDrag(g)
 },{passive:false});
 document.addEventListener('pointerup',e=>{
  const g=gesture;if(!g||g.pid!==e.pointerId)return;
@@ -1347,10 +1614,16 @@ document.addEventListener('pointerup',e=>{
    }
    return
  }
- e.preventDefault();g.x=e.clientX;g.y=e.clientY;const target=dropTarget(g);stopDrag();drop(g,target)
+ e.preventDefault();g.x=e.clientX;g.y=e.clientY;updateDrag(g);stopDrag(true)
 });
 document.addEventListener('pointercancel',stopDrag);
 window.addEventListener('blur',stopDrag);
+window.addEventListener('resize',()=>{if(gesture?.live)stopDrag()});
+document.addEventListener('keydown',e=>{
+ if(!gesture?.live)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(e.key==='Escape')stopDrag()
+},true);
 document.addEventListener('click',e=>{
  if(e.detail>0&&performance.now()<blockClick&&e.target.closest('#home')){
    blockClick=0;e.stopImmediatePropagation();e.preventDefault()
