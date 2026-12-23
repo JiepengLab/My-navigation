@@ -1,541 +1,888 @@
-<!DOCTYPE html>
-<html lang="zh-cn">
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>求是导航</title>
+<meta name="description" content="面向浙大本科生、研究生和科研人员的非官方导航，提供教务、校园生活、科研与校外访问入口。">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23195442%22/%3E%3Cpath fill=%22white%22 d=%22M5 7l10 4v15L5 22zm12 4 10-4v15l-10 4z%22/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{--paper:#fbfbf7;--dark:#15191b;--muted:#565c63;--line:#ccced0;--accent:#124bf3;--face:#fff;--serif:"Noto Serif SC","Songti SC","Source Han Serif SC","STSong",serif;--sans:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+body{margin:0;background:var(--paper);color:var(--dark);font:15px/1.5 var(--sans);min-height:100vh}
+button,input,select,a{font:inherit;color:inherit}button,select,a{cursor:pointer}a{text-decoration:none}
+button,input,select{background:none;border:none;padding:0;min-width:0}
+[hidden]{display:none!important}button:hover,a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;z-index:2}
+svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.flex,nav,button,.brand,.tools,.tools a,form,#quick a,h2,footer,.line,.engine,.head,.clock,.sites a{display:flex;align-items:center}
+button,.tools a{gap:6px}
+.frame{width:min(1180px,92%);margin:auto}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:84px}
+.brand{gap:12px;font:750 25px/1 var(--sans);letter-spacing:.035em}
+.mark{width:36px;height:36px;display:none}
+nav{gap:12px}nav button{position:relative;font-size:15px;justify-content:center;height:38px;padding:0 15px}
+nav button[aria-pressed=true]{color:var(--accent);font-weight:650}
+.tools{justify-self:end;gap:22px;color:var(--muted);font-size:14px}
+.tools svg{width:16px}
+.line{margin:25px 0;gap:5%}
+.clock{gap:19px}
+time{font:500 56px/1 Arial,sans-serif;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+#date{white-space:nowrap;color:var(--muted);font-size:13px;line-height:1.7}
+form{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--face);padding:6px 7px 6px 20px;gap:16px;min-height:54px}
+form:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+form input{flex:1;outline:none!important}
+input::placeholder{color:var(--muted);opacity:.85}
+.engine{position:relative;border-right:1px solid var(--line);padding-right:15px}
+.engine select{appearance:none;padding:2px 21px 2px 0;font-size:14px}
+.engine svg{position:absolute;right:16px;pointer-events:none;width:14px}
+kbd{color:var(--muted);font:14px/21px monospace;text-align:center;border:1px solid var(--line);border-radius:5px;width:22px}
+.go{justify-content:center;padding:11px 18px;border-radius:6px;background:var(--accent);color:white}
+.go:hover{color:white;filter:brightness(1.14)}
+.head,footer{justify-content:space-between}
+.head{margin-bottom:12px}
+.head button{font-size:13px;color:var(--muted)}
+.head button:hover{color:var(--accent)}
+.head button svg{width:15px}
+h2{margin:0;font:650 17px/1.5 var(--sans);letter-spacing:.035em;gap:10px}
+#quick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#quick a{position:relative;justify-content:center;gap:10px;min-height:60px;font-weight:550;padding:0 8px;background:var(--face);border:1px solid var(--line)}
+#quick svg{width:20px;height:20px;color:var(--accent)}
+#quick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px 2.3%;margin:30px 0 26px}
+section h2{padding-bottom:10px}
+.num{font:13px/1 Consolas,monospace;color:var(--accent);letter-spacing:0}
+.sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sites a{min-height:44px;justify-content:center;text-align:center;font-size:14px;overflow-wrap:anywhere;padding:3px;background:var(--face)}
+.sites a,#quick a{transition:background-color .12s,color .12s,border-color .12s,box-shadow .12s,transform .12s}
+footer{border-top:1px solid var(--line);padding:18px 0 23px;color:var(--muted);font-size:12px}
+footer .flex{gap:20px}footer a{display:flex;gap:4px;align-items:center}footer svg{width:13px}
+#results{min-height:390px;padding:8px 0 30px}
+#matches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:15px}
+#matches a{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);padding:15px;background:var(--face);border-radius:6px;overflow-wrap:anywhere}
+#matches small{color:var(--muted);white-space:nowrap}#nothing,#status{color:var(--muted);font-size:14px}
+dialog{background:var(--paper);border:1px solid var(--line);border-radius:13px;color:inherit;width:min(490px,94%);padding:25px;box-shadow:0 18px 70px #17161229}
+dialog::backdrop{background:#17192366}
+dialog p{font-size:13px;color:var(--muted)}dialog label{display:block;margin:14px 0;font-size:14px}
+dialog select,dialog input{width:100%;background:var(--face);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-top:6px}
+dialog h2{font-size:19px}dialog .bottom{justify-content:space-between;margin-top:22px;font-size:14px}
+dialog .bottom .go{padding:10px 28px}#err{color:var(--accent)}
+.ornaments,.dial,.glyph,.smalltag,.head .aux,.poster,.indexline{display:none}
+#bar{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;color:#3a3b40;background:#f2f2f4;border-bottom:1px solid #d8d8df;font:13px var(--sans);position:relative;z-index:8}
+#bar b{font-weight:550;margin-right:12px}
+#bar button{border-radius:7px;border:1px solid transparent;min-height:32px;padding:0 14px;justify-content:center}
+#bar button[aria-pressed=true]{background:#fff;border-color:#dcdde2;box-shadow:0 2px 3px #1111;color:#17181a;font-weight:600}
+#bar button:hover{background:#fff;color:#202126}
+#bar i{width:10px;height:10px;display:inline-block;background:var(--dot);border-radius:50%}
+#bar svg{width:16px;height:16px}
+#overview{background:#eeeff2;min-height:calc(100vh - 50px);color:#1d1e22;padding:18px max(20px,3vw) 32px;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-content:start}
+.design{display:block;position:relative;min-width:0;width:100%;text-align:left}
+.design .caption{display:flex;align-items:center;gap:10px;padding:1px 0 10px;font-size:14px}
+.caption span{color:#5a6067;font-size:13px}.caption svg{margin-left:auto}
+.design .sample{width:100%;aspect-ratio:1360/870;display:block;overflow:hidden;position:relative;box-shadow:0 2px 9px #181a2310;outline:1px solid #191b2620;background:white;border-radius:6px}
+.design iframe{width:1360px;height:870px;position:absolute;left:0;top:0;pointer-events:none;transform-origin:top left;border:0}
+.design:hover .sample{outline:2px solid #70758b}.design:hover{color:#16181c}
+@media(max-width:890px){#overview{grid-template-columns:1fr;gap:25px}#bar b{display:none}}
+@media(max-width:650px){#bar{gap:3px;padding:6px 3px;min-height:44px}#bar button{padding:0 7px;font-size:12px;gap:4px;min-height:30px}#bar i{width:8px;height:8px}#bar svg{width:14px}#overview{padding:15px 12px}.caption span{font-size:12px}}
+@media(max-width:370px){#bar i,#bar svg{display:none}#bar button{padding:0 5px}}
 
-<head>
-	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>𝒞ℴ𝓁𝒹_𝒾𝓃𝓀&#39;s 轻首页</title>
-	<meta name="keywords" content="简洁导航,网站大全">
-	<meta name="description" content="𝒞ℴ𝓁𝒹_𝒾𝓃𝓀's轻首页是一个可自定义的简洁多领域网址导航，为广大用户提供高效率的上网导航服务。">
-	<!-- zui -->
-	<link rel="shortcut icon" type="image/x-icon" href="./favicon.png">
-	<link href="./css/zui.min.css" rel="stylesheet">
-	<link href="./css/style.css" rel="stylesheet">
-	<link href="./css/media.css" rel="stylesheet">
-	<link href="./css/font-awesome.min.css" rel="stylesheet">
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css">
+/* A */
+.a{--paper:#f8f8f4;--dark:#121725;--accent:#1645ec;--line:#b6bdc8;--muted:#4f576a}
+.a .frame{max-width:1190px}
+.a header{min-height:91px;border-bottom:2px solid var(--dark);grid-template-columns:1fr auto auto;gap:52px}
+.a .brand{font:900 29px/1 var(--sans);gap:10px}
+.a .markA{display:block;width:40px;height:40px}
+.a .smalltag{display:block;font:800 11px/1.05 Arial;letter-spacing:.02em;color:var(--accent);margin-left:1px}
+.a .tools a{color:var(--dark);font-weight:600}
+.a nav{gap:3px}.a nav button{font-weight:550;height:36px}
+.a nav button[aria-pressed=true]{background:var(--accent);color:white}
+.a .line{margin:23px 0 28px;gap:5%}
+.a time{font:750 72px/.98 Arial;color:var(--accent);letter-spacing:-.07em}
+.a #date{font-size:14px;color:var(--dark);font-weight:500;line-height:1.6}
+.a form{border:1.5px solid #222631;border-radius:0;padding:0 0 0 20px;min-height:53px}
+.a form .go{align-self:stretch;border-radius:0;width:65px;background:var(--dark)}
+.a form .go:hover{background:var(--accent)}
+.a #quick{gap:0;border:1px solid var(--accent);background:var(--accent)}
+.a #quick a{min-height:56px;background:var(--accent);border:none;color:white}
+.a #quick a:hover{background:#0b2b94}
+.a #quick a+a{border-left:1px solid #ffffff75}
+.a #quick svg{color:white}
+.a h2{font-size:18px;font-weight:700}
+.a #home>.head{margin-bottom:10px}.a #home>.head h2:before{content:"";background:var(--accent);width:10px;height:10px}
+.a #board{margin:29px 0;gap:26px 2.1%}
+.a section h2{padding-bottom:10px;line-height:1.2}
+.a .num{font:700 14px/1.4 Arial;color:var(--accent);letter-spacing:-.025em}
+.a .sites{background:var(--line);border:1px solid var(--line);border-top:2px solid var(--dark);gap:1px}
+.a .sites a{min-height:44px;font-size:14px;color:var(--dark)}
+.a .sites a:hover,.a .sites a:focus-visible{color:white;background:var(--accent)}
+.a footer{border-color:var(--dark)}
+/* B */
+.b{--paper:#f7f6ef;--accent:#195442;--dark:#183e30;--line:#c4cbbb;--muted:#526554;--face:#fffef9;background:radial-gradient(ellipse at 50% 0,#fffefa,transparent 74%),var(--paper)}
+.b .frame{max-width:1130px}
+.b header{display:flex;justify-content:space-between;min-height:69px;position:relative;border-bottom:1px solid #9ea997}
+.b nav{order:-1;gap:20px}
+.b nav button{padding:0 4px;color:var(--muted)}
+.b nav button[aria-pressed=true]{color:var(--dark)}
+.b nav button[aria-pressed=true]:after{content:"";height:2px;background:var(--accent);position:absolute;inset:auto 0 -16px}
+.b .brand{position:absolute;left:50%;transform:translateX(-50%);font:700 23px var(--serif);letter-spacing:.16em}
+.b .markB{display:block;width:31px;height:36px}
+.b .tools a{font-family:var(--serif);font-weight:600}
+.b .clock{display:none}
+.b .line{position:relative;isolation:isolate;min-height:141px;margin:0;justify-content:center;gap:0}
+.b .ornaments{display:block;width:100%;height:100%;pointer-events:none;position:absolute;z-index:-1;color:#496e53;top:0}
+.b form{max-width:57%;border-radius:100px;padding:6px 8px 6px 25px;min-height:54px;box-shadow:0 4px 16px #152f1909;border:1px solid #94a891}
+.b .go{border-radius:100px}.b form .go{padding:12px}
+.b h2{font:700 18px/1.4 var(--serif);letter-spacing:.1em}
+.b #quick{gap:12px}
+.b #quick a{min-height:66px;background:#e7eddf;border:1px solid #bbc9af;border-radius:11px;color:#173b2b;font-weight:500}
+.b #quick a:hover{background:var(--dark);color:#fff}
+.b #quick a:hover svg{color:#fff}
+.b #board{gap:26px 3%;margin:30px 0}
+.b .num{display:none}
+.b section h2{justify-content:center;gap:14px;padding-bottom:13px}
+.b section h2:before,.b section h2:after{content:'';height:1px;flex:1;background:var(--line)}
+.b .sites{gap:6px}
+.b .sites a{border-radius:7px;border:1px solid #c5ccbc;min-height:42px;color:#2b4439;box-shadow:0 1px 0 #2e41280b}
+.b .sites a:hover,.b .sites a:focus-visible{border-color:var(--accent);color:#fff;background:var(--accent)}
+/* C */
+.c{--paper:#101317;--face:#20252d;--accent:#bafb60;--dark:#f4f6fa;--line:#363d48;--muted:#a3adbb;color-scheme:dark}
+.c .frame{width:min(1260px,94%);display:grid;grid-template-columns:210px minmax(0,1fr);column-gap:38px;align-items:center}
+.c header,.c footer,.c #status{grid-column:1/-1}
+.c header{border-bottom:1px solid var(--line);min-height:82px}
+.c .markC{display:block;width:38px;height:35px}
+.c .brand{font-size:22px;gap:10px}
+.c nav{background:#1b1f26;border:1px solid #303844;padding:4px;gap:4px;border-radius:10px}
+.c nav button{font-size:14px;color:#acb5c2;padding:0 20px;height:32px}
+.c nav button[aria-pressed=true]{color:#141809;background:var(--accent);border-radius:6px}
+.c .line,.c main,.c #home{display:contents}
+.c .clock{grid-row:2;grid-column:1;justify-content:flex-start;gap:12px;min-height:126px}
+.c .dial{display:block;width:68px;height:68px;order:-1}
+.c time{font:550 36px/1 "Segoe UI",sans-serif;letter-spacing:-.04em}
+.c #date{font-size:12px;display:flex;margin-top:4px;gap:6px}.c #date br{display:none}
+.c form{grid-row:2;grid-column:2;background:#181d23;border-color:#39434e;padding:6px 7px 6px 18px;min-height:52px;border-radius:11px}
+.c .go{color:#101604}
+.c #home>.head{grid-row:3;grid-column:1;margin:0;align-self:start;padding:0 3px}
+.c .head button{font-size:12px}
+.c #quick{grid-row:3;grid-column:1;display:flex;flex-direction:column;gap:10px;align-self:start;margin-top:40px;counter-reset:hot}
+.c #quick a{justify-content:flex-start;background:#1c2229;border-color:#353e48;min-height:62px;border-radius:10px;gap:13px;padding:0 15px;font-size:14px;font-weight:500}
+.c #quick a:after{counter-increment:hot;content:'0'counter(hot);margin-left:auto;font:11px Consolas,monospace;color:#92a2b0}
+.c #board{grid-row:3;grid-column:2;align-self:start;gap:33px 2.2%;margin:0}
+.c h2{font-size:16px;letter-spacing:.05em}
+.c section h2{padding-bottom:15px}.c .num{display:none}
+.c section h2 .glyph{display:block;width:18px;height:18px;stroke:var(--accent)}
+.c .sites{gap:7px}.c .sites a{border:1px solid #3c4551;border-radius:8px;min-height:55px;font-size:14px;color:#e3e9f1}
+.c #quick a:hover,.c .sites a:hover,.c .sites a:focus-visible{background:#293622;border-color:var(--accent);color:var(--accent)}
+.c footer{margin-top:37px}
+.c #results{grid-column:1/-1}
+.c #status{grid-row:4}
+.c option{background:var(--face)}
+/* D */
+.d{--paper:#fcf8ef;--dark:#24211f;--accent:#a13236;--line:#423832;--muted:#554c45}
+.d .frame{max-width:1170px}
+.d header{grid-template-columns:1fr auto auto;gap:34px;min-height:88px}
+.d .brand{font:900 28px/1 var(--sans);letter-spacing:-.04em;gap:10px}
+.d .markD{display:block;width:44px;height:44px}
+.d nav{gap:6px}.d nav button{border-radius:30px;font-weight:600;font-size:14px}
+.d nav button[aria-pressed=true]{background:#282420;color:white}
+.d .tools{color:var(--dark);font-weight:600}
+.d .line{background:#ffda62;border:1.5px solid var(--dark);box-shadow:3px 3px 0 #27231d;border-radius:17px;gap:3%;position:relative;margin:3px 0 25px;padding:18px 24px;isolation:isolate;overflow:hidden}
+.d .clock{gap:15px}
+.d .poster{display:block;height:124px;width:220px;position:absolute;left:22%;top:-12px;z-index:-1;transform:rotate(-9deg)}
+.d time{font:900 49px/1 Arial;letter-spacing:-.065em}
+.d #date{font-size:13px;font-weight:650;color:var(--dark)}
+.d form{margin-left:auto;max-width:62%;border:1.5px solid var(--dark);border-radius:100px;min-height:52px;background:#fffefb}
+.d form .go{border-radius:100px;padding:11px;background:var(--dark)}
+.d h2{font-weight:750;font-size:17px}
+.d #home>.head{margin:0 1px 10px}
+.d #quick{gap:14px}
+.d #quick a{border-radius:12px;border:1.3px solid var(--dark);box-shadow:2px 2px 0 #27231d;min-height:55px;font-weight:650}
+.d #quick svg{color:#29231c}
+.d #quick a:hover{transform:translateY(-2px);box-shadow:2px 4px 0 #27231d;background:#ffec99;color:var(--dark)}
+.d #board{gap:22px;margin:27px 0}
+.d section{background:var(--color);padding:12px 13px 14px;border-radius:16px;border:1.5px solid #231e18;box-shadow:2px 2px 0 #27231d}
+.d section:nth-child(1){--color:#ffbf9a}.d section:nth-child(2){--color:#b7e1cc}.d section:nth-child(3){--color:#c9c1f9}
+.d section:nth-child(4){--color:#b5d9fb}.d section:nth-child(5){--color:#f7bdcf}.d section:nth-child(6){--color:#ffe28b}
+.d section h2{padding:0 3px 11px;gap:9px}
+.d .num{order:2;margin-left:auto;font:italic 750 17px Georgia;color:var(--dark)}
+.d .glyph{display:block;stroke-width:2;width:21px;height:21px}
+.d .sites{gap:6px}
+.d .sites a{border-radius:7px;min-height:41px;font-size:14px;background:#fffcf6;border:1px solid #56493e;color:#25211d}
+.d .sites a:hover,.d .sites a:focus-visible{color:white;background:var(--dark)}
+.d footer{border:none;padding-top:0}
+
+@media(min-width:1101px){
+.c .clock{display:grid;grid-template-columns:auto auto;column-gap:14px;row-gap:0;align-content:center}
+.c .dial{grid-column:1;grid-row:1/3}.c time{grid-column:2;grid-row:1}.c #date{grid-column:2;grid-row:2}
+.c .sites a{font-size:13px}
+}
+@media(max-width:1200px){
+.frame{width:94%}.sites a,.a .sites a,.d .sites a{font-size:13px}
+.c .frame{grid-template-columns:176px minmax(0,1fr);column-gap:25px}
+.c .dial{width:54px;height:54px}.c time{font-size:32px}
+.c #quick a{padding:0 11px;gap:8px}.c #quick a:after{display:none}
+}
+@media(max-width:1100px){
+.c .frame{display:block;width:92%}.c .line,.c main,.c #home{display:flex}.c main,.c #home{display:block}
+.c .dial{display:none}.c .clock{min-height:0}
+.c #quick{display:grid;margin:12px 0 25px}.c #quick a{justify-content:center}.c .sites a{min-height:44px}
+.c #board{gap:24px 2%}.c footer{margin-top:25px}.c .line{margin:25px 0}
+.a header{gap:24px}.a .brand{font-size:23px}.a .smalltag{display:none}
+.d .poster{left:25%}.d header{gap:20px}.d #board{gap:16px}.d section{padding:11px}
+}
+@media(max-width:940px){
+#quick,.c #quick{grid-template-columns:repeat(3,minmax(0,1fr))}
+#board,.c #board{grid-template-columns:repeat(2,minmax(0,1fr))}
+#matches{grid-template-columns:repeat(2,minmax(0,1fr))}
+.a #quick a:nth-child(n+4){border-top:1px solid #ffffff75}.a #quick a:nth-child(4){border-left:none}
+.a time{font-size:54px}.a .line{gap:30px}
+.b .brand{font-size:19px}.b nav{gap:6px}.b nav button{font-size:14px}
+.b .ornaments{height:80%;top:10%}.b form{max-width:62%}
+.d .poster{display:none}.d time{font-size:42px}.d .line{padding:14px}
+.d .brand{font-size:24px}.d nav button{padding:0 10px}
+}
+@media(max-width:740px){
+.frame,.c .frame{width:91%}
+header,.a header,.b header,.c header,.d header{display:grid;grid-template-columns:1fr auto;grid-template-rows:66px 46px;gap:0;min-height:auto}
+.brand,.a .brand,.b .brand,.c .brand,.d .brand{position:static;transform:none;font-size:21px;gap:8px;letter-spacing:.03em}
+.brand .mark{width:29px;height:30px}
+nav,.a nav,.b nav,.c nav,.d nav{grid-row:2;grid-column:1/3;justify-content:space-between;gap:0;width:100%}
+nav button,.a nav button,.b nav button,.c nav button,.d nav button{justify-content:center;width:33.333%;font-size:14px;padding:0;height:35px}
+.tools,.b .tools a{font-size:13px;gap:5px}
+.a header{border:0}.a nav{border:1px solid var(--dark)}.a nav button+button{border-left:1px solid var(--dark)}
+.b nav button[aria-pressed=true]:after{bottom:-6px}.b nav{order:2}.b .brand{grid-column:1;grid-row:1}
+.c header{border:none}.c nav button{height:32px}.c nav{padding:3px}
+.d nav{border:1px solid #26251c;border-radius:50px;padding:3px}.d nav button{height:32px}
+.clock,.c .clock,kbd,.b .ornaments{display:none}
+.line,.a .line,.b .line,.c .line,.d .line{min-height:0;margin:20px 0;gap:0}
+.d .line{padding:0;box-shadow:none;border:none;background:none;overflow:visible}
+form,.b form,.c form,.d form{max-width:100%;padding:5px 6px 5px 12px;gap:9px;min-height:46px;font-size:14px}
+.b form .go,.d form .go,.go{padding:9px 11px}.a form{padding-left:12px;min-height:46px}.a form .go{width:44px}
+.engine{padding-right:9px}.engine select{padding-right:16px;font-size:13px}.engine svg{right:9px}
+.head,.a #home>.head{margin-bottom:10px}
+h2,.b h2,.a h2,.d h2{font-size:16px}
+#quick,.c #quick,.b #quick,.d #quick{gap:7px}
+.a #quick{gap:0}
+#quick a,.a #quick a,.b #quick a,.c #quick a,.d #quick a{flex-direction:column;gap:5px;min-height:70px;font-size:13px;padding:0 3px}
+#quick svg{width:18px;height:18px}
+#board,.a #board,.b #board,.c #board,.d #board{grid-template-columns:1fr;gap:23px;margin:25px 0}
+.c #board{margin-top:0}.d #board{gap:17px}.c section h2{padding-bottom:10px}
+.sites a,.b .sites a,.a .sites a,.d .sites a,.c .sites a{font-size:14px;min-height:46px}
+#matches{grid-template-columns:1fr}footer .flex{gap:10px}footer{font-size:11px}footer .optional{display:none}
+}
+@media(max-width:380px){.sites a,.b .sites a,.a .sites a,.d .sites a,.c .sites a{font-size:12px}.frame,.c .frame{width:94%}.d section{padding:9px}.tools,.b .tools a{font-size:12px}footer .flex{gap:7px}}
+
+body[data-mode="ug"] footer a[href^="https://zjutools"]{display:none}
+#board [data-section="learn"] .sites{grid-template-columns:1fr}
+#board [data-section="learn"] .sites a{justify-content:space-between;padding:4px 16px;font-weight:550}
+#board [data-section="learn"] .sites a:after{content:"↗";font:18px/1 "Segoe UI Symbol",sans-serif}
+@media(max-width:480px){footer .flex{gap:9px}footer{font-size:10px}footer a{gap:1px}footer svg{display:none}}
+@media(max-width:365px){footer{flex-wrap:wrap;gap:6px}}
+
+/* ZJUers-inspired layout */
+.e{--face:#fff;--paper:#f1f1f1;--dark:#333c46;--muted:#626972;--accent:#216cc7;--line:#ddd;font:14px/1.5 Arial,"Microsoft YaHei",sans-serif}
+.e .frame{width:min(1136px,92%)}
+.e header{min-height:60px;position:relative;grid-template-columns:1fr auto auto;gap:35px;isolation:isolate}
+.e header:before{content:"";position:absolute;background:white;inset:0 -4vw;border-bottom:1px solid #e4e4e4;z-index:-1}
+.e{background:linear-gradient(white 59px,#e4e4e4 59px 60px,#f1f1f1 60px)}
+.e header:before{display:none}
+.e .brand{font:400 26px/1.2 Arial,"Microsoft YaHei",sans-serif;letter-spacing:0;gap:9px;color:#414852}
+.e .markE{display:block;width:37px;height:37px}
+.e nav{gap:18px}.e nav button{color:#626972;font-size:14px;padding:0 3px}
+.e nav button[aria-pressed=true]{font-weight:500;color:#185eae}
+.e nav button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -11px;height:2px;background:#417fbe}
+.e .clock,.e kbd,.e section h2 .num,.e .head h2,.e #quick svg{display:none}
+.e .line{margin:clamp(38px,8.8vh,81px) 0 6px;justify-content:center}
+.e form{flex:0 1 650px;border:1px solid #ddd;min-height:50px;border-radius:10px;gap:14px;padding:0 0 0 16px}
+.e form .go{background:transparent;color:#2878cf;border-radius:0 10px 10px 0;border-left:1px solid #ddd;align-self:stretch;padding:0 26px}
+.e form .go:hover{color:white;background:#458bdb}
+.e form .go svg{display:none}.e form .go:after{content:'GO';font:bold 16px Arial}
+.e #home{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0}
+.e #quick{order:1;display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:4px}
+.e #quick a,.e #home>.head button{font:400 13px/1.4 "Microsoft YaHei",sans-serif;min-height:27px;padding:3px 9px;border:none;background:transparent;color:#556575}
+.e #quick a:hover,.e #home>.head button:hover{color:#155fb6;text-decoration:underline}
+.e #home>.head{order:2;margin:0 0 0 8px}
+.e #home>.head button{color:#2361a9}
+.e #board{order:3;flex-basis:100%;gap:25px 28px;margin:27px 0}
+.e section h2{font:400 16px/1.5 "Microsoft YaHei",sans-serif;color:#5f6771;letter-spacing:0;padding:0 0 6px 6px}
+.e .sites{gap:5px}
+.e .sites a{font:400 14px/1.4 Arial,"Microsoft YaHei",sans-serif;color:#535d6c;border-radius:2px;min-height:45px}
+.e .sites a:hover,.e .sites a:focus-visible{background:#3888dc;color:white}
+.e footer{border-top-color:#d1d1d1}
+#bar{background:#f4f5f7;min-height:75px;padding:10px 3.3%;justify-content:space-between;box-shadow:none;border:none}
+#bar b{font-size:21px;font-weight:650;letter-spacing:.02em;color:#21232a}
+#bar .explain{color:#616573;font-size:13px;display:inline}
+#bar #back{display:flex;padding:8px 16px;border:1px solid #d5d8df;background:#fff}
+#bar #back svg{display:block}
+#overview{background:#f4f5f7;min-height:calc(100vh - 75px);gap:30px 1.8vw;align-content:start;padding:10px 3.3% 32px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.design .caption{margin-left:2px}.caption span{font-size:12px}
+.design.isCurrent .sample{outline:2px solid #2e65e4}
+.design.isCurrent b:after{content:"当前";margin-left:10px;font-size:11px;color:#204dbe;font-weight:500;padding:3px 5px;background:#e1e9ff;border-radius:5px}
+.sourceLink{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:13px;padding:28px 9%;color:#464b55;align-self:end;aspect-ratio:1360/870;width:100%;background:#e8ebef;border-radius:6px;border:1px solid #d4d9e0}
+.sourceLink strong{color:#252a35;font-size:22px}.sourceLink span{font-size:14px}.sourceLink a{background:white;display:flex;gap:7px;align-items:center;border:1px solid #c9cdd4;font-size:14px;border-radius:6px;padding:9px 13px;color:#214e9d}
+.sourceLink a:hover{border-color:#214e9d}
+body.showroom{background:#f4f5f7}
+.d .tools,.a .tools,.c .tools,.b .tools,.e .tools{gap:17px}
+.b .tools button{font:600 14px var(--serif)}
+.c .tools button:hover{color:var(--accent)}
+@media(max-width:1220px){
+#overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}
+.e #board{gap:23px 20px}
+}
+@media(max-width:980px){
+.b nav{gap:7px}.b nav button{font-size:14px;padding:0 1px}
+.d header,.a header{gap:13px}.a nav button,.c nav button{padding:0 11px}
+.c .brand{font-size:20px}.e header{gap:18px}
+.e #board{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:740px){
+header,.a header,.b header,.c header,.d header,.e header{grid-template-columns:1fr auto;gap:0}
+.e header{grid-template-rows:58px 42px}
+.e .brand{font-size:20px}.e .markE{width:29px;height:29px}
+.e nav{gap:0;border-bottom:1px solid #d2d2d2}
+.e nav button[aria-pressed=true]:after{bottom:-1px}
+.e .line{margin:19px 0 9px}.e form{min-height:46px;gap:8px;padding-left:11px}.e form .go{padding:0 13px}
+.e #board{grid-template-columns:1fr;margin-top:20px}.e #quick{display:grid;width:100%;gap:4px}.e #quick a{background:#fafafa;border:1px solid #ddd;min-height:38px}.e #home>.head{margin:4px 0 0 auto}
+.d .tools,.a .tools,.c .tools,.b .tools,.e .tools{gap:13px;font-size:13px}.b .tools button{font-size:13px}
+#overview{grid-template-columns:1fr;padding:10px 14px 30px;gap:23px}
+#bar{min-height:63px;gap:0}#bar b{display:block;font-size:18px}
+#bar .explain{display:none}#bar #back{min-height:32px;padding:5px 10px}
+.sourceLink{aspect-ratio:auto;padding:23px;gap:10px}.sourceLink strong{font-size:18px}
+}
+@media(max-width:405px){
+.tools a svg{display:none}.tools button,.tools a{gap:4px}.tools button svg{width:14px}
+.e .sites a{font-size:13px}
+}
+
+#board [data-section="findpapers"] .sites{grid-template-columns:repeat(2,minmax(0,1fr))}
+#board [data-section="findpapers"] a{justify-content:space-between;padding:4px 16px}
+#board [data-section="findpapers"] a:after{content:"↗";font:18px/1 "Segoe UI Symbol",sans-serif;color:inherit}
+@media(min-width:941px){#board [data-section="findpapers"]{grid-column:span 2}}
+@media(min-width:741px) and (max-width:940px){#board [data-section="learn"]{grid-column:1/-1}#board [data-section="learn"] .sites{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:941px) and (max-width:980px){.e #board{grid-template-columns:repeat(3,minmax(0,1fr))}.e .sites a{font-size:13px}}
+
+.route-options label{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:13px;cursor:pointer;background:var(--face)}
+.route-options label:has(:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.route-options input{appearance:auto;width:16px;height:16px;flex:none;accent-color:var(--accent);padding:0;margin:3px 0 0}
+.route-options small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.vpn-links{display:flex;flex-wrap:wrap;gap:16px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--accent)}
+.b .tools button{font-size:14px}#routeButton svg{width:14px}#routeButton{gap:3px}
+@media(max-width:740px){.tools #routeButton{font-size:13px}}
+@media(max-width:390px){#routeButton svg{display:none}}
+
+#journey{display:grid;min-height:94vh;place-items:center;padding:20px}
+.route-card{width:min(580px,100%);min-width:0;background:var(--face);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 56px #1420350b;padding:clamp(20px,5vw,38px)}
+#goHome,#openPortal,.go-feedback button{color:var(--accent);font-size:14px}
+.route-card h1{margin:28px 0 3px;font-size:30px;letter-spacing:.01em}
+#targetUrl{color:var(--muted);font:14px/1.6 Consolas,monospace;overflow-wrap:anywhere}
+.go-feedback{margin:25px 0 20px;border-top:1px solid var(--line);padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#reason{line-height:1.7;font-size:14px}
+#goActions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#goActions a{display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;font-size:14px;min-height:45px;padding:6px}
+#goActions a:hover{border-color:var(--accent)}
+#goActions a.chosen{background:var(--accent);color:#fff;border-color:var(--accent)}
+.c #goActions a.chosen{color:#111}
+#moreHelp{font-size:13px;color:var(--muted);line-height:1.9;margin:22px 0 0}
+#moreHelp summary{cursor:pointer}
+#moreHelp code{color:var(--dark);user-select:all;overflow-wrap:anywhere}
+@media(max-width:530px){#goActions{grid-template-columns:1fr}.go-feedback{flex-direction:column;align-items:start}#journey{padding:15px}}
+.personal{grid-column:1/-1;--color:#c7e5c5}.personal .sites{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}.personal .sites a{overflow-wrap:anywhere}.c #status{grid-column:1/-1}.d .personal{background:#d4e6fa}</style>
 </head>
-
-<body>
-	<div class="customize-mode-tips">
-		<h4>自定义模式</h4>
-		<a href="javascript:;" class="customize">退出</a>
-	</div>
-	<header>
-
-		<div class="main">
-			<h1 class="logo">
-				<a href="./index.html">
-					<img src="./images/logo.png">
-					<span>𝒞ℴ𝓁𝒹_𝒾𝓃𝓀's 轻首页</span>
-				</a>
-			</h1>
-			<div class="head-btn">
-				<a href="javascript:;" class="sethome" data-toggle="tooltip" data-placement="bottom" title="设为首页"
-					onclick="setHome(this,window.location);"><i class="fa fa-home"></i></a>
-				<a href="javascript:;" class="customize" data-toggle="tooltip" data-placement="bottom" title="自定义模式"><i
-						class="fa fa-cog"></i></a>
-				<a href="https://nav-webvpn.jiepeng.tech" target="_blank" data-toggle="tooltip" data-placement="bottom"
-					title="校外版本"><i class="fa fa-book"></i></a>
-				<a href="https://zjuers.com/" target="_blank" data-toggle="tooltip" data-placement="bottom"
-					title="前往zjuers.com"><i class="fa fa-umbrella"></i></a>
-				<a href="https://zjuers.jiepeng.tech/" target="_blank" data-toggle="tooltip" data-placement="bottom"
-					title="前往ZJUers 轻首页-自定义版"><i class="fa fa-superpowers"></i></a>
-			</div>
-		</div>
-
-	</header>
-	<div id="content" data-customize="true" data-CustomTheme="true" class="default-bg">
-		<!--内容-->
-		<div class="main">
-			<div class="container mainContent">
-
-				<section class="sousuo">
-					<div class="container">
-						<div class="row">
-							<div class="col-md-12">
-								<form class="sousuo-form" name="f" action="https://cn.bing.com/search" method="get"
-									target="_blank">
-									<div id="Select">
-										<div class="Select-box hidden-xs">
-											<ul>
-												<li class="this_s">必 应</li>
-												<li class="baidu_s">百 度</li>
-												<li class="google_s">谷 歌</li>
-												<li class="bing_s">必 应</li>
-											</ul>
-										</div>
-										<input type="text" name="q" id="input" maxlength="100" autocomplete="off"
-											autofocus="autofocus" placeholder="可通过右上角齿轮进行自定义操作~">
-										<div class="qingkong" id="qingkong" title="清空">x</div>
-									</div>
-									<button id="so-btn"><i class="icon icon-search visible-xs"></i><span
-											class="hidden-xs">搜 索</span></button>
-								</form>
-							</div>
-						</div>
-					</div>
-				</section>
-				<!--搜索栏-->
-
-				<section class="linkList-item">
-					<div class="container-fluid">
-						<div class="col-md-4 col-sm-6 i-link-box">
-							<div class="row">
-								<div class="col-xs-10">
-									<strong class="link-list-tit" id="1">浙大 · 教学</strong><input class="edit-category">
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="2" href="https://courses.zju.edu.cn/"
-										target="_blank">学在浙大</a><span class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="3" href="http://jwbinfosys.zju.edu.cn/"
-										target="_blank">教务网</a><span class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="4" href="https://chalaoshi.de"
-										target="_blank">查老师</a><span class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="5"
-										href="http://zdbk.zju.edu.cn/jwglxt/xtgl/login_slogin.html"
-										target="_blank">教学管理</a><span class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="6" href="https://classroom.zju.edu.cn/"
-										target="_blank">智云课堂</a><span class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="7"
-										href="https://pintia.cn/problem-sets/dashboard" target="_blank">PTA</a><span
-										class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="8"
-										href="http://www.youth.zju.edu.cn/sztz/" target="_blank">素拓网</a><span
-										class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="9"
-										href="http://jxzygl.zju.edu.cn/default.html" target="_blank">借教室</a><span
-										class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="10"
-										href="http://appservice.zju.edu.cn/zdjw/grkb" target="_blank">我的课表</a><span
-										class="bianji">编辑</span></div>
-
-							</div>
-						</div>
-
-						<div class="col-md-4 col-sm-6 i-link-box">
-							<div class="row">
-								<div class="col-xs-10">
-									<strong class="link-list-tit" id="11">浙大 · 信息化服务</strong><input
-										class="edit-category">
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="12" href="https://git.zju.edu.cn/"
-										target="_blank">ZJU
-										Git</a><span class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="13" href="https://zjuem.zju.edu.cn/"
-										target="_blank">浙大邮箱</a><span class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="14" href="http://eta.zju.edu.cn/"
-										target="_blank">ETA</a><span class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="15" href="https://webvpn.zju.edu.cn/"
-										target="_blank">Webvpn</a><span class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="16"
-										href="http://kyjs.zju.edu.cn/kyjs#/preview" target="_blank">竞赛管理</a><span
-										class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="17" href="https://myvpn.zju.edu.cn/"
-										target="_blank">网费管理</a><span class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="18" href="http://ckcsys.zju.edu.cn/"
-										target="_blank">竺院荣誉系统</a><span class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="19"
-										href="http://booking.lib.zju.edu.cn/" target="_blank">图书馆预约</a><span
-										class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="20" href="https://opac.zju.edu.cn/"
-										target="_blank">图书馆借书</a><span class="bianji">编辑</span></div>
-
-							</div>
-						</div>
-
-						<div class="col-md-4 col-sm-6 i-link-box">
-							<div class="row">
-								<div class="col-xs-10">
-									<strong class="link-list-tit" id="21">浙大 · 其它</strong><input class="edit-category">
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="22" href="https://www.cc98.org/"
-										target="_blank">CC98</a><span class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="23"
-										href="https://person.zju.edu.cn/index/" target="_blank">教师个人主页</a><span
-										class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="24"
-										href="https://mo.zju.edu.cn/my_courses" target="_blank">Mo平台</a><span
-										class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="25" href="http://cspo.zju.edu.cn/"
-										target="_blank">计院办公网</a><span class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="26"
-										href="http://lantian.zju.edu.cn/ltoffice/" target="_blank">蓝田办公网</a><span
-										class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="27" href="https://bksy.zju.edu.cn/"
-										target="_blank">本科生院办公网</a><span class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="28"
-										href="http://office.ckc.zju.edu.cn/" target="_blank">竺院办公网</a><span
-										class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="29" href="https://zjuers.com/welcome/"
-										target="_blank">浙大百科全书</a><span class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="30"
-										href="https://zjuers.com/banner/%E6%B5%99%E6%B1%9F%E5%A4%A7%E5%AD%A62023-2024%E5%AD%A6%E5%B9%B4%E6%A0%A1%E5%8E%86.pdf"
-										target="_blank">浙大校历</a><span class="bianji">编辑</span></div>
-
-							</div>
-						</div>
-
-						<div class="col-md-4 col-sm-6 i-link-box">
-							<div class="row">
-								<div class="col-xs-10">
-									<strong class="link-list-tit" id="31">笔记 · 教程</strong><input class="edit-category">
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="32"
-										href="https://jiepenglab.github.io/notebook/"
-										target="_blank">JiepengLab</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="33"
-										href="https://isshikihugh.github.io/zju-cs-asio/"
-										target="_blank">CS-ALL</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="34" href="https://www.runoob.com/"
-										target="_blank">菜鸟教程</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="35" href="https://www.hello-algo.com/"
-										target="_blank">Hello算法</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="36" href="http://zh.d2l.ai/"
-										target="_blank">动手学深度学习</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="37"
-										href="https://qsctech.github.io/zju-icicles/"
-										target="_blank">ZJU-icicles</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="38" href="https://xuan-insr.github.io/"
-										target="_blank">咸鱼暄</a><span class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="39" href="https://note.isshikih.top/"
-										target="_blank">Isshiki修</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="40"
-										href="https://ckc-agc.bowling233.top/" target="_blank">竺院辅学站点</a><span
-										class="bianji">编辑</span></div>
-
-							</div>
-						</div>
-
-						<div class="col-md-4 col-sm-6 i-link-box">
-							<div class="row">
-								<div class="col-xs-10">
-									<strong class="link-list-tit" id="41">资源 · 索引</strong><input class="edit-category">
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="42" href="https://stackoverflow.com/"
-										target="_blank">Stackoverflow</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="43" href="https://csdiy.wiki/"
-										target="_blank">CSDIY</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="44" href="https://arxiv.org/"
-										target="_blank">Arxiv</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="45" href="https://scholar.google.com/"
-										target="_blank">谷歌学术</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="46"
-										href="https://www.1point3acres.com/" target="_blank">一亩三分地</a><span
-										class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="47"
-										href="https://zju.summon.serialssolutions.com/#!/"
-										target="_blank">求是学术搜索</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="48" href="https://www.cnki.net/"
-										target="_blank">中国知网</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="49" href="https://www.icourse163.org/"
-										target="_blank">MOOC</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="50" href="https://github.com"
-										target="_blank">Github</a><span class="bianji">编辑</span>
-								</div>
-
-							</div>
-						</div>
-
-						<div class="col-md-4 col-sm-6 i-link-box">
-							<div class="row">
-								<div class="col-xs-10">
-									<strong class="link-list-tit" id="51">工具 · 在线</strong><input class="edit-category">
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="52"
-										href="https://www.tablesgenerator.com/" target="_blank">Latex表格</a><span
-										class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="53"
-										href="https://www.wolframalpha.com/" target="_blank">Wolfram</a><span
-										class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="54" href="https://www.geogebra.org/"
-										target="_blank">Geogebra</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="55"
-										href="https://simpletex.cn/ai/latex_ocr" target="_blank">Latex公式识别</a><span
-										class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="56"
-										href="https://blog.csdn.net/oYinHeZhiGuang/article/details/119943358"
-										target="_blank">Md
-										数学符号</a><span class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="57" href="https://annas-archive.org/"
-										target="_blank">Anna's
-										archive</a><span class="bianji">编辑</span></div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="58" href="https://chat.openai.com/"
-										target="_blank">GPT</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="59" href="https://www.notion.so/"
-										target="_blank">Notion</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="60"
-										href="https://www.ilovepdf.com/zh-cn" target="_blank">PDF工具箱</a><span
-										class="bianji">编辑</span>
-								</div>
-
-							</div>
-						</div>
-
-						<div class="col-md-4 col-sm-6 i-link-box">
-							<div class="row">
-								<div class="col-xs-10">
-									<strong class="link-list-tit" id="61">生活 · 娱乐</strong><input class="edit-category">
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="62" href="https://www.bilibili.com/"
-										target="_blank">Bilibili</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="63" href="https://www.zhihu.com/"
-										target="_blank">知乎</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="64" href="https://www.taobao.com/"
-										target="_blank">淘宝网</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="65" href="https://www.seaart.ai/home"
-										target="_blank">海艺</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="66" href=""
-										target="_blank">自定义</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="67" href=""
-										target="_blank">自定义</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="68" href=""
-										target="_blank">自定义</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="69" href=""
-										target="_blank">自定义</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="70" href=""
-										target="_blank">自定义</a><span class="bianji">编辑</span>
-								</div>
-
-							</div>
-						</div>
-
-						<div class="col-md-4 col-sm-6 i-link-box">
-							<div class="row">
-								<div class="col-xs-10">
-									<strong class="link-list-tit" id="71">其他</strong><input class="edit-category">
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="72"
-										href="https://survivesjtu.gitbook.io/survivesjtumanual/"
-										target="_blank">上交生存手册</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="73"
-										href="https://nav-webvpn.jiepeng.tech" target="_blank">校外版本</a><span
-										class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="74" href="https://www.yankong.org/"
-										target="_blank">研控</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="75" href="https://www.coze.com"
-										target="_blank">免费GPT4</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="76" href="https://yuque.zju.edu.cn/"
-										target="_blank">浙大语雀</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="77" href=""
-										target="_blank">自定义</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="78" href=""
-										target="_blank">自定义</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="79" href=""
-										target="_blank">自定义</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="80" href=""
-										target="_blank">自定义</a><span class="bianji">编辑</span>
-								</div>
-
-							</div>
-						</div>
-
-						<div class="col-md-4 col-sm-6 i-link-box">
-							<div class="row">
-								<div class="col-xs-10">
-									<strong class="link-list-tit" id="81">自定义</strong><input class="edit-category">
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="82" href=""
-										target="_blank">自定义</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="83" href=""
-										target="_blank">自定义</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="84" href=""
-										target="_blank">自定义</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="85" href=""
-										target="_blank">自定义</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="86" href=""
-										target="_blank">自定义</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="87" href=""
-										target="_blank">自定义</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="88" href=""
-										target="_blank">自定义</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="89" href=""
-										target="_blank">自定义</a><span class="bianji">编辑</span>
-								</div>
-
-								<div class="col-xs-4"><a class="link-list-a" id="90" href=""
-										target="_blank">自定义</a><span class="bianji">编辑</span>
-								</div>
-
-							</div>
-						</div>
-
-					</div>
-				</section>
-			</div>
-			<!-- 对话框HTML -->
-			<div class="modal fade" id="myModal">
-				<div class="modal-dialog">
-					<div class="modal-content">
-						<div class="modal-header">
-							<button type="button" class="close" data-dismiss="modal"><span
-									aria-hidden="true">×</span><span class="sr-only">关闭</span></button>
-							<h4 class="modal-title">自定义链接</h4>
-						</div>
-						<div class="modal-body">
-							<div class="input-control has-icon-left">
-								<input id="inputAccountExample1" type="text" class="form-control" placeholder="网址名称">
-								<label for="inputAccountExample1" class="input-control-icon-left"><i
-										class="icon icon-header"></i></label>
-							</div>
-							<div class="input-control has-icon-left" style="margin-top: 15px">
-								<input id="inputAccountExample2" type="text" class="form-control"
-									placeholder="请输入网址，注意网址前面要加上http://">
-								<label for="inputAccountExample1" class="input-control-icon-left"><i
-										class="icon icon-link"></i></label>
-							</div>
-							<div class="modal-text">
-								<p class="text-red">网址书写格式：https://xxx.com，网址前面一定要加上“ https:// ”前缀。
-									(或"http://")</p>
-								<p>tips：自定义链接的数据是储存在浏览器本地缓存上，清空浏览数据（Cookie及其他网站数据）后会导致自定义的数据丢失，所以清理浏览数据的时候切勿选中（Cookie及其他网站数据）选项。
-								</p>
-							</div>
-						</div>
-						<div class="modal-footer">
-							<button type="button" class="btn btn-default" data-dismiss="modal">关闭</button>
-							<button type="button" class="btn btn-primary" data-dismiss="modal">保存</button>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<!--内容区域-->
-	</div>
-	<div id="get-top" title="回到顶部"><i class="icon icon-arrow-up"></i></div>
-	<script src="https://s11.cnzz.com/z_stat.php?id=1261855216&web_id=1261855216" language="JavaScript"></script>
-	<!-- jQuery (ZUI中的Javascript组件依赖于jQuery) -->
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/zui/1.8.1/lib/jquery/jquery.js"></script>
-	<!-- ZUI Javascript组件 -->
-	<script src="./dist/js/zui.js"></script>
-	<script src="./layer/layer.js"></script>
-	<script src="./js/js.js?v=6.2.4"></script>
-</body>
-
-</html>
-body>
-
-</html>
+<body><div id="bar" hidden><div><b>选择外观</b><span class="explain">点击预览即可应用。身份与外观保存在当前浏览器，所有身份共用所选外观。</span></div><button id="back"><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></svg>返回首页</button></div><div id="overview" hidden></div><div class="frame">
+<header>
+<div class="brand"><svg class="mark markE" viewBox="0 0 40 40" style="stroke:none" aria-hidden="true"><path transform="rotate(0 20 20)" d="M20 18Q13 3 20 1Q27 3 20 18" fill="#f59c37"/><path transform="rotate(45 20 20)" d="M20 18Q13 3 20 1Q27 3 20 18" fill="#e35750"/><path transform="rotate(90 20 20)" d="M20 18Q13 3 20 1Q27 3 20 18" fill="#c64b89"/><path transform="rotate(135 20 20)" d="M20 18Q13 3 20 1Q27 3 20 18" fill="#6066bf"/><path transform="rotate(180 20 20)" d="M20 18Q13 3 20 1Q27 3 20 18" fill="#348ccd"/><path transform="rotate(225 20 20)" d="M20 18Q13 3 20 1Q27 3 20 18" fill="#1da69d"/><path transform="rotate(270 20 20)" d="M20 18Q13 3 20 1Q27 3 20 18" fill="#79bf43"/><path transform="rotate(315 20 20)" d="M20 18Q13 3 20 1Q27 3 20 18" fill="#ffcb31"/></svg><svg class="mark markA" viewBox="0 0 40 40" style="stroke:none" aria-hidden="true"><path fill="var(--accent)" d="M0 2h40L29 13H0zM0 38l11-11h29v11zM1 25 13 15h26L27 25z"/></svg><svg class="mark markB" viewBox="0 0 36 36" aria-hidden="true" style="stroke:none"><path d="M17 34Q16 21 4 18L1 14Q1 6 15 2L18 12 20 2Q34 4 35 14L31 18Q20 21 19 34Z" fill="var(--accent)"/><path d="M18 27Q18 15 5 9M18 27Q17 15 30 9M18 28V13M18 26Q15 13 11 6M18 26Q21 13 25 6" stroke="var(--paper)" stroke-width=".8"/></svg><svg class="mark markC" viewBox="0 0 40 36" style="stroke:none" aria-hidden="true"><path fill="var(--accent)" d="M18 1a17 17 0 1 0 0 34A17 17 0 0 0 18 1ZM3 18l7-1 6-11 1 10 15 2-12 2-6 10 1-10Z" fill-rule="evenodd"/><circle fill="var(--accent)" cx="35" cy="4" r="2.8"/></svg><svg class="mark markD" viewBox="0 0 44 44" style="stroke:#26231d;stroke-width:1.5" aria-hidden="true"><g transform="rotate(-13 22 22)"><path fill="#ffdb59" d="M22 8C31-5 44 6 36 15C50 19 43 33 33 30C37 44 22 47 19 36C12 48 0 37 7 28C-5 23 1 10 12 14C8 1 20-3 22 8Z"/><path d="M17 17v4m9-4v4m-12 4q8 8 15-1" stroke-width="2.2"/></g></svg>求是导航<span class="smalltag">QIUSHI<br>INDEX</span></div>
+<nav aria-label="切换身份">
+<button data-id="ug">本科生</button><button data-id="grad">研究生</button><button data-id="lab">科研人员</button>
+</nav>
+<div class="tools"><button id="change"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/></svg>外观</button><button id="routeButton" aria-haspopup="dialog">校外访问<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+</header>
+<div class="line"><svg viewBox="0 0 220 120" class="poster" aria-hidden="true"><g stroke="#222" stroke-width="1.7"><path fill="#ff824d" d="M56 9 62 37 89 21 77 46 109 51 83 65 104 88 74 82 78 111 58 89 40 113 38 85 5 95 27 70 1 58 32 51 13 25 44 37Z"/><path fill="#a998f8" d="m133 8 46 36-41 41-39-41Z"/><circle fill="#72c4a7" cx="175" cy="91" r="34"/><path fill="#fff" d="m102 62 5 17 16 5-16 5-5 18-5-18-16-5 16-5z"/></g></svg>
+<svg class="ornaments" aria-hidden="true" viewBox="0 0 1140 145" preserveAspectRatio="none">
+<defs><g id="leaf"><path d="M0 0Q-10-11-34-14T-60-33Q-68-47-49-59T-18-67L-7-45Q-8-69 2-72T29-66Q54-64 63-44T60-24Q59-11 36-13T0 0" fill="#dce8c8" stroke-width="1"/>
+<path d="M0 0Q-26.830672418030993 -18.142053320332707 -57.08653705964041 -24.189404427110276" stroke-width=".55"/><path d="M0 0Q-25.863210243671105 -21.42307030050376 -55.02810690142789 -28.564093734005013" stroke-width=".55"/><path d="M0 0Q-24.73847605935959 -24.573815388912287 -52.63505544544594 -32.76508718521638" stroke-width=".55"/><path d="M0 0Q-23.463309279235748 -27.575129169220148 -49.92193463667181 -36.76683889229353" stroke-width=".55"/><path d="M0 0Q-22.04546408542329 -30.40876090432713 -46.90524273494317 -40.545014539102844" stroke-width=".55"/><path d="M0 0Q-20.49356227549995 -33.0574795175709 -43.60332399042543 -44.07663935676119" stroke-width=".55"/><path d="M0 0Q-18.817040834070294 -35.50517837345739 -40.03625709376659 -47.34023783127652" stroke-width=".55"/><path d="M0 0Q-17.026094547254704 -37.736973220758905 -36.22573307926533 -50.31596429434521" stroke-width=".55"/><path d="M0 0Q-15.131614009050951 -39.739292702396114 -32.19492342351266 -52.98572360319481" stroke-width=".55"/><path d="M0 0Q-13.145119396546503 -41.499960881720945 -27.968339141588306 -55.333281175627924" stroke-width=".55"/><path d="M0 0Q-11.078690416688923 -43.00827128336506 -23.57168173763601 -57.34436171115341" stroke-width=".55"/><path d="M0 0Q-8.94489285060215 -44.255051998417585 -19.031686916174788 -59.00673599789012" stroke-width=".55"/><path d="M0 0Q-6.756702142126553 -45.23272145803315 -14.375962004524581 -60.31029527737753" stroke-width=".55"/><path d="M0 0Q-4.527424495234379 -45.93533453631538 -9.632818074966764 -61.24711271508718" stroke-width=".55"/><path d="M0 0Q-2.2706159601206246 -46.35861870212844 -4.831097787490691 -41.81149160283792" stroke-width=".55"/><path d="M0 0Q0 -46.5 0 -42" stroke-width=".55"/><path d="M0 0Q2.2706159601206246 -46.35861870212844 4.831097787490691 -41.81149160283792" stroke-width=".55"/><path d="M0 0Q4.527424495234379 -45.93533453631538 9.632818074966764 -61.24711271508718" stroke-width=".55"/><path d="M0 0Q6.756702142126553 -45.23272145803315 14.375962004524581 -60.31029527737753" stroke-width=".55"/><path d="M0 0Q8.94489285060215 -44.255051998417585 19.031686916174788 -59.00673599789012" stroke-width=".55"/><path d="M0 0Q11.078690416688923 -43.00827128336506 23.57168173763601 -57.34436171115341" stroke-width=".55"/><path d="M0 0Q13.145119396546503 -41.499960881720945 27.968339141588306 -55.333281175627924" stroke-width=".55"/><path d="M0 0Q15.131614009050951 -39.739292702396114 32.19492342351266 -52.98572360319481" stroke-width=".55"/><path d="M0 0Q17.026094547254704 -37.736973220758905 36.22573307926533 -50.31596429434521" stroke-width=".55"/><path d="M0 0Q18.817040834070294 -35.50517837345739 40.03625709376659 -47.34023783127652" stroke-width=".55"/><path d="M0 0Q20.49356227549995 -33.0574795175709 43.60332399042543 -44.07663935676119" stroke-width=".55"/><path d="M0 0Q22.04546408542329 -30.40876090432713 46.90524273494317 -40.545014539102844" stroke-width=".55"/><path d="M0 0Q23.463309279235748 -27.575129169220148 49.92193463667181 -36.76683889229353" stroke-width=".55"/><path d="M0 0Q24.73847605935959 -24.573815388912287 52.63505544544594 -32.76508718521638" stroke-width=".55"/><path d="M0 0Q25.863210243671105 -21.42307030050376 55.02810690142789 -28.564093734005013" stroke-width=".55"/><path d="M0 0Q26.830672418030993 -18.142053320332707 57.08653705964041 -24.189404427110276" stroke-width=".55"/></g>
+<g id="sprig" stroke="currentColor" stroke-width="1.15"><path d="M-9 121q45-44 100-42t122-51M26 96Q73 60 81 46M72 80Q119 96 157 119M111 75q12-17 18-38M154 58q23-4 42 4M-4 116Q8 98 17 60"/><use href="#leaf" transform="translate(17 60) rotate(18) scale(.62)"/><use href="#leaf" transform="translate(81 46) rotate(31) scale(.52)"/><use href="#leaf" transform="translate(129 37) rotate(13) scale(.41)"/><use href="#leaf" transform="translate(157 119) rotate(117) scale(.60)"/><use href="#leaf" transform="translate(196 62) rotate(78) scale(.38)"/><use href="#leaf" transform="translate(52 86) rotate(160) scale(.63)"/>
+<path d="M92 83q23 4 27-5M178 45q8-10 8-22M118 99q-12 1-15 10"/><g fill="#be773c" stroke="none"><circle cx="119" cy="78" r="4"/><circle cx="186" cy="23" r="3.5"/><circle cx="103" cy="109" r="4"/><circle cx="113" cy="114" r="3"/></g></g></defs><use href="#sprig" transform="translate(10 0)"/><use href="#sprig" transform="translate(1130 0) scale(-1 1)"/>
+</svg>
+<div class="clock"><svg viewBox="0 0 68 68" class="dial" aria-hidden="true"><circle cx="34" cy="34" r="31" stroke="#44505f" stroke-width="2" stroke-dasharray="1 3.0579"/><circle id="arc" cx="34" cy="34" r="25" stroke="var(--accent)" stroke-width="2" transform="rotate(-90 34 34)" pathLength="60"/><path id="hour" d="M34 34V21" stroke-width="3"/><path id="minute" d="M34 34V16"/><circle cx="34" cy="34" r="2" fill="var(--accent)" stroke="none"/></svg><time id="now"></time><div id="date"></div></div>
+<form id="search" method="get" target="_blank" rel="noopener">
+<div class="engine"><select id="engine" aria-label="搜索引擎"></select><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+<input type="search" id="q" autocomplete="off" aria-label="查找所有身份的站点，回车搜索网页" placeholder="查找站点或搜索网页" required><kbd aria-hidden="true">/</kbd>
+<button class="go" aria-label="搜索网页"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button></form>
+</div>
+<p hidden id="status" role="status"></p>
+<main>
+<div id="home"><div class="head"><h2>我的常用</h2><button id="edit"><svg viewBox="0 0 24 24"><path d="M4 15 16 3q1-1 3 1t1 3L8 19l-5 1zM14 5l4 4M12 20h9"/></svg>编辑常用</button></div>
+<div id="quick"></div><div id="board"></div></div>
+<div id="results" hidden><div class="head"><h2 id="count" aria-live="polite"></h2><button id="clear">清空搜索</button></div><div id="matches"></div><p id="nothing">未找到匹配站点，可按回车在所选搜索引擎中查找。</p></div>
+</main>
+<footer><span>Cold Ink <span class="optional"> · 非官方校园导航</span></span><div class="flex"><a href="https://ugrs.zju.edu.cn/28218/list.htm" target="_blank" rel="noopener">浙大校历</a><a href="https://zjutools.top/" target="_blank" rel="noopener">Awesome ZJU Tools</a><a href="https://zjuers.com/" target="_blank" rel="noopener">ZJUers <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div></footer>
+</div>
+<dialog id="routes" aria-labelledby="routeTitle">
+<div class="head"><h2 id="routeTitle">校外访问</h2><button id="closeRoutes" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
+<div class="route-options">
+<label><input name="route" type="radio" value="smart"><span>智能跳转 <small>点击后由浏览器判断是否能直连。未确认时默认走浙大 WebVPN，可取消。</small></span></label>
+<label><input name="route" type="radio" value="direct"><span>直接访问 <small>始终打开原网址。适合已接入校园网或 RVPN 的情况。</small></span></label>
+<label><input name="route" type="radio" value="webvpn"><span>始终使用 WebVPN <small>直接打开浙大 WebVPN 中的对应网站，跳过检测。</small></span></label>
+</div>
+<p>仅对 CC98、ZJU Git、教室借用、ETA、团在浙大、本科生院这六个固定地址生效。选择后自动保存。</p>
+<p>智能模式仅在点击时请求目标站点，HTTP 站点改用 CC98 作参考。浏览器可能提示本地网络权限。已连接 RVPN 时建议选“直接访问”。</p>
+<div class="vpn-links"><a href="https://webvpn.zju.edu.cn/" target="_blank" rel="noopener noreferrer">浙大 WebVPN ↗</a><a href="https://vpn.zju.edu.cn/" target="_blank" rel="noopener noreferrer">浙大 RVPN ↗</a></div>
+</dialog><div id="journey" hidden>
+<div class="route-card">
+<a id="goHome">← 求是导航</a>
+<h1 id="targetName"></h1>
+<div id="targetUrl"></div>
+<div class="go-feedback"><span id="reason" role="status"></span>
+<button id="halt" hidden>取消跳转</button><button id="retry" hidden>重新检测</button></div>
+<div id="goActions">
+<a id="goDirect" rel="noreferrer">直接访问</a>
+<a id="goWeb" rel="noreferrer">WebVPN 访问</a>
+<a id="goRvpn" href="https://vpn.zju.edu.cn/" target="_blank" rel="noreferrer">登录 RVPN ↗</a>
+</div>
+<details id="moreHelp"><summary>如果 WebVPN 没有打开目标网站</summary>
+<p>登录<a id="openPortal" href="https://webvpn.zju.edu.cn/" target="_blank" rel="noreferrer">浙大 WebVPN ↗</a>，在访问跳转框选择 <strong id="protocol"></strong>，输入 <code id="hostName"></code>。<span id="subpath"></span></p>
+</details>
+</div></div><dialog id="editor" aria-labelledby="title">
+<div class="head"><h2 id="title"></h2><button id="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
+<p>常用网址和搜索引擎按身份分别保存，仅在当前浏览器有效。</p>
+<label>常用位置<select id="slot"></select></label>
+<label>从导航中选择<select id="from"></select></label>
+<label>名称<input id="name" maxlength="14" autocomplete="off"></label>
+<label>网址<input id="url" inputmode="url" placeholder="https://" autocomplete="off"></label>
+<p id="err" role="alert"></p>
+<div class="bottom flex"><button id="reset">恢复此项默认值</button><button class="go" id="save">保存</button></div>
+</dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const groups={
+  course:['课程与教务',[
+    ['本科教务','zdbk.zju.edu.cn','选课 成绩 课表 考试 教务网'],['学在浙大','courses.zju.edu.cn','作业 课程'],['智云课堂','classroom.zju.edu.cn','回放 录播'],
+    ['查老师','chalaoshi.de'],['教师主页','person.zju.edu.cn'],['浙大校历','ugrs.zju.edu.cn/28218/list.htm','假期'],
+    ['网上报名','zdbk.zju.edu.cn/kszx/index/initMenu.zf','考试'],['竞赛管理','http://kyjs.zju.edu.cn/preview','科研训练 学科竞赛'],['素质拓展','sztz.zju.edu.cn','素拓']]],
+  student:['校园生活',[
+    ['图书馆预约','booking.lib.zju.edu.cn','自习 座位'],['CC98','www.cc98.org','论坛'],['校园地图','map.zju.edu.cn'],
+    ['浙大后勤','zulg.zju.edu.cn'],['常用电话','zjuers.com/welcome/basics/contact/'],['班车查询','http://www.life.zju.edu.cn/_web/_apps/lightapp/busQuery/mobile/app/pub/index.html','校车'],
+    ['网费管理','myvpn.zju.edu.cn'],['就餐指数','we.zju.edu.cn/monitor/show_weixin.html','食堂'],['就业服务','www.career.zju.edu.cn','招聘 实习']]],
+  learn:['资源索引',[
+ ['Awesome ZJU Tools','zjutools.top','浙大工具箱 工具合集 课表订阅 智云课堂助手 论文模板 脚本 插件'],['浙大开源项目集','github.com/ZJU-AIRA/awesome-zju-opensource','awesome zju opensource 社区'],['浙大新生指引','zjuers.com/welcome/','新生宝典 入学指南']]],
+  campus:['校内服务',[
+    ['浙大邮箱','zjuem.zju.edu.cn','邮件 mail'],['浙大云盘','pan.zju.edu.cn/zjusso/'],['浙大语雀','yuque.zju.edu.cn'],
+    ['服务平台','service.zju.edu.cn','办事'],['浙大表单','form.zju.edu.cn'],['综合服务网','zhfw.zju.edu.cn'],
+    ['浙大图书馆','libweb.zju.edu.cn'],['WebVPN','webvpn.zju.edu.cn','校外访问'],['开源镜像','mirrors.zju.edu.cn']]],
+  tools:['学习工具',[
+    ['GitHub','github.com'],['PTA','pintia.cn'],['ZJU Git','git.zju.edu.cn'],
+    ['Overleaf','www.overleaf.com','latex'],['公式识别','simpletex.cn'],['Wolfram','www.wolframalpha.com'],
+    ['大先生 AI','chat.zju.edu.cn'],['谷歌学术','scholar.google.com'],['中国知网','www.cnki.net','cnki']]],
+  degree:['培养与学位',[
+    ['研究生教务','yjsy.zju.edu.cn/user/login','选课 课表 成绩 奖助 论文提交 学籍 学位 教务网'],['培养方案','yjsy.zju.edu.cn/open/pyfacx'],['研在浙大','research.zju.edu.cn','科研工作台'],
+    ['学在浙大','courses.zju.edu.cn','课程 作业'],['智云课堂','classroom.zju.edu.cn','回放'],['浙大校历','ugrs.zju.edu.cn/28218/list.htm'],
+    ['学位论文答疑','s2.zju.edu.cn/search/faq.do?words=学位论文'],['奖学金答疑','s2.zju.edu.cn/search/faq.do?words=奖学金'],['就业服务','www.career.zju.edu.cn','招聘']]],
+  literature:['文献与数据库',[
+    ['谷歌学术','scholar.google.com','scholar'],['中国知网','www.cnki.net','cnki'],['求是学术','zju.summon.serialssolutions.com'],
+    ['数据库导航','libdb.zju.edu.cn'],['文献传递','libweb.zju.edu.cn/55971/list.htm','馆际互借'],['科技查新','cx.zju.edu.cn/kycgfwptweb/home','查收查引'],
+    ['Web of Science','www.webofscience.com','wos'],['PubMed','pubmed.ncbi.nlm.nih.gov'],['arXiv','arxiv.org']]],
+  write:['写作与投稿',[
+    ['Overleaf','www.overleaf.com','latex'],['Zotero','www.zotero.org','文献管理'],['知网研学','x.cnki.net'],
+    ['ORCID','orcid.org'],['OpenReview','openreview.net'],['Crossref','www.crossref.org','doi'],
+    ['公式识别','simpletex.cn'],['LaTeX 表格','www.tablesgenerator.com'],['DeepL','www.deepl.com/translator','翻译']]],
+  gradlife:['在校事务',[
+    ['图书馆预约','booking.lib.zju.edu.cn','座位'],['图书馆指南','libweb.zju.edu.cn/39484/list.htm'],['教师主页','person.zju.edu.cn','导师'],
+    ['CC98','www.cc98.org'],['校园地图','map.zju.edu.cn'],['浙大后勤','zulg.zju.edu.cn'],
+    ['校务服务','xwfw.zju.edu.cn'],['财务报销','cwcx.zju.edu.cn','计财处'],['网费管理','myvpn.zju.edu.cn']]],
+  labtools:['实验与数据',[
+    ['仪器预约','atc.zju.edu.cn','共享 分析测试'],['启真算力','hpc.zju.edu.cn','计算 超算 hpc'],['ZJU Git','git.zju.edu.cn'],
+    ['GitHub','github.com'],['Hugging Face','huggingface.co'],['Kaggle','www.kaggle.com'],
+    ['Zenodo','zenodo.org'],['OSF','osf.io'],['Figshare','figshare.com']]],
+  admin:['项目与经费',[
+    ['科研服务','kyfw.zju.edu.cn','项目 科研管理'],['财务报销','cwcx.zju.edu.cn','财务管理 计财处'],['国自然申报','grants.nsfc.gov.cn','基金 NSFC'],
+    ['基金委','www.nsfc.gov.cn'],['人文社科','rwsk.zju.edu.cn'],['成果转化','iie.zju.edu.cn/2026/0625/c93164a3182430/page.htm'],
+    ['研在浙大','research.zju.edu.cn','工作台'],['教师主页','person.zju.edu.cn'],['校务服务','xwfw.zju.edu.cn']]],
+  frontier:['学术追踪',[
+    ['OpenAlex','openalex.org'],['DBLP','dblp.org'],['bioRxiv','www.biorxiv.org'],
+    ['Nature','www.nature.com'],['Science','www.science.org'],['Cell','www.cell.com'],
+    ['IEEE Xplore','ieeexplore.ieee.org'],['ACM DL','dl.acm.org'],['JSTOR','www.jstor.org']]]
+};
+
+const extra=[
+ ['本科生院','bksy.zju.edu.cn'],['国际交流','ugrs.zju.edu.cn/dwjlfwpt/main.htm','交换 海外'],['校务服务','xwfw.zju.edu.cn'],['信息中心','itc.zju.edu.cn'],['教室借用','http://jxzygl.zju.edu.cn/zypt/teacher/home','教学资源管理 借教室 空教室'],['RVPN','vpn.zju.edu.cn'],['上网认证','http://net3.zju.edu.cn/'],
+ ['正版软件','http://ms.zju.edu.cn/'],['校友圈','www.duoduo.link'],
+ ['心理健康中心','www.xlzx.zju.edu.cn'],['团在浙大','http://tzzd.zju.edu.cn'],['ETA','http://eta.zju.edu.cn/']
+];
+const classicRows=[...Object.values(groups).flatMap(g=>g[1]),...extra];
+function lookupRow(keys){return keys.map(key=>classicRows.find(([n])=>n===key))}
+groups.findpapers=['学术检索',lookupRow(['谷歌学术','中国知网','求是学术','数据库导航','文献传递','arXiv'])];
+groups.classroom=['浙大 · 教学',lookupRow(['学在浙大','本科教务','大先生 AI','图书馆预约','智云课堂','网上报名','研究生教务','研在浙大','PTA','素质拓展','教室借用','教师主页','查老师','竞赛管理','国际交流'])];
+groups.network=['浙大 · 信息化服务',lookupRow(['RVPN','WebVPN','上网认证','正版软件','浙大邮箱','网费管理','浙大云盘','浙大语雀','浙大表单','服务平台','校务服务','综合服务网','信息中心','开源镜像','ZJU Git'])];
+groups.living=['浙大 · 其它',lookupRow(['CC98','常用电话','校友圈','浙大校历','ETA','班车查询','团在浙大','财务报销','就业服务','校园地图','本科生院','浙大图书馆','心理健康中心','浙大后勤','就餐指数'])];
+const classicNames={'本科教务':'教务网(本)','研究生教务':'教务网(研)','教师主页':'教师信息查询','素质拓展':'素质拓展网','服务平台':'浙大服务平台','校务服务':'校务服务网','信息中心':'信息技术中心','开源镜像':'浙大开源镜像','财务报销':'计财处','校友圈':'朵朵校友圈'};
+function visibleGroups(){
+ if(document.body.classList.contains('e')&&mode==='ug')return ['classroom','network','living','findpapers','learn'];
+ return roles[mode].categories
+}
+const roles={
+ ug:{name:'本科生',engine:'必应',categories:['course','student','campus','findpapers','learn'],pins:['学在浙大','本科教务','智云课堂','图书馆预约','浙大邮箱','CC98'],icons:['book','cap','video','library','mail','chat']},
+ grad:{name:'研究生',engine:'谷歌学术',categories:['degree','literature','write','labtools','gradlife','campus'],pins:['研究生教务','研在浙大','浙大邮箱','谷歌学术','Overleaf','图书馆预约'],icons:['cap','book','mail','lens','pen','library']},
+ lab:{name:'科研人员',engine:'谷歌学术',categories:['admin','labtools','literature','write','frontier','campus'],pins:['科研服务','财务报销','国自然申报','仪器预约','启真算力','浙大邮箱'],icons:['case','wallet','pen','flask','chip','mail']}
+};
+const engines={'必应':['https://cn.bing.com/search','q'],'谷歌':['https://www.google.com/search','q'],'百度':['https://www.baidu.com/s','wd'],'谷歌学术':['https://scholar.google.com/scholar','q'],'PubMed':['https://pubmed.ncbi.nlm.nih.gov/','term'],'GitHub':['https://github.com/search','q']};
+const icons={
+book:'M3 5q4-2 9 1 5-3 9-1v14q-4-2-9 1-5-3-9-1zm9 1v14',
+cap:'M2 9l10-5 10 5-10 5zM6 11v6q6 4 12 0v-6m4-2v7',
+mail:'M2 5H22V19H2ZM2 6l10 8 10-8',chat:'M3 6q0-2 2-2h14q2 0 2 2v10q0 2-2 2h-9l-6 3v-3q-1 0-1-2zM8 9h8M8 13h5',
+video:'M3 5h13v14H3zM16 10l6-4v12l-6-4z',library:'M2 9l10-6 10 6zM5 12v6M10 12v6M14 12v6M19 12v6M2 21h20',
+case:'M2 7H22V20H2ZM8 7V4h8v3M2 11q10 5 20 0M12 12v4',
+wallet:'M20 9V6H4q-2 0-2 2v10q0 2 2 2h16v-4M4 6l13-4v4M22 10h-6a3 3 0 0 0 0 6h6ZM16 13h.1',
+flask:'M8 3h8M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3m-6 11h8',
+chip:'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 19v3m6-3v3',
+pen:'M4 15 16 3q1-1 3 1t1 3L8 19l-5 1zM14 5l4 4M12 20h9',
+lens:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5',
+star:'M12 2 15 9 22 9 17 14 18 21 12 17 6 21 7 14 2 9 9 9Z'};
+function address(raw){
+ try{const u=new URL(raw.includes('://')?raw:'https://'+raw);
+ if(['https:','http:'].includes(u.protocol)&&u.hostname.includes('.')&&!u.username&&!u.password)return u.href}catch{}
+ return ''
+}
+const storage='qiushi.roles.v1.';
+function read(k){try{return JSON.parse(localStorage.getItem(storage+k))}catch{return null}}
+function save(k,data){try{localStorage.setItem(storage+k,JSON.stringify(data))}catch{$('status').hidden=false;$('status').textContent='浏览器限制了本地存储，本次更改仅在当前页面有效。'}}
+const saved=read('active');
+let mode=Object.hasOwn(roles,saved)?saved:'ug';
+const sites=ids=>ids.flatMap(k=>groups[k][1].map(([n,u,keywords])=>({n,u:address(u),keywords,group:groups[k][0]})));
+const directory=sites(Object.keys(groups));
+function importedLink(item){
+ if(!item||typeof item.n!=='string'||typeof item.u!=='string'||!item.n.trim()||item.n.length>250||item.u.length>8192||!/^https?:\/\//i.test(item.u))return null;
+ try{
+  const url=new URL(item.u);
+  if(url.username||url.password||!['http:','https:'].includes(url.protocol))return null;
+  return {n:item.n.trim(),u:url.href};
+ }catch{return null}
+}
+function oldLinks(ids){
+ const out=[];
+ for(const id of ids){
+   const raw=localStorage.getItem(id);
+   if(!raw)continue;
+   const split=raw.indexOf('|');
+   if(split<1)continue;
+   const item=importedLink({n:raw.slice(0,split),u:raw.slice(split+1).trim()});
+   if(item)out.push(item)
+ }
+ return out
+}
+const oldSources={webvpn:'https://nav-webvpn.jiepeng.tech',diy:'https://zjuers.jiepeng.tech'};
+const primaryOrigin='https://nav.jiepeng.tech';
+const numericIds=["2","3","4","5","6","7","8","9","10","12","13","14","15","16","17","18","19","20","22","23","24","25","26","27","28","29","30","32","33","34","35","36","37","38","39","40","42","43","44","45","46","47","48","49","50","52","53","54","55","56","57","58","59","60","62","63","64","65","66","67","68","69","70","72","73","74","75","76","77","78","79","80","82","83","84","85","86","87","88","89","90"];
+let personal=new Map();
+function acceptLinks(items){
+ if(!Array.isArray(items))return;
+ for(const raw of items.slice(0,300)){
+  const hit=importedLink(raw);if(hit)personal.set(JSON.stringify(hit),hit)
+ }
+}
+function mergeLocal(){
+ acceptLinks(read('custom'));
+ if(location.origin===primaryOrigin){
+   try{acceptLinks(oldLinks(numericIds))}catch{}
+ }
+}
+mergeLocal();
+function personalRows(){
+ return Array.from(personal.values(),p=>({...p,group:'自定义链接'}))
+}
+function populateChoices(){
+ const all=new Map([...directory,...personalRows()].map(x=>[x.u,x]));
+ const select=$('from'),keep=select.value;
+ select.replaceChildren(new Option('自定义网址',''));
+ unique.clear();
+ for(const {n,u} of [...all.values()].sort((a,b)=>a.n.localeCompare(b.n,'zh-CN'))){
+   unique.set(u,{n,u});select.add(new Option(n,u))
+ }
+ select.value=keep
+}
+function addPersonal(){
+ if(!personal.size)return;
+ const section=document.createElement('section');
+ section.className='personal';
+ section.innerHTML='<h2>自定义链接</h2><div class="sites"></div>';
+ for(const {n,u} of personal.values())section.lastChild.append(anchor(n,u));
+ $('board').append(section)
+}
+function receivePrevious(){
+ if(location.origin!==primaryOrigin||embed)return;
+ const key=params.get('move');
+ if(!Object.hasOwn(oldSources,key))return;
+ const host=oldSources[key],bridge=document.createElement('iframe');
+ bridge.hidden=true;bridge.referrerPolicy='no-referrer';
+ const notice=message=>{$('status').hidden=false;$('status').textContent=message};
+ const timeout=setTimeout(()=>finish(false),9500);
+ function finish(ok){
+   clearTimeout(timeout);window.removeEventListener('message',receive);bridge.remove();
+   if(ok)history.replaceState(null,'',landing());
+   else notice('暂时没有读到原浏览器里的自定义链接。原数据仍然保留，稍后重新访问原网址可再试。')
+ }
+ function receive(event){
+  if(event.origin!==host||event.source!==bridge.contentWindow||event.data?.type!=='qiushi:links:1')return;
+  if(!Array.isArray(event.data.items)||!event.data.items.length){finish(false);return}
+  mergeLocal();acceptLinks(event.data.items);
+  try{localStorage.setItem(storage+'custom',JSON.stringify([...personal.values()]))}
+  catch{notice('浏览器未能保存自定义链接，原数据仍在原站。');finish(false);populateChoices();render();return}
+  finish(true);populateChoices();render()
+ }
+ window.addEventListener('message',receive);
+ bridge.src=host+'/index.html?bridge=1';
+ document.body.append(bridge);
+}
+
+const state={};
+for(const [id,role] of Object.entries(roles)){
+ const defaults=role.pins.map(n=>{const s=directory.find(x=>x.n===n);return {n,u:s.u}});
+ const stored=read(id);
+ state[id]={defaults,engine:Object.hasOwn(engines,stored?.engine)?stored.engine:role.engine,
+ pins:defaults.map((p,i)=>{const item=stored?.pins?.[i];return item&&typeof item.n==='string'&&item.n.trim()&&address(item.u)===item.u&&item.u?item:p})}
+}
+function persist(){const {engine,pins}=state[mode];save(mode,{engine,pins})}
+// Only these six public bookmarks have a campus route. No URL rewriting for other destinations.
+const destinations=[
+  {
+    "id": "cc98",
+    "name": "CC98",
+    "direct": "https://www.cc98.org/",
+    "vpn": "https://webvpn.zju.edu.cn/https/77726476706e69737468656265737421e7e056d22433310830079bab"
+  },
+  {
+    "id": "git",
+    "name": "ZJU Git",
+    "direct": "https://git.zju.edu.cn/",
+    "vpn": "https://webvpn.zju.edu.cn/https/77726476706e69737468656265737421f7fe55d23d3a7d1e7b0c9ce29b5b"
+  },
+  {
+    "id": "room",
+    "name": "教室借用",
+    "direct": "http://jxzygl.zju.edu.cn/zypt/teacher/home",
+    "vpn": "https://webvpn.zju.edu.cn/http/77726476706e69737468656265737421faef5b85203c264a741dc7a99c406d36ee/zypt/teacher/home"
+  },
+  {
+    "id": "eta",
+    "name": "ETA",
+    "direct": "http://eta.zju.edu.cn/",
+    "vpn": "https://webvpn.zju.edu.cn/http/77726476706e69737468656265737421f5e340d23d3a7d1e7b0c9ce29b5b"
+  },
+  {
+    "id": "tzzd",
+    "name": "团在浙大",
+    "direct": "http://tzzd.zju.edu.cn/",
+    "vpn": "https://webvpn.zju.edu.cn/http/77726476706e69737468656265737421e4ed5b98692a6245300d8db9d6562d"
+  },
+  {
+    "id": "bksy",
+    "name": "本科生院",
+    "direct": "https://bksy.zju.edu.cn/",
+    "vpn": "https://webvpn.zju.edu.cn/https/77726476706e69737468656265737421f2fc5285692a6245300d8db9d6562d"
+  }
+];
+const routes=new Map(destinations.map(item=>[item.direct,item]));
+let strategy=['direct','webvpn'].includes(read('route'))?read('route'):'smart';
+$('routeButton').onclick=()=>$('routes').showModal();
+$('closeRoutes').onclick=()=>$('routes').close();
+for(const input of document.querySelectorAll('input[name=route]')){
+ input.checked=input.value===strategy;
+ input.onchange=()=>{if(input.checked){strategy=input.value;save('route',strategy);render()}}
+}
+function landing(id){
+ const url=new URL(location.href);
+ url.search='';url.hash='';
+ if(id)url.searchParams.set('go',id);
+ return url.href;
+}
+function anchor(n,u){
+ const a=document.createElement('a'), route=routes.get(u);
+ a.href=!route||strategy==='direct'?u:strategy==='webvpn'?route.vpn:landing(route.id);
+ if(route&&strategy!=='direct')a.title=(strategy==='webvpn'?'浙大 WebVPN':'智能跳转')+' · 可在「校外访问」切换为直连';
+ a.rel='noopener noreferrer';a.target='_blank';a.textContent=n;return a
+}
+function startJourney(item){
+ document.querySelector('.frame').hidden=true;
+ $('bar').hidden=$('overview').hidden=true;
+ document.body.className=theme;
+ $('journey').hidden=false;
+ $('goHome').href=landing();
+ if(!item){
+   document.title='地址无效 · 求是导航';
+   $('targetName').textContent='未收录的地址';
+   $('reason').textContent='这里仅支持导航内的六个固定站点。请返回首页选择。';
+   $('goActions').hidden=$('targetUrl').hidden=$('moreHelp').hidden=true;return
+ }
+ document.title=item.name+' · 求是导航';
+ $('targetName').textContent=item.name;
+ $('targetUrl').textContent=item.direct;
+ $('goDirect').href=item.direct;$('goWeb').href=item.vpn;
+ const target=new URL(item.direct);
+ $('hostName').textContent=target.host;
+ $('protocol').textContent=target.protocol.slice(0,-1).toUpperCase();
+ if(target.pathname!=='/')$('subpath').textContent='进入系统后打开路径 '+target.pathname+'。';
+ let epoch=0,timer,expiry,request;
+ function stop(){
+   ++epoch;clearTimeout(timer);clearTimeout(expiry);request?.abort();
+   $('halt').hidden=true;$('retry').hidden=false;
+   $('goDirect').classList.remove('chosen');$('goWeb').classList.remove('chosen');
+   $('journey').classList.remove('running')
+ }
+ function cancel(){stop();$('reason').textContent='已停止自动跳转，请选择访问方式。'}
+ function manual(){stop();$('reason').textContent='可在连接 RVPN 后点击“直接访问”。'}
+ $('halt').onclick=cancel;
+ $('goDirect').onclick=$('goWeb').onclick=stop;
+ $('goRvpn').onclick=manual;
+ $('openPortal').onclick=cancel;
+ $('retry').onclick=check;
+ $('moreHelp').ontoggle=()=>{if($('moreHelp').open&&!$('halt').hidden)cancel()};
+ window.addEventListener('pagehide',stop);
+ window.addEventListener('offline',()=>{stop();$('reason').textContent='网络已断开。恢复后请重新检测。'});
+ window.addEventListener('pageshow',e=>{if(e.persisted)cancel()});
+ async function check(){
+   stop();
+   if(!navigator.onLine){$('reason').textContent='当前离线，联网后请重新检测。';return}
+   $('moreHelp').open=false;
+   $('retry').hidden=true;$('halt').hidden=false;
+   $('journey').classList.add('running');
+   // HTTPS pages cannot reliably load a plain HTTP subresource. Use one campus-only reference in this case.
+   const reference=target.protocol==='http:';
+   const checkUrl=reference?'https://www.cc98.org/':item.direct;
+   $('reason').textContent=reference?'正在通过 CC98 判断校园网是否可达…':'正在检查能否直连 '+target.hostname+'…';
+   const own=epoch;
+   request=new AbortController();
+   expiry=setTimeout(()=>request.abort(),2600);
+   let reachable=false;
+   try{
+     // An opaque response proves only that the browser received a response, not that login succeeded.
+     const r=await fetch(checkUrl,{method:'HEAD',mode:'no-cors',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'follow',signal:request.signal});
+     reachable=r.ok||r.type==='opaque';
+   }catch{}
+   if(own!==epoch)return;
+   clearTimeout(expiry);
+   if(!navigator.onLine){stop();$('reason').textContent='当前离线，请联网后重试。';return}
+   const selected=reachable?$('goDirect'):$('goWeb');
+   selected.classList.add('chosen');
+   let remaining=reachable?1:3;
+   const result=reachable?(reference?'CC98 有响应，尝试直连':'目标站点有响应，尝试直连'):'未确认可以直连，将使用浙大 WebVPN';
+   function tick(){
+     if(own!==epoch)return;
+     if(!navigator.onLine){stop();$('reason').textContent='当前离线，请联网后重试。';return}
+     if(remaining<=0){stop();$('reason').textContent='正在打开目标网站…';location.replace(selected.href);return}
+     $('reason').textContent=result+'（'+remaining+' 秒）。';
+     remaining--;timer=setTimeout(tick,1000)
+   }
+   tick()
+ }
+ check()
+}
+
+function syncEngine(){
+ const [action,param]=engines[$('engine').value];$('search').action=action;$('q').name=param;
+ $('q').placeholder=window.innerWidth<550?'查找站点或搜索':'查找所有站点，或按回车搜索'+$('engine').value
+}
+for(const n of Object.keys(engines))$('engine').add(new Option(n,n));
+$('engine').onchange=()=>{state[mode].engine=$('engine').value;persist();syncEngine()};
+window.addEventListener('resize',syncEngine);
+function render(){
+ const role=roles[mode];document.body.dataset.mode=mode;document.title='求是导航 · '+role.name;
+ for(const el of document.querySelectorAll('nav button'))el.setAttribute('aria-pressed',String(el.dataset.id===mode));
+ $('engine').value=state[mode].engine;syncEngine();
+ $('quick').replaceChildren();
+ state[mode].pins.forEach(({n,u},i)=>{
+ const a=anchor('',u),span=document.createElement('span');
+ const icon=u===state[mode].defaults[i].u?role.icons[i]:'star';
+ a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[icon]+'"/></svg>';
+ span.textContent=n;a.title=a.title?n+' · '+a.title:n;a.append(span);$('quick').append(a)
+ });
+ $('board').replaceChildren();
+ visibleGroups().forEach((k,i)=>{
+ const [name,rows]=groups[k],s=document.createElement('section');s.dataset.section=k;const art=({classroom:'cap',network:'chip',living:'chat',course:'cap',findpapers:'library',student:'chat',learn:'chip',campus:'mail',tools:'pen',degree:'cap',literature:'library',write:'pen',gradlife:'chat',labtools:'flask',admin:'case',frontier:'lens'})[k];
+ s.innerHTML='<h2><svg viewBox="0 0 24 24" class="glyph" aria-hidden="true"><path d="'+icons[art]+'"/></svg><span class="num">0'+(i+1)+'</span>'+name+'</h2><div class="sites"></div>';
+ for(const [n,u] of rows)s.lastChild.append(anchor(['classroom','network','living'].includes(k)?classicNames[n]||n:n,address(u)));
+ $('board').append(s)
+ });
+ addPersonal();findSites()
+}
+for(const el of document.querySelectorAll('nav button')){
+ el.onclick=()=>{mode=el.dataset.id;save('active',mode);$('q').value='';render()}
+}
+function findSites(){
+ const q=$('q').value.trim().toLowerCase();$('home').hidden=!!q;$('results').hidden=!q;
+ $('matches').replaceChildren();if(!q)return;
+ const seen=new Set();
+ const list=[...state[mode].pins.map(p=>({...p,group:'我的常用'})),...personalRows(),...sites(visibleGroups()),...directory];
+ for(const {n,u,group,keywords=''} of list){
+ if(seen.has(u)||![n,classicNames[n]||'',u.replace(/^https?:\/\//,''),group,keywords].some(t=>t.toLowerCase().includes(q)))continue;
+ seen.add(u);const a=anchor(n,u),small=document.createElement('small');small.textContent=group;a.append(small);$('matches').append(a)
+ }
+ $('count').textContent='全部站点 · '+seen.size+' 个结果';$('nothing').hidden=!!seen.size
+}
+$('q').oninput=findSites;
+$('clear').onclick=()=>{$('q').value='';findSites();$('q').focus()};
+document.addEventListener('keydown',e=>{
+ if(!$('journey').hidden||$('routes').open||$('editor').open||!$('overview').hidden)return;
+ if(e.key==='/'&&!['INPUT','SELECT'].includes(e.target.tagName)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$('q').focus()}
+ if(e.key==='Escape'){$('q').value='';findSites();$('q').blur()}
+});
+function fillPin({n,u}){
+ $('name').value=n;$('url').value=u;$('err').textContent='';
+ $('from').value=unique.get(u)?.n===n?u:''
+}
+const unique=new Map();
+populateChoices();
+$('edit').onclick=()=>{
+ $('title').textContent=roles[mode].name+' · 编辑常用';
+ $('slot').replaceChildren(...state[mode].pins.map(({n},i)=>new Option((i+1)+'　'+n,i)));
+ fillPin(state[mode].pins[0]);$('editor').showModal()
+};
+$('slot').onchange=()=>fillPin(state[mode].pins[$('slot').selectedIndex]);
+$('from').onchange=()=>fillPin(unique.get($('from').value)||{n:'',u:''});
+$('name').oninput=$('url').oninput=()=>{$('from').value=''};
+$('close').onclick=()=>$('editor').close();
+$('reset').onclick=()=>fillPin(state[mode].defaults[$('slot').selectedIndex]);
+$('save').onclick=()=>{
+ const n=$('name').value.trim(),u=address($('url').value.trim());
+ if(!n||!u){$('err').textContent='请填写名称和有效的网页地址。';return}
+ state[mode].pins[$('slot').selectedIndex]={n,u};persist();$('editor').close();render()
+};
+function clock(){
+ const d=new Date();
+ $('arc').setAttribute('stroke-dasharray',d.getMinutes()+' 60');
+ $('hour').setAttribute('transform','rotate('+(d.getHours()*30+d.getMinutes()/2)+' 34 34)');
+ $('minute').setAttribute('transform','rotate('+(d.getMinutes()*6)+' 34 34)');$('now').textContent=d.toTimeString().slice(0,5);
+ $('date').innerHTML=(d.getMonth()+1)+' 月 '+d.getDate()+' 日<br>星期'+'日一二三四五六'[d.getDay()]
+}
+
+
+const styles={e:['ZJUers 经典','灰底白格 · 居中搜索'],a:['蓝印','细线表格 · 紧凑排版'],b:['银杏','植物纹样 · 独立按键'],c:['夜航','深色界面 · 常用侧栏'],d:['拼贴','彩色分组 · 圆角格子']};
+const params=new URLSearchParams(location.search),embed=Object.hasOwn(styles,params.get('mini'));
+const gallery=$('overview'),bar=$('bar');
+let theme=Object.hasOwn(styles,read('theme'))?read('theme'):'e';
+function applyTheme(key,remember=true){
+ theme=key;document.body.className=theme;
+ bar.hidden=gallery.hidden=true;
+ gallery.replaceChildren();document.querySelector('.frame').hidden=false;
+ if(remember&&!embed)save('theme',key);
+ render();window.scrollTo(0,0);
+}
+function compare(){
+ document.body.className='showroom';
+ gallery.hidden=bar.hidden=false;document.querySelector('.frame').hidden=true;
+ gallery.replaceChildren();document.title='选择外观 · 求是导航';
+ for(const [id,[title,caption]] of Object.entries(styles)){
+   const el=document.createElement('button');el.className='design'+(theme===id?' isCurrent':'');el.dataset.look=id;
+   el.setAttribute('aria-pressed',String(theme===id));
+   el.onclick=()=>applyTheme(id);
+   el.innerHTML='<div class="caption"><b>'+title+'</b><span>'+caption+'</span><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></div><div class="sample"><iframe tabindex="-1" inert title="'+title+'"></iframe></div>';
+   const frame=el.querySelector('iframe'),url=new URL(location.href);url.search='?mini='+id+'&role='+mode;url.hash='';
+   frame.src=url.href;gallery.append(el)
+ }
+ gallery.insertAdjacentHTML('beforeend','<div class="sourceLink"><strong>ZJUers 轻首页</strong><span>经典主题保留熟悉的分组和白格布局。要使用原版内容和功能，可以直接访问原站。</span><a href="https://zjuers.com/" target="_blank" rel="noopener">打开 ZJUers 原站 <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>');
+ resizeSamples();window.scrollTo(0,0);$('back').focus({preventScroll:true});
+}
+function resizeSamples(){for(const f of gallery.querySelectorAll('iframe'))f.style.transform='scale('+(f.parentElement.getBoundingClientRect().width/1360)+')'}
+window.addEventListener('resize',resizeSamples);
+$('change').onclick=compare;
+$('back').onclick=()=>{applyTheme(theme,false);$('change').focus()};
+document.addEventListener('keydown',e=>{if(!gallery.hidden&&e.key==='Escape')$('back').click()});
+if(embed&&Object.hasOwn(roles,params.get('role')))mode=params.get('role');
+if(!embed && params.has('go'))startJourney(destinations.find(it=>it.id===params.get('go')));
+else{applyTheme(embed?params.get('mini'):theme,false);clock();setInterval(clock,10000);receivePrevious()}
+</script></body></html>

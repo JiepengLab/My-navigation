@@ -1,47 +1,26 @@
-# 网站使用指南
+# 求是导航
 
-欢迎来到𝒞ℴ𝓁𝒹_𝒾𝓃𝓀's轻首页！该轻首页是一个可自定义的简洁多领域网址导航。
+[打开导航](https://nav.jiepeng.tech/) · [ZJUers 原站](https://zjuers.com/) · [Awesome ZJU Tools](https://zjutools.top/)
 
-## 如何自定义记录？
+一页浏览浙大教学、生活和科研入口。非官方项目，经典主题的排版参考 ZJUers，其他主题提供不同的分组和配色。
 
-点击右边齿轮可进入自定义设置。
+- 顶栏可切换本科生、研究生、科研人员。各身份的六个常用网址和搜索引擎分别保存在当前浏览器。
+- 点击「外观」可在经典、蓝印、银杏、夜航和拼贴间选择。外观和访问方式由三种身份共用。
+- 按 / 查找站点，Esc 退出。输入后按回车可使用所选搜索引擎。
+- 「校外访问」可选智能跳转、直接访问或始终使用 WebVPN。校园账号仅在学校网站登录。
 
-![Alt text](images/image-1.png)
+## 校内外访问
 
-演示中，我们选择右边中间的蓝田办公网，会出现如下窗口：
+导航只为 CC98、ZJU Git、教室借用、ETA、团在浙大和本科生院六个预设地址提供跳转。选择智能模式后，点击对应入口才会在新标签页尝试一次不带登录凭据的请求。HTTPS 入口使用目标站，HTTP 入口以 CC98 为参考。有响应时尝试直连，未确认时默认前往 WebVPN。离线则停留，可自行取消或手选。站点返回错误、浏览器限制和网络状态都可能影响判断。
 
-![Alt text](images/image-4.png)
+WebVPN 目标是固定的浙大链接，最初对照 [ZJUers 的公开跳转入口](https://zjuers.com/) 整理。运行时在导航页本地选择地址。若学校入口调整，可通过 [WebVPN](https://webvpn.zju.edu.cn/) 手工访问，参见[浙大网络服务](https://its.zju.edu.cn/90690/list.htm)。已连接 RVPN 的用户可选直连。
 
-我们将其修改为丹青学园网：
+## 本地数据
 
-![Alt text](images/image-2.png)
+自定义网址保存在浏览器站点存储中。旧主站的自定义网址在同一浏览器中可继续使用。访问原校外版或 DIY 版时，如该浏览器保存了自定义链接，旧页面会将这些条目交给同一浏览器内的新版页面。网址不会放进跳转参数或传给服务器，原始记录仍保留。旧分类标题和皮肤不自动套用。清除站点数据会清除相应设置。
 
-点击保存，即可看到修改后的效果：
+## 维护
 
-![Alt text](images/image-3.png)
+主页是独立的 index.html，无需打包。分组、身份、跳转映射分别在 groups、roles 和 destinations 中。发布前请检查手机与桌面、三种身份、外观、常用编辑和网络跳转。旧址仓库 [My-Navigation-webvpn](https://github.com/JiepengLab/My-Navigation-webvpn) 与 [Zjuers-navigation-DIY](https://github.com/JiepengLab/Zjuers-navigation-DIY) 继续保留域名，并负责原浏览器中自定义网址的衔接。
 
-此时，我们点击丹青学园网，即可跳转到丹青学园网。而且，浏览器会自动记住你的设置，下次打开该轻首页时，你的设置依然有效。（如果你清除了浏览器缓存，那么你的设置也会被清除）
-
-同时，自定义设置还支持修改小标题，如下图所示：
-
-![Alt text](images/image-5.png)
-
-![Alt text](images/image-6.png)
-
-## 如何还原单个记录？
-
-以 Edge 浏览器为例，我们按下 F12 键，打开开发者工具，选择应用程序：
-
-如果没看到应用程序，那么我们先点击 `+` 号，再选择应用程序：
-
-![Alt text](images/image-7.png)
-
-我们点击其中的 `Local Storage` ，可以看到我们之前修改的记录：
-
-![Alt text](images/image-8.png)
-
-我们可以右键删除某个记录，再刷新页面，即可还原该记录。
-
-## 进入较慢怎么办？
-
-初次打开网页，进入可能会比较慢，这是因为浏览器需要加载一些资源（而且网站是部署在 Github Pages 上的，国内访问速度可能会比较慢）。如果你觉得进入速度太慢，可以尝试使用其他浏览器，或者使用代理。
+[迁移前版本](https://github.com/JiepengLab/My-navigation/tree/codex/pre-unified-nav-b8fd2b1)
